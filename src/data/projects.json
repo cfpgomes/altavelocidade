@@ -1,0 +1,531 @@
+{
+  "$schema": "./schemas/projects.schema.json",
+  "site": {
+    "title": {
+      "pt": "Linhas de Alta Velocidade de Portugal",
+      "en": "High Speed Rail Lines of Portugal"
+    },
+    "subtitle": {
+      "pt": "Monitorização do progresso das novas Linhas de Alta Velocidade",
+      "en": "Monitoring the progress of new High-Speed Lines"
+    },
+    "legendTitle": {
+      "pt": "Legenda de Estado",
+      "en": "Status Legend"
+    },
+    "gantt": {
+      "initial": {
+        "pt": "Calendário Originalmente Planeado para Adjudicação e Obras (2025)",
+        "en": "Originally Planned Schedule for Award & Construction (2025)"
+      },
+      "actual": {
+        "pt": "Calendário Atual",
+        "en": "Current Schedule"
+      },
+      "today": {
+        "pt": "Hoje",
+        "en": "Today"
+      }
+    },
+    "chartRange": {
+      "start": "2021-01-01",
+      "end": "2035-01-01"
+    }
+  },
+  "chapters": [
+    {
+      "id": "porto-lisboa",
+      "displayOrder": 1,
+      "hasSignalingReadiness": true,
+      "title": { "pt": "LAV Porto - Lisboa", "en": "LAV Porto - Lisbon" },
+      "subtitle": {
+        "pt": "Monitorização do progresso das novas Linhas de Alta Velocidade",
+        "en": "Monitoring the progress of new High-Speed Lines"
+      }
+    },
+    {
+      "id": "lisboa-madrid",
+      "displayOrder": 2,
+      "hasSignalingReadiness": true,
+      "title": { "pt": "LAV Lisboa - Madrid", "en": "LAV Lisbon - Madrid" },
+      "subtitle": {
+        "pt": "Projetos estruturantes do corredor de Alta Velocidade Lisboa-Madrid",
+        "en": "Structuring projects of the Lisbon-Madrid High-Speed corridor"
+      }
+    },
+    {
+      "id": "porto-vigo",
+      "displayOrder": 3,
+      "hasSignalingReadiness": true,
+      "title": { "pt": "LAV Porto - Vigo", "en": "LAV Porto - Vigo" },
+      "subtitle": {
+        "pt": "Novo corredor internacional Porto - Vigo em duas fases de desenvolvimento.",
+        "en": "New Porto - Vigo international corridor in two development phases."
+      }
+    },
+    {
+      "id": "sinalizacao",
+      "displayOrder": 4,
+      "title": { "pt": "Sinalização e ETCS", "en": "Signaling & ETCS" },
+      "subtitle": {
+        "pt": "Contratos de sinalização, telecomunicações (GSM-R) e controlo de velocidade (ETCS / CONVEL).",
+        "en": "Signaling, telecommunications (GSM-R), and train control (ETCS / CONVEL) contracts."
+      }
+    },
+    {
+      "id": "comboios-portugal",
+      "displayOrder": 5,
+      "title": { "pt": "Comboios de Portugal", "en": "Comboios de Portugal" },
+      "subtitle": {
+        "pt": "Informações sobre a aquisição de material circulante.",
+        "en": "Information about rolling stock acquisition."
+      }
+    }
+  ],
+  "projects": [
+    {
+      "id": "ppp1",
+      "chapterId": "porto-lisboa",
+      "displayOrder": 1,
+      "title": { "pt": "PPP1: Porto - Oiã", "en": "PPP1: Porto - Oiã" },
+      "description": {
+        "pt": "O troço Campanhã-Oiã foi adjudicado à AVAN Norte em Julho de 2025. Após o chumbo do primeiro RECAPE pela APA em Dezembro de 2025, o consórcio entregou um novo RECAPE que respeita o Estudo Prévio e foi aprovado em Agosto de 2026. Os trabalhos preparatórios começaram em Setembro e as obras no terreno arrancaram oficialmente a 12 de Outubro de 2026.",
+        "en": "The Campanhã-Oiã section was awarded to AVAN Norte in July 2025. After APA rejected the first RECAPE in December 2025, the consortium submitted a revised RECAPE respecting the Preliminary Study, approved in August 2026. Preparatory works began in September and official on-site construction kicked off on October 12, 2026."
+      },
+      "details": [
+        { "label": { "pt": "Extensão", "en": "Length" }, "value": "72 km" },
+        { "label": { "pt": "Valor da Adjudicação", "en": "Award Value" }, "value": "~1.6MM €" },
+        { "label": { "pt": "Concessionária", "en": "Concessionaire" }, "value": "AVAN Norte" }
+      ],
+      "plannedSchedule": { "start": "2025-01-01", "end": "2030-12-31" },
+      "map": { "route": true }
+    },
+    {
+      "id": "ppp2",
+      "chapterId": "porto-lisboa",
+      "displayOrder": 2,
+      "title": { "pt": "PPP2: Oiã - Soure", "en": "PPP2: Oiã - Soure" },
+      "description": {
+        "pt": "O primeiro concurso para o troço Oiã-Soure ficou deserto após a exclusão da única proposta em 2025. Relançado em janeiro de 2026 com menos 11km e encargos reduzidos — mantendo a quadruplicação Taveiro-Coimbra e a adaptação de Coimbra-B — recebeu duas propostas. Em novembro de 2026, o relatório final do júri confirmou a exclusão da Lusolav e recomendou a adjudicação ao consórcio Sacyr, DST e ACA (~1,46MM €). Prevê-se a assinatura do contrato em junho de 2027 e início das obras em 2028.",
+        "en": "The first tender for Oiã-Soure failed after the sole proposal was excluded in 2025. Relaunched in January 2026 11km shorter with reduced requirements — retaining the Taveiro-Coimbra quadrupling and Coimbra-B adaptation — it received two bids. In November 2026, the jury's final report upheld Lusolav's exclusion and recommended awarding the concession to Sacyr, DST, and ACA (~€1.46B). Contract signature is expected in June 2027 and construction in 2028."
+      },
+      "details": [
+        { "label": { "pt": "Extensão", "en": "Length" }, "value": "61 km" },
+        { "label": { "pt": "Valor da Adjudicação", "en": "Award Value" }, "value": "~1.46MM €" },
+        { "label": { "pt": "Concessionária", "en": "Concessionaire" }, "value": "Sacyr / DST / ACA (proposto)" }
+      ],
+      "plannedSchedule": { "start": "2027-01-01", "end": "2032-12-31" },
+      "map": { "route": true }
+    },
+    {
+      "id": "ppp3",
+      "chapterId": "porto-lisboa",
+      "displayOrder": 3,
+      "title": { "pt": "PPP3: Soure - Carregado", "en": "PPP3: Soure - Carregado" },
+      "description": {
+        "pt": "A Declaração de Impacte Ambiental (DIA) para o troço Soure-Carregado foi emitida a 2 de julho de 2025, aguardando agora o lançamento do concurso, cuja estrutura (PPP única ou subdivisão em múltiplos lotes) ainda está em avaliação.",
+        "en": "The Environmental Impact Statement (EIS) for the Soure-Carregado section was issued on July 2, 2025, and is awaiting tender launch while the contracting structure (single PPP or split into multiple lots) remains under review."
+      },
+      "details": [
+        { "label": { "pt": "Extensão", "en": "Length" }, "value": "~132 km" },
+        { "label": { "pt": "Valor da Adjudicação", "en": "Award Value" }, "value": "N/A" },
+        { "label": { "pt": "Concessionária", "en": "Concessionaire" }, "value": "N/A" }
+      ],
+      "plannedSchedule": { "start": "2027-01-01", "end": "2032-12-31" },
+      "map": { "route": true }
+    },
+    {
+      "id": "quadruplicacao-linha-norte",
+      "chapterId": "porto-lisboa",
+      "displayOrder": 4,
+      "title": {
+        "pt": "Quadruplicação Linha do Norte: Alverca - Castanheira do Ribatejo",
+        "en": "Quadrupling of the Northern Line: Alverca - Castanheira do Ribatejo"
+      },
+      "description": {
+        "pt": "A quadruplicação da Linha do Norte entre Alverca e Castanheira do Ribatejo permite acomodar o tráfego de e para a LAV Porto-Lisboa na aproximação a Lisboa-Oriente. O projeto recebeu a Declaração de Impacte Ambiental favorável em maio de 2026, aguardando o lançamento do concurso de empreitada.",
+        "en": "The quadrupling of the Northern Line between Alverca and Castanheira do Ribatejo accommodates Porto-Lisbon HSR traffic approaching Lisboa-Oriente. The project received a favorable Environmental Impact Statement in May 2026 and is now awaiting launch of the construction tender."
+      },
+      "details": [
+        { "label": { "pt": "Extensão", "en": "Length" }, "value": "12 km" },
+        { "label": { "pt": "Investimento", "en": "Investment" }, "value": "388 M€" },
+        { "label": { "pt": "Responsável", "en": "Responsible Party" }, "value": "Infraestruturas de Portugal" }
+      ],
+      "plannedSchedule": { "start": "2026-01-01", "end": "2032-12-31" },
+      "map": { "route": true }
+    },
+    {
+      "id": "quadruplicacao-castanheira-azambuja",
+      "chapterId": "porto-lisboa",
+      "displayOrder": 5,
+      "title": {
+        "pt": "Quadruplicação Linha do Norte: Castanheira do Ribatejo - Azambuja",
+        "en": "Quadrupling of the Northern Line: Castanheira do Ribatejo - Azambuja"
+      },
+      "description": {
+        "pt": "Continuidade norte da quadruplicação da Linha do Norte entre Castanheira do Ribatejo e Azambuja (pk 34+100 a 47+000), assegurando a ligação à junção com a LAV junto ao Carregado. A consulta pública de Avaliação de Impacte Ambiental decorreu entre maio e julho de 2026, aguardando emissão da DIA pela APA.",
+        "en": "Northern continuation of the Northern Line quadrupling between Castanheira do Ribatejo and Azambuja (pk 34+100 to 47+000), connecting to the HSR junction near Carregado. The Environmental Impact Assessment public consultation ran from May to July 2026 and is awaiting APA's EIS decision."
+      },
+      "details": [
+        { "label": { "pt": "Extensão", "en": "Length" }, "value": "12,9 km" },
+        { "label": { "pt": "Investimento", "en": "Investment" }, "value": "N/A" },
+        { "label": { "pt": "Responsável", "en": "Responsible Party" }, "value": "Infraestruturas de Portugal" }
+      ],
+      "plannedSchedule": { "start": "2027-01-01", "end": "2033-12-31" },
+      "map": { "route": true }
+    },
+    {
+      "id": "lav-lisboa-madrid-terceira-travessia",
+      "chapterId": "lisboa-madrid",
+      "displayOrder": 1,
+      "title": { "pt": "Terceira Travessia do Tejo", "en": "Third Tagus Crossing" },
+      "description": {
+        "pt": "A Terceira Travessia do Tejo (TTT) é uma ponte rodoferroviária com 4 vias ferroviárias (2 para alta velocidade). É um projeto estruturante que poupará tempos muito significativos na ligação entre Lisboa e qualquer ponto da outra margem do Tejo, incluindo o Algarve. O Estudo Prévio e o Estudo de Impacte Ambiental estão em curso. A construção desta obra de arte estará incluída nas novas concessões das pontes 25 de Abril e Vasco da Gama.",
+        "en": "The Third Tagus Crossing (TTT) is a road-rail bridge with 4 railway tracks (2 for high-speed). It is a major project that will save significant time on the connection between Lisbon and any point on the other margin of the Tagus, including Algarve. The Preliminary Study and Environmental Impact Assessment are underway. The construction of this bridge will be included in the new concessions for the 25 de Abril and Vasco da Gama bridges."
+      },
+      "details": [
+        { "label": { "pt": "Extensão", "en": "Length" }, "value": "~15 km" },
+        { "label": { "pt": "Valor da Adjudicação", "en": "Award Value" }, "value": "N/A" },
+        { "label": { "pt": "Concessionária", "en": "Concessionaire" }, "value": "N/A" }
+      ],
+      "plannedSchedule": { "start": "2029-01-01", "end": "2034-12-31" },
+      "map": { "route": true }
+    },
+    {
+      "id": "lav-lisboa-madrid-barreiro-evora",
+      "chapterId": "lisboa-madrid",
+      "displayOrder": 2,
+      "title": { "pt": "Barreiro - Évora", "en": "Barreiro - Évora" },
+      "description": {
+        "pt": "A ligação entre Barreiro e Évora tem a particularidade de também incluir um bypass ao Aeroporto Luís de Camões (cuja construção será em paralelo), assim como as conexões com as linhas regionais existentes. O estudo prévio e o estudo de impacte ambiental estão em curso. Apesar de ainda não existir muitos detalhes, algumas estimativas podem ser derivadas dos relatórios do novo aeroporto de Lisboa.",
+        "en": "The connection between Barreiro and Évora has the particularity of including a bypass to Luís de Camões Airport (whose construction will be in parallel), as well as connections to existing regional lines. The preliminary study and environmental impact assessment are underway. Although there are not many details yet, some estimates can be derived from the reports of the new Lisbon airport."
+      },
+      "details": [
+        { "label": { "pt": "Extensão", "en": "Length" }, "value": "N/A" },
+        { "label": { "pt": "Valor da Adjudicação", "en": "Award Value" }, "value": "N/A" },
+        { "label": { "pt": "Concessionária", "en": "Concessionaire" }, "value": "N/A" }
+      ],
+      "plannedSchedule": { "start": "2029-01-01", "end": "2034-12-31" },
+      "map": { "route": true }
+    },
+    {
+      "id": "lav-lisboa-madrid-evora-elvas",
+      "chapterId": "lisboa-madrid",
+      "displayOrder": 3,
+      "title": { "pt": "Évora - Elvas (Via Única)", "en": "Évora - Elvas (Single Track)" },
+      "description": {
+        "pt": "Primeira linha de alta velocidade fisicamente concluída em Portugal (via única até 250 km/h em plataforma preparada para futura duplicação). A construção civil ficou concluída em fevereiro de 2026, decorrendo agora a instalação, ensaios e certificação de segurança: abertura faseada prevista com sistema CONVEL no 2.º semestre de 2027 e operação plena com ETCS Nível 2 em 2028.",
+        "en": "Portugal's first physically completed high-speed rail line (single track up to 250 km/h built on a double-track-ready platform). Civil construction finished in February 2026, with signaling installation, dynamic testing, and safety certification now underway: phased opening expected under CONVEL in H2 2027 and full ETCS Level 2 operation in 2028."
+      },
+      "details": [
+        { "label": { "pt": "Extensão", "en": "Length" }, "value": "~80 km" },
+        { "label": { "pt": "Velocidade Máxima", "en": "Maximum Speed" }, "value": "250 km/h" },
+        { "label": { "pt": "Responsável", "en": "Responsible Party" }, "value": "Infraestruturas de Portugal" }
+      ],
+      "plannedSchedule": { "start": "2021-01-01", "end": "2026-12-31" },
+      "map": { "route": true }
+    },
+    {
+      "id": "lav-lisboa-madrid-duplicacao-evora-elvas",
+      "chapterId": "lisboa-madrid",
+      "displayOrder": 4,
+      "title": { "pt": "Duplicação Évora - Elvas", "en": "Duplication Évora - Elvas" },
+      "description": {
+        "pt": "Futura colocação da segunda via na plataforma já preparada entre Évora e Elvas para aumentar a capacidade e eventual velocidade do corredor Lisboa-Madrid após a conclusão da ligação Barreiro-Évora e da ligação transfronteiriça. Ainda não existe calendário oficial confirmado, pelo que estas previsões são especulativas.",
+        "en": "Future installation of the second track on the already-prepared Évora-Elvas platform to increase capacity and potential top speed along the Lisbon-Madrid corridor once Barreiro-Évora and the cross-border link advance. No official timeline is confirmed yet, making this schedule speculative."
+      },
+      "details": [
+        { "label": { "pt": "Extensão", "en": "Length" }, "value": "~80 km" },
+        { "label": { "pt": "Investimento", "en": "Investment" }, "value": "N/A" },
+        { "label": { "pt": "Responsável", "en": "Responsible Party" }, "value": "Infraestruturas de Portugal" }
+      ],
+      "plannedSchedule": { "start": "2030-01-01", "end": "2034-12-31" },
+      "statusOverrideId": "s1",
+      "map": { "route": false }
+    },
+    {
+      "id": "lav-lisboa-madrid-ligacao-transfonteiriça",
+      "chapterId": "lisboa-madrid",
+      "displayOrder": 5,
+      "title": { "pt": "Ligação Transfonteiriça Elvas-Caia", "en": "Cross-Border Connection Elvas-Caia" },
+      "description": {
+        "pt": "A última peça do corredor Lisboa-Madrid é a ligação transfronteiriça entre Elvas-Caia e Badajoz. Prevê-se a construção de uma nova estação em Caia para servir as cidades vizinhas de Elvas (Portugal) e Badajoz (Espanha). O estudo prévio e o estudo de impacte ambiental estão em curso. Ainda não se conhece com exatidão o calendário destes trabalhos, pelo que estas previsões são altamente especulativas.",
+        "en": "The last piece of the Lisbon-Madrid corridor is the cross-border connection between Elvas-Caia and Badajoz. The construction of a new station in Caia is planned to serve the neighboring cities of Elvas (Portugal) and Badajoz (Spain). The preliminary study and environmental impact assessment are underway. The exact schedule for these works is not yet known, so these forecasts are highly speculative."
+      },
+      "details": [
+        { "label": { "pt": "Extensão", "en": "Length" }, "value": "N/A" },
+        { "label": { "pt": "Investimento", "en": "Investment" }, "value": "N/A" },
+        { "label": { "pt": "Responsável", "en": "Responsible Party" }, "value": "Infraestruturas de Portugal" }
+      ],
+      "plannedSchedule": { "start": "2030-01-01", "end": "2034-12-31" },
+      "map": { "route": true }
+    },
+    {
+      "id": "lav-porto-vigo-fase-1",
+      "chapterId": "porto-vigo",
+      "displayOrder": 1,
+      "title": { "pt": "LAV Porto - Vigo: Fase 1", "en": "HSR Porto - Vigo: Phase 1" },
+      "description": {
+        "pt": "Esta fase envolve dois segmentos desconexos: Porto - Aeroporto Francisco Sá Carneiro e Braga - Valença. O Estudo Prévio e o Estudo de Impacte Ambiental foram concluídos e submetidos à APA em junho de 2026 para Avaliação de Impacte Ambiental.",
+        "en": "This phase involves two disconnected segments: Porto - Francisco Sá Carneiro Airport and Braga - Valença. The Preliminary Study and Environmental Impact Assessment were completed and submitted to APA in June 2026 for Environmental Impact Assessment."
+      },
+      "details": [
+        { "label": { "pt": "Extensão", "en": "Length" }, "value": "N/A" },
+        { "label": { "pt": "Investimento", "en": "Investment" }, "value": "N/A" },
+        { "label": { "pt": "Concessionária", "en": "Concessionaire" }, "value": "N/A" }
+      ],
+      "plannedSchedule": { "start": "2028-01-01", "end": "2033-12-31" },
+      "map": { "route": true }
+    },
+    {
+      "id": "lav-porto-vigo-fase-2",
+      "chapterId": "porto-vigo",
+      "displayOrder": 2,
+      "title": { "pt": "LAV Porto - Vigo: Fase 2", "en": "HSR Porto - Vigo: Phase 2" },
+      "description": {
+        "pt": "A Fase 2 da LAV Porto - Vigo corresponde ao segmento Aeroporto Francisco Sá Carneiro - Nine. O Estudo Prévio e o Estudo de Impacte Ambiental foram concluídos e submetidos à APA em julho de 2026 para Avaliação de Impacte Ambiental.",
+        "en": "Phase 2 of the Porto - Vigo HSR corresponds to the Francisco Sá Carneiro Airport - Nine segment. The Preliminary Study and Environmental Impact Assessment were completed and submitted to APA in July 2026 for Environmental Impact Assessment."
+      },
+      "details": [
+        { "label": { "pt": "Extensão", "en": "Length" }, "value": "N/A" },
+        { "label": { "pt": "Investimento", "en": "Investment" }, "value": "N/A" },
+        { "label": { "pt": "Concessionária", "en": "Concessionaire" }, "value": "N/A" }
+      ],
+      "plannedSchedule": { "start": "2028-01-01", "end": "2033-12-31" },
+      "map": { "route": true }
+    },
+    {
+      "id": "sinalizacao-st01",
+      "chapterId": "sinalizacao",
+      "displayOrder": 1,
+      "title": {
+        "pt": "LC+LAV S&T01: Porto - Oiã & Linha do Norte",
+        "en": "LC+LAV S&T01: Porto - Oiã & Northern Line"
+      },
+      "description": {
+        "pt": "Concurso público de conceção, execução e manutenção lançado pela IP (Anúncio n.º 15030/2026, preço base 360 M€) para sistemas de sinalização, ETCS Nível 2, GSM-R e segurança. Abrange o troço de alta velocidade Porto (Campanhã) - Oiã e troços da Rede Ferroviária Nacional convencional (ETCS/GSM-R Entroncamento - Leixões e estações de Lamarosa, Pombal e Alfarelos), incluindo 20 anos de manutenção de sinalização e 12 anos de telecomunicações.",
+        "en": "Design-build-maintain public tender launched by IP (Notice No. 15030/2026, €360M base price) for signaling, ETCS Level 2, GSM-R, and safety systems. Covers the Porto (Campanhã) - Oiã high-speed section alongside conventional National Rail Network sections (Entroncamento - Leixões ETCS/GSM-R and concentration stations at Lamarosa, Pombal, and Alfarelos), with 20-year signaling and 12-year telecoms maintenance."
+      },
+      "details": [
+        { "label": { "pt": "Âmbito", "en": "Scope" }, "value": "LAV Porto–Oiã + RFN (Entroncamento–Leixões)" },
+        { "label": { "pt": "Preço Base", "en": "Base Price" }, "value": "360 M€" },
+        { "label": { "pt": "Responsável", "en": "Responsible Party" }, "value": "Infraestruturas de Portugal" }
+      ],
+      "plannedSchedule": { "start": "2026-01-01", "end": "2030-12-31" },
+      "signalingCoverage": {
+        "projectIds": ["ppp1"],
+        "conventionalScope": {
+          "pt": "Linha do Norte (Entroncamento – Leixões; estações de concentração de Lamarosa, Pombal e Alfarelos)",
+          "en": "Northern Line (Entroncamento – Leixões; Lamarosa, Pombal, and Alfarelos concentration stations)"
+        }
+      },
+      "map": { "route": false, "signal": "sinalizacao-st01" }
+    },
+    {
+      "id": "sinalizacao-evora-elvas",
+      "chapterId": "sinalizacao",
+      "displayOrder": 2,
+      "title": {
+        "pt": "Sinalização Évora - Elvas: CONVEL & ETCS Nível 2",
+        "en": "Évora - Elvas Signaling: CONVEL & ETCS Level 2"
+      },
+      "description": {
+        "pt": "Implementação faseada de sinalização e controlo de velocidade na nova linha Évora - Elvas após a conclusão física da via em fevereiro de 2026. Na 1.ª fase, os ensaios e certificação do sistema CONVEL ficam concluídos no 1.º trimestre de 2027 para entrada ao serviço no 2.º semestre de 2027; na 2.ª fase (contrato Alstom), a certificação plena do ETCS Nível 2 está prevista para 2028.",
+        "en": "Phased signaling and train-control deployment on the new Évora - Elvas line following track completion in February 2026. Phase 1 completes CONVEL testing and certification in Q1 2027 for H2 2027 service launch; Phase 2 completes full ETCS Level 2 certification (Alstom contract) in 2028."
+      },
+      "details": [
+        { "label": { "pt": "Sistemas", "en": "Systems" }, "value": "CONVEL (2027) → ETCS Nível 2 (2028)" },
+        { "label": { "pt": "Extensão", "en": "Coverage" }, "value": "~80 km (Évora – Elvas)" },
+        { "label": { "pt": "Responsável", "en": "Responsible Party" }, "value": "Infraestruturas de Portugal" }
+      ],
+      "plannedSchedule": { "start": "2021-11-01", "end": "2027-12-31" },
+      "signalingCoverage": {
+        "projectIds": ["lav-lisboa-madrid-evora-elvas"]
+      },
+      "map": { "route": false, "signal": "sinalizacao-evora-elvas" }
+    },
+    {
+      "id": "comboios",
+      "chapterId": "comboios-portugal",
+      "displayOrder": 1,
+      "title": { "pt": "Comboios de Portugal: Material Circulante", "en": "Comboios de Portugal: Rolling Stock" },
+      "description": {
+        "pt": "A Comboios de Portugal lançou um concurso de aquisição para 12 automotoras de alta velocidade (+8 em opção, preço base de 504M€). Em setembro de 2026, a Alstom e a Patentes Talgo foram pré-qualificadas e convidadas a apresentar propostas. A assinatura do contrato está prevista para o 1.º trimestre de 2027 e a entrega da primeira unidade para o 1.º trimestre de 2031.",
+        "en": "Comboios de Portugal launched a procurement tender for 12 high-speed train units (+8 option, €504M base price). In September 2026, Alstom and Patentes Talgo were pre-qualified and invited to submit bids. Contract signature is expected in Q1 2027 with first unit delivery scheduled for Q1 2031."
+      },
+      "details": [
+        { "label": { "pt": "Quantidade", "en": "Quantity" }, "value": "12 Unidades (+8 Opção)" },
+        { "label": { "pt": "Investimento", "en": "Investment" }, "value": "~504M€" },
+        { "label": { "pt": "Velocidade Máxima", "en": "Maximum Speed" }, "value": "300 km/h" }
+      ],
+      "plannedSchedule": { "start": "2026-01-01", "end": "2030-12-31" },
+      "rollingStock": {
+        "baseUnits": 12,
+        "optionUnits": 8,
+        "carsPerUnit": 10,
+        "unitLengthLabel": { "pt": "~ 200 metros", "en": "~ 200 meters" },
+        "unitStatuses": []
+      },
+      "map": { "route": false }
+    }
+  ],
+  "map": {
+    "routes": [
+      {
+        "projectId": "ppp1",
+        "pathD": "M 315,765 L 310,785 L 275,920 L 290, 945",
+        "hitboxes": [{ "x": -100, "y": 765, "width": 1100, "height": 180 }]
+      },
+      {
+        "projectId": "ppp2",
+        "pathD": "M 290,945 L 315,1055 L 310,1075",
+        "hitboxes": [{ "x": -100, "y": 945, "width": 1100, "height": 130 }]
+      },
+      {
+        "projectId": "ppp3",
+        "pathD": "M 310,1075 L 280,1200 L 155,1430",
+        "hitboxes": [{ "x": -100, "y": 1075, "width": 1100, "height": 355 }]
+      },
+      {
+        "projectId": "quadruplicacao-castanheira-azambuja",
+        "pathD": "M 155,1430 L 145,1450",
+        "dashed": true,
+        "thin": true,
+        "hitboxes": [{ "x": -100, "y": 1430, "width": 1100, "height": 20 }]
+      },
+      {
+        "projectId": "quadruplicacao-linha-norte",
+        "pathD": "M 145,1450 L 135,1470",
+        "dashed": true,
+        "thin": true,
+        "hitboxes": [{ "x": -100, "y": 1450, "width": 1100, "height": 20 }]
+      },
+      {
+        "projectId": "lav-porto-vigo-fase-1",
+        "pathD": "M 315,765 L 295,745 M 345,665 L 320,595 L 310,515",
+        "hitboxes": [
+          { "x": -100, "y": 745, "width": 1100, "height": 20 },
+          { "x": -100, "y": 515, "width": 1100, "height": 150 }
+        ]
+      },
+      {
+        "projectId": "lav-porto-vigo-fase-2",
+        "pathD": "M 295,745 L 320,685",
+        "hitboxes": [{ "x": -100, "y": 685, "width": 1100, "height": 60 }]
+      },
+      {
+        "projectId": "lav-lisboa-madrid-terceira-travessia",
+        "pathD": "M 135,1470 L 150,1490",
+        "hitboxes": [{ "x": 135, "y": 1470, "width": 15, "height": 20 }]
+      },
+      {
+        "projectId": "lav-lisboa-madrid-barreiro-evora",
+        "pathD": "M 150,1490 L 220,1490 L 280,1510 L 340,1530 L 400,1550",
+        "hitboxes": [{ "x": 150, "y": 1490, "width": 250, "height": 60 }]
+      },
+      {
+        "projectId": "lav-lisboa-madrid-evora-elvas",
+        "pathD": "M 400,1550 L 500,1520 L 600,1472",
+        "hitboxes": [{ "x": 400, "y": 1472, "width": 200, "height": 78 }]
+      },
+      {
+        "projectId": "lav-lisboa-madrid-ligacao-transfonteiriça",
+        "pathD": "M 600,1472 L 620,1472",
+        "hitboxes": [{ "x": 600, "y": 1472, "width": 20, "height": 1 }]
+      }
+    ],
+    "signals": [
+      {
+        "projectId": "sinalizacao-st01",
+        "x": 215,
+        "y": 920,
+        "overlayPathD": "M 295,755 L 315,765 L 310,785 L 275,920 L 290,945 L 315,1055 L 310,1075 L 265,1215 L 205,1335"
+      },
+      {
+        "projectId": "sinalizacao-evora-elvas",
+        "x": 490,
+        "y": 1545,
+        "overlayPathD": "M 400,1550 L 500,1520 L 600,1472"
+      }
+    ],
+    "stations": [
+      { "id": "campanha", "label": "Campanhã", "cx": 315, "cy": 765, "projectIds": ["ppp1"] },
+      { "id": "santo-ovidio", "label": "Santo Ovídio", "cx": 310, "cy": 785, "projectIds": ["ppp1"] },
+      { "id": "aveiro", "label": "Aveiro", "cx": 275, "cy": 920, "projectIds": ["ppp1"] },
+      { "id": "coimbra-b", "label": "Coimbra-B", "cx": 315, "cy": 1055, "projectIds": ["ppp2"] },
+      { "id": "leiria", "label": "Leiria", "cx": 280, "cy": 1200, "projectIds": ["ppp3"] },
+      {
+        "id": "lisboa-oriente",
+        "label": "Lisboa-Oriente",
+        "cx": 135,
+        "cy": 1470,
+        "labelOffsetY": -6,
+        "projectIds": ["quadruplicacao-linha-norte", "lav-lisboa-madrid-terceira-travessia"]
+      },
+      {
+        "id": "aeroporto-fsc",
+        "label": "Aeroporto Francisco Sá Carneiro",
+        "cx": 295,
+        "cy": 745,
+        "labelOffsetY": -8,
+        "projectIds": ["lav-porto-vigo-fase-1", "lav-porto-vigo-fase-2"]
+      },
+      {
+        "id": "nine",
+        "label": "Nine",
+        "cx": 320,
+        "cy": 685,
+        "labelOffsetY": 8,
+        "projectIds": ["lav-porto-vigo-fase-2"]
+      },
+      {
+        "id": "braga",
+        "label": "Braga",
+        "cx": 345,
+        "cy": 665,
+        "labelOffsetY": -8,
+        "projectIds": ["lav-porto-vigo-fase-1"]
+      },
+      {
+        "id": "ponte-de-lima",
+        "label": "Ponte de Lima",
+        "cx": 320,
+        "cy": 595,
+        "labelOffsetY": -6,
+        "projectIds": ["lav-porto-vigo-fase-1"]
+      },
+      {
+        "id": "valenca",
+        "label": "Valença",
+        "cx": 310,
+        "cy": 515,
+        "labelOffsetY": -6,
+        "projectIds": ["lav-porto-vigo-fase-1"]
+      },
+      {
+        "id": "aeroporto-luis-camoes",
+        "label": "Aeroporto Luís de Camões",
+        "cx": 220,
+        "cy": 1490,
+        "labelOffsetY": -6,
+        "projectIds": ["lav-lisboa-madrid-barreiro-evora"]
+      },
+      {
+        "id": "evora",
+        "label": "Évora",
+        "cx": 400,
+        "cy": 1550,
+        "labelOffsetY": 10,
+        "projectIds": ["lav-lisboa-madrid-barreiro-evora", "lav-lisboa-madrid-evora-elvas", "lav-lisboa-madrid-duplicacao-evora-elvas"]
+      },
+      {
+        "id": "elvas-caia",
+        "label": "Elvas-Caia",
+        "cx": 600,
+        "cy": 1472,
+        "labelOffsetY": 14,
+        "projectIds": ["lav-lisboa-madrid-evora-elvas", "lav-lisboa-madrid-duplicacao-evora-elvas", "lav-lisboa-madrid-ligacao-transfonteiriça"]
+      }
+    ]
+  }
+}

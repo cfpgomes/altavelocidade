@@ -1,0 +1,1296 @@
+{
+  "$schema": "./schemas/intervals.schema.json",
+  "intervals": [
+    {
+      "id": "ppp1-s1",
+      "projectId": "ppp1",
+      "statusTypeId": "s1",
+      "startMilestoneId": "ppp1-m-s1-start",
+      "endMilestoneId": "ppp1-m-dia-start",
+      "containedMilestoneIds": ["ppp1-milestone-1"],
+      "label": {
+        "pt": "Estudo Prévio e EIA",
+        "en": "Preliminary Study & EIA"
+      }
+    },
+    {
+      "id": "ppp1-s2",
+      "projectId": "ppp1",
+      "statusTypeId": "s2",
+      "startMilestoneId": "ppp1-m-dia-start",
+      "endMilestoneId": "ppp1-m-dia-approved",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Avaliação de Impacte Ambiental (AIA)",
+        "en": "Environmental Impact Assessment (EIA)"
+      }
+    },
+    {
+      "id": "ppp1-s3",
+      "projectId": "ppp1",
+      "statusTypeId": "s3",
+      "startMilestoneId": "ppp1-m-tender-launch",
+      "endMilestoneId": "ppp1-m-eval-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Concurso Público Internacional",
+        "en": "International Public Tender"
+      }
+    },
+    {
+      "id": "ppp1-s4",
+      "projectId": "ppp1",
+      "statusTypeId": "s4",
+      "startMilestoneId": "ppp1-m-eval-start",
+      "endMilestoneId": "ppp1-milestone-3",
+      "containedMilestoneIds": ["ppp1-milestone-2"],
+      "label": {
+        "pt": "Avaliação, Adjudicação e Fecho Financeiro",
+        "en": "Evaluation, Award & Financial Close"
+      }
+    },
+    {
+      "id": "ppp1-s5",
+      "projectId": "ppp1",
+      "statusTypeId": "s5",
+      "startMilestoneId": "ppp1-milestone-3",
+      "endMilestoneId": "ppp1-milestone-10",
+      "containedMilestoneIds": [
+        "ppp1-milestone-4",
+        "ppp1-milestone-5",
+        "ppp1-milestone-6",
+        "ppp1-milestone-7",
+        "ppp1-milestone-8",
+        "ppp1-milestone-9"
+      ],
+      "label": {
+        "pt": "Visto TdC, Projeto de Execução e RECAPE / DCAPE",
+        "en": "Court Clearance, Detailed Design & RECAPE / DCAPE"
+      }
+    },
+    {
+      "id": "ppp1-s6",
+      "projectId": "ppp1",
+      "statusTypeId": "s6",
+      "startMilestoneId": "ppp1-milestone-11",
+      "endMilestoneId": "ppp1-m-testing-start",
+      "containedMilestoneIds": ["ppp1-milestone-12"],
+      "label": {
+        "pt": "Obras em Curso (Previsão de fim)",
+        "en": "Construction Underway (Forecast end)"
+      }
+    },
+    {
+      "id": "ppp1-s7",
+      "projectId": "ppp1",
+      "statusTypeId": "s7",
+      "startMilestoneId": "ppp1-m-testing-start",
+      "endMilestoneId": "ppp1-m-service-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Ensaios e Certificação (Previsão)",
+        "en": "Testing & Certification (Forecast)"
+      }
+    },
+    {
+      "id": "ppp1-s8",
+      "projectId": "ppp1",
+      "statusTypeId": "s8",
+      "startMilestoneId": "ppp1-m-service-start",
+      "endMilestoneId": "ppp1-m-service-end",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Em Serviço (Previsão)",
+        "en": "In Service (Forecast)"
+      }
+    },
+    {
+      "id": "ppp2-s1",
+      "projectId": "ppp2",
+      "statusTypeId": "s1",
+      "startMilestoneId": "ppp2-m-s1-start",
+      "endMilestoneId": "ppp2-m-dia-start",
+      "containedMilestoneIds": ["ppp2-milestone-1"],
+      "label": {
+        "pt": "Estudo Prévio e EIA",
+        "en": "Preliminary Study & EIA"
+      }
+    },
+    {
+      "id": "ppp2-s2",
+      "projectId": "ppp2",
+      "statusTypeId": "s2",
+      "startMilestoneId": "ppp2-m-dia-start",
+      "endMilestoneId": "ppp2-m-dia-approved",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Avaliação de Impacte Ambiental (AIA)",
+        "en": "Environmental Impact Assessment (EIA)"
+      }
+    },
+    {
+      "id": "ppp2-s3-1",
+      "projectId": "ppp2",
+      "statusTypeId": "s3",
+      "startMilestoneId": "ppp2-milestone-2",
+      "endMilestoneId": "ppp2-milestone-3",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Concurso Público Internacional (1.º Concurso)",
+        "en": "International Public Tender (1st Tender)"
+      }
+    },
+    {
+      "id": "ppp2-s4-1",
+      "projectId": "ppp2",
+      "statusTypeId": "s4",
+      "startMilestoneId": "ppp2-milestone-3",
+      "endMilestoneId": "ppp2-milestone-4",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Avaliação e Exclusão da Proposta Única",
+        "en": "Evaluation & Exclusion of Sole Bid"
+      }
+    },
+    {
+      "id": "ppp2-s3-2",
+      "projectId": "ppp2",
+      "statusTypeId": "s3",
+      "startMilestoneId": "ppp2-milestone-6",
+      "endMilestoneId": "ppp2-milestone-7",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Concurso Público Internacional (Relançamento)",
+        "en": "International Public Tender (Relaunch)"
+      }
+    },
+    {
+      "id": "ppp2-s4-2",
+      "projectId": "ppp2",
+      "statusTypeId": "s4",
+      "startMilestoneId": "ppp2-milestone-7",
+      "endMilestoneId": "ppp2-m-contract-start",
+      "containedMilestoneIds": ["ppp2-milestone-8", "ppp2-milestone-9"],
+      "label": {
+        "pt": "Avaliação, Adjudicação e Fecho Financeiro",
+        "en": "Evaluation, Award & Financial Close"
+      }
+    },
+    {
+      "id": "ppp2-s5",
+      "projectId": "ppp2",
+      "statusTypeId": "s5",
+      "startMilestoneId": "ppp2-m-contract-start",
+      "endMilestoneId": "ppp2-m-construction-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Visto TdC, Projeto de Execução e RECAPE / DCAPE (Previsão)",
+        "en": "Court Clearance, Detailed Design & RECAPE / DCAPE (Forecast)"
+      }
+    },
+    {
+      "id": "ppp2-s6",
+      "projectId": "ppp2",
+      "statusTypeId": "s6",
+      "startMilestoneId": "ppp2-m-construction-start",
+      "endMilestoneId": "ppp2-m-testing-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Obras em Curso (Previsão)",
+        "en": "Construction Phase (Forecast)"
+      }
+    },
+    {
+      "id": "ppp2-s7",
+      "projectId": "ppp2",
+      "statusTypeId": "s7",
+      "startMilestoneId": "ppp2-m-testing-start",
+      "endMilestoneId": "ppp2-m-service-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Ensaios e Certificação (Previsão)",
+        "en": "Testing & Certification (Forecast)"
+      }
+    },
+    {
+      "id": "ppp2-s8",
+      "projectId": "ppp2",
+      "statusTypeId": "s8",
+      "startMilestoneId": "ppp2-m-service-start",
+      "endMilestoneId": "ppp2-m-service-end",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Em Serviço (Previsão)",
+        "en": "In Service (Forecast)"
+      }
+    },
+    {
+      "id": "ppp3-s1",
+      "projectId": "ppp3",
+      "statusTypeId": "s1",
+      "startMilestoneId": "ppp3-m-s1-start",
+      "endMilestoneId": "ppp3-m-dia-start",
+      "containedMilestoneIds": ["ppp3-milestone-1"],
+      "label": {
+        "pt": "Estudo Prévio e EIA",
+        "en": "Preliminary Study & EIA"
+      }
+    },
+    {
+      "id": "ppp3-s2",
+      "projectId": "ppp3",
+      "statusTypeId": "s2",
+      "startMilestoneId": "ppp3-m-dia-start",
+      "endMilestoneId": "ppp3-milestone-2",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Avaliação de Impacte Ambiental (AIA)",
+        "en": "Environmental Impact Assessment (EIA)"
+      }
+    },
+    {
+      "id": "ppp3-s3",
+      "projectId": "ppp3",
+      "statusTypeId": "s3",
+      "startMilestoneId": "ppp3-m-s3-start",
+      "endMilestoneId": "ppp3-m-s4-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Concurso Público Internacional (Previsão)",
+        "en": "International Public Tender (Forecast)"
+      }
+    },
+    {
+      "id": "ppp3-s4",
+      "projectId": "ppp3",
+      "statusTypeId": "s4",
+      "startMilestoneId": "ppp3-m-s4-start",
+      "endMilestoneId": "ppp3-m-s5-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Avaliação, Adjudicação e Fecho Financeiro (Previsão)",
+        "en": "Evaluation, Award & Financial Close (Forecast)"
+      }
+    },
+    {
+      "id": "ppp3-s5",
+      "projectId": "ppp3",
+      "statusTypeId": "s5",
+      "startMilestoneId": "ppp3-m-s5-start",
+      "endMilestoneId": "ppp3-m-s6-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Visto TdC, Projeto de Execução e RECAPE / DCAPE (Previsão)",
+        "en": "Court Clearance, Detailed Design & RECAPE / DCAPE (Forecast)"
+      }
+    },
+    {
+      "id": "ppp3-s6",
+      "projectId": "ppp3",
+      "statusTypeId": "s6",
+      "startMilestoneId": "ppp3-m-s6-start",
+      "endMilestoneId": "ppp3-m-s7-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Obras em Curso (Previsão)",
+        "en": "Construction Phase (Forecast)"
+      }
+    },
+    {
+      "id": "ppp3-s7",
+      "projectId": "ppp3",
+      "statusTypeId": "s7",
+      "startMilestoneId": "ppp3-m-s7-start",
+      "endMilestoneId": "ppp3-m-s8-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Ensaios e Certificação (Previsão)",
+        "en": "Testing & Certification (Forecast)"
+      }
+    },
+    {
+      "id": "ppp3-s8",
+      "projectId": "ppp3",
+      "statusTypeId": "s8",
+      "startMilestoneId": "ppp3-m-s8-start",
+      "endMilestoneId": "ppp3-m-s8-end",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Em Serviço (Previsão)",
+        "en": "In Service (Forecast)"
+      }
+    },
+    {
+      "id": "quadruplicacao-linha-norte-s1",
+      "projectId": "quadruplicacao-linha-norte",
+      "statusTypeId": "s1",
+      "startMilestoneId": "quadruplicacao-linha-norte-m-s1-start",
+      "endMilestoneId": "quadruplicacao-linha-norte-m-s2-start",
+      "containedMilestoneIds": ["quadruplicacao-linha-norte-milestone-1"],
+      "label": {
+        "pt": "Estudo Prévio e EIA",
+        "en": "Preliminary Study & EIA"
+      }
+    },
+    {
+      "id": "quadruplicacao-linha-norte-s2",
+      "projectId": "quadruplicacao-linha-norte",
+      "statusTypeId": "s2",
+      "startMilestoneId": "quadruplicacao-linha-norte-m-s2-start",
+      "endMilestoneId": "quadruplicacao-linha-norte-milestone-2",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Avaliação Ambiental (AIA)",
+        "en": "Environmental Assessment (EIA)"
+      }
+    },
+    {
+      "id": "quadruplicacao-linha-norte-s3",
+      "projectId": "quadruplicacao-linha-norte",
+      "statusTypeId": "s3",
+      "startMilestoneId": "quadruplicacao-linha-norte-m-s3-start",
+      "endMilestoneId": "quadruplicacao-linha-norte-m-s4-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Concurso Público (Previsão)",
+        "en": "Public Tender (Forecast)"
+      }
+    },
+    {
+      "id": "quadruplicacao-linha-norte-s4",
+      "projectId": "quadruplicacao-linha-norte",
+      "statusTypeId": "s4",
+      "startMilestoneId": "quadruplicacao-linha-norte-m-s4-start",
+      "endMilestoneId": "quadruplicacao-linha-norte-m-s5-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Avaliação e Adjudicação (Previsão)",
+        "en": "Evaluation & Award (Forecast)"
+      }
+    },
+    {
+      "id": "quadruplicacao-linha-norte-s5",
+      "projectId": "quadruplicacao-linha-norte",
+      "statusTypeId": "s5",
+      "startMilestoneId": "quadruplicacao-linha-norte-m-s5-start",
+      "endMilestoneId": "quadruplicacao-linha-norte-m-s6-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Projeto, Visto TdC e RECAPE / DCAPE (Previsão)",
+        "en": "Design, Court Clearance & RECAPE / DCAPE (Forecast)"
+      }
+    },
+    {
+      "id": "quadruplicacao-linha-norte-s6",
+      "projectId": "quadruplicacao-linha-norte",
+      "statusTypeId": "s6",
+      "startMilestoneId": "quadruplicacao-linha-norte-m-s6-start",
+      "endMilestoneId": "quadruplicacao-linha-norte-m-s7-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Obras em Curso (Previsão)",
+        "en": "Construction Phase (Forecast)"
+      }
+    },
+    {
+      "id": "quadruplicacao-linha-norte-s7",
+      "projectId": "quadruplicacao-linha-norte",
+      "statusTypeId": "s7",
+      "startMilestoneId": "quadruplicacao-linha-norte-m-s7-start",
+      "endMilestoneId": "quadruplicacao-linha-norte-m-s8-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Ensaios e Certificação (Previsão)",
+        "en": "Testing & Certification (Forecast)"
+      }
+    },
+    {
+      "id": "quadruplicacao-linha-norte-s8",
+      "projectId": "quadruplicacao-linha-norte",
+      "statusTypeId": "s8",
+      "startMilestoneId": "quadruplicacao-linha-norte-m-s8-start",
+      "endMilestoneId": "quadruplicacao-linha-norte-m-s8-end",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Em Serviço (Previsão)",
+        "en": "In Service (Forecast)"
+      }
+    },
+    {
+      "id": "quadruplicacao-castanheira-azambuja-s1",
+      "projectId": "quadruplicacao-castanheira-azambuja",
+      "statusTypeId": "s1",
+      "startMilestoneId": "quadruplicacao-castanheira-azambuja-m-s1-start",
+      "endMilestoneId": "quadruplicacao-castanheira-azambuja-m-s2-start",
+      "containedMilestoneIds": [
+        "quadruplicacao-castanheira-azambuja-milestone-1",
+        "quadruplicacao-castanheira-azambuja-milestone-2"
+      ],
+      "label": {
+        "pt": "Estudo Prévio, Projeto e EIA",
+        "en": "Preliminary Study, Design & EIA"
+      }
+    },
+    {
+      "id": "quadruplicacao-castanheira-azambuja-s2",
+      "projectId": "quadruplicacao-castanheira-azambuja",
+      "statusTypeId": "s2",
+      "startMilestoneId": "quadruplicacao-castanheira-azambuja-m-s2-start",
+      "endMilestoneId": "quadruplicacao-castanheira-azambuja-m-s2-end",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Avaliação Ambiental (AIA)",
+        "en": "Environmental Assessment (EIA)"
+      }
+    },
+    {
+      "id": "quadruplicacao-castanheira-azambuja-s3",
+      "projectId": "quadruplicacao-castanheira-azambuja",
+      "statusTypeId": "s3",
+      "startMilestoneId": "quadruplicacao-castanheira-azambuja-m-s3-start",
+      "endMilestoneId": "quadruplicacao-castanheira-azambuja-m-s4-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Concurso Público (Previsão)",
+        "en": "Public Tender (Forecast)"
+      }
+    },
+    {
+      "id": "quadruplicacao-castanheira-azambuja-s4",
+      "projectId": "quadruplicacao-castanheira-azambuja",
+      "statusTypeId": "s4",
+      "startMilestoneId": "quadruplicacao-castanheira-azambuja-m-s4-start",
+      "endMilestoneId": "quadruplicacao-castanheira-azambuja-m-s5-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Avaliação e Adjudicação (Previsão)",
+        "en": "Evaluation & Award (Forecast)"
+      }
+    },
+    {
+      "id": "quadruplicacao-castanheira-azambuja-s5",
+      "projectId": "quadruplicacao-castanheira-azambuja",
+      "statusTypeId": "s5",
+      "startMilestoneId": "quadruplicacao-castanheira-azambuja-m-s5-start",
+      "endMilestoneId": "quadruplicacao-castanheira-azambuja-m-s6-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Projeto, Visto TdC e RECAPE / DCAPE (Previsão)",
+        "en": "Design, Court Clearance & RECAPE / DCAPE (Forecast)"
+      }
+    },
+    {
+      "id": "quadruplicacao-castanheira-azambuja-s6",
+      "projectId": "quadruplicacao-castanheira-azambuja",
+      "statusTypeId": "s6",
+      "startMilestoneId": "quadruplicacao-castanheira-azambuja-m-s6-start",
+      "endMilestoneId": "quadruplicacao-castanheira-azambuja-m-s7-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Obras em Curso (Previsão)",
+        "en": "Construction Phase (Forecast)"
+      }
+    },
+    {
+      "id": "quadruplicacao-castanheira-azambuja-s7",
+      "projectId": "quadruplicacao-castanheira-azambuja",
+      "statusTypeId": "s7",
+      "startMilestoneId": "quadruplicacao-castanheira-azambuja-m-s7-start",
+      "endMilestoneId": "quadruplicacao-castanheira-azambuja-m-s8-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Ensaios e Certificação (Previsão)",
+        "en": "Testing & Certification (Forecast)"
+      }
+    },
+    {
+      "id": "quadruplicacao-castanheira-azambuja-s8",
+      "projectId": "quadruplicacao-castanheira-azambuja",
+      "statusTypeId": "s8",
+      "startMilestoneId": "quadruplicacao-castanheira-azambuja-m-s8-start",
+      "endMilestoneId": "quadruplicacao-castanheira-azambuja-m-s8-end",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Em Serviço (Previsão)",
+        "en": "In Service (Forecast)"
+      }
+    },
+    {
+      "id": "lav-lisboa-madrid-terceira-travessia-s1",
+      "projectId": "lav-lisboa-madrid-terceira-travessia",
+      "statusTypeId": "s1",
+      "startMilestoneId": "lav-lisboa-madrid-terceira-travessia-milestone-1",
+      "endMilestoneId": "lav-lisboa-madrid-terceira-travessia-m-dia-start",
+      "containedMilestoneIds": [
+        "lav-lisboa-madrid-terceira-travessia-milestone-2",
+        "lav-lisboa-madrid-terceira-travessia-milestone-3"
+      ],
+      "label": {
+        "pt": "Estudo Prévio e EIA",
+        "en": "Preliminary Study & EIA"
+      }
+    },
+    {
+      "id": "lav-lisboa-madrid-terceira-travessia-s2",
+      "projectId": "lav-lisboa-madrid-terceira-travessia",
+      "statusTypeId": "s2",
+      "startMilestoneId": "lav-lisboa-madrid-terceira-travessia-m-dia-start",
+      "endMilestoneId": "lav-lisboa-madrid-terceira-travessia-m-s2-end",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Avaliação Ambiental (AIA) (Previsão)",
+        "en": "Environmental Assessment (EIA) (Forecast)"
+      }
+    },
+    {
+      "id": "lav-lisboa-madrid-terceira-travessia-s3",
+      "projectId": "lav-lisboa-madrid-terceira-travessia",
+      "statusTypeId": "s3",
+      "startMilestoneId": "lav-lisboa-madrid-terceira-travessia-m-s3-start",
+      "endMilestoneId": "lav-lisboa-madrid-terceira-travessia-m-s4-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Concurso Público Internacional (Previsão)",
+        "en": "International Public Tender (Forecast)"
+      }
+    },
+    {
+      "id": "lav-lisboa-madrid-terceira-travessia-s4",
+      "projectId": "lav-lisboa-madrid-terceira-travessia",
+      "statusTypeId": "s4",
+      "startMilestoneId": "lav-lisboa-madrid-terceira-travessia-m-s4-start",
+      "endMilestoneId": "lav-lisboa-madrid-terceira-travessia-m-s5-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Avaliação e Adjudicação (Previsão)",
+        "en": "Evaluation & Award (Forecast)"
+      }
+    },
+    {
+      "id": "lav-lisboa-madrid-terceira-travessia-s5",
+      "projectId": "lav-lisboa-madrid-terceira-travessia",
+      "statusTypeId": "s5",
+      "startMilestoneId": "lav-lisboa-madrid-terceira-travessia-m-s5-start",
+      "endMilestoneId": "lav-lisboa-madrid-terceira-travessia-m-s6-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Projeto, Visto TdC e RECAPE / DCAPE (Previsão)",
+        "en": "Design, Court Clearance & RECAPE / DCAPE (Forecast)"
+      }
+    },
+    {
+      "id": "lav-lisboa-madrid-terceira-travessia-s6",
+      "projectId": "lav-lisboa-madrid-terceira-travessia",
+      "statusTypeId": "s6",
+      "startMilestoneId": "lav-lisboa-madrid-terceira-travessia-m-s6-start",
+      "endMilestoneId": "lav-lisboa-madrid-terceira-travessia-m-s7-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Obras em Curso (Previsão)",
+        "en": "Construction Phase (Forecast)"
+      }
+    },
+    {
+      "id": "lav-lisboa-madrid-terceira-travessia-s7",
+      "projectId": "lav-lisboa-madrid-terceira-travessia",
+      "statusTypeId": "s7",
+      "startMilestoneId": "lav-lisboa-madrid-terceira-travessia-m-s7-start",
+      "endMilestoneId": "lav-lisboa-madrid-terceira-travessia-m-s8-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Ensaios e Certificação (Previsão)",
+        "en": "Testing & Certification (Forecast)"
+      }
+    },
+    {
+      "id": "lav-lisboa-madrid-terceira-travessia-s8",
+      "projectId": "lav-lisboa-madrid-terceira-travessia",
+      "statusTypeId": "s8",
+      "startMilestoneId": "lav-lisboa-madrid-terceira-travessia-m-s8-start",
+      "endMilestoneId": "lav-lisboa-madrid-terceira-travessia-m-s8-end",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Em Serviço (Previsão)",
+        "en": "In Service (Forecast)"
+      }
+    },
+    {
+      "id": "lav-lisboa-madrid-barreiro-evora-s1",
+      "projectId": "lav-lisboa-madrid-barreiro-evora",
+      "statusTypeId": "s1",
+      "startMilestoneId": "lav-lisboa-madrid-barreiro-evora-milestone-1",
+      "endMilestoneId": "lav-lisboa-madrid-barreiro-evora-m-dia-start",
+      "containedMilestoneIds": ["lav-lisboa-madrid-barreiro-evora-milestone-2"],
+      "label": {
+        "pt": "Estudo Prévio e EIA",
+        "en": "Preliminary Study & EIA"
+      }
+    },
+    {
+      "id": "lav-lisboa-madrid-barreiro-evora-s2",
+      "projectId": "lav-lisboa-madrid-barreiro-evora",
+      "statusTypeId": "s2",
+      "startMilestoneId": "lav-lisboa-madrid-barreiro-evora-m-dia-start",
+      "endMilestoneId": "lav-lisboa-madrid-barreiro-evora-m-s2-end",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Avaliação Ambiental (AIA) (Previsão)",
+        "en": "Environmental Assessment (EIA) (Forecast)"
+      }
+    },
+    {
+      "id": "lav-lisboa-madrid-barreiro-evora-s3",
+      "projectId": "lav-lisboa-madrid-barreiro-evora",
+      "statusTypeId": "s3",
+      "startMilestoneId": "lav-lisboa-madrid-barreiro-evora-m-s3-start",
+      "endMilestoneId": "lav-lisboa-madrid-barreiro-evora-m-s4-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Concurso Público Internacional (Previsão)",
+        "en": "International Public Tender (Forecast)"
+      }
+    },
+    {
+      "id": "lav-lisboa-madrid-barreiro-evora-s4",
+      "projectId": "lav-lisboa-madrid-barreiro-evora",
+      "statusTypeId": "s4",
+      "startMilestoneId": "lav-lisboa-madrid-barreiro-evora-m-s4-start",
+      "endMilestoneId": "lav-lisboa-madrid-barreiro-evora-m-s5-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Avaliação e Adjudicação (Previsão)",
+        "en": "Evaluation & Award (Forecast)"
+      }
+    },
+    {
+      "id": "lav-lisboa-madrid-barreiro-evora-s5",
+      "projectId": "lav-lisboa-madrid-barreiro-evora",
+      "statusTypeId": "s5",
+      "startMilestoneId": "lav-lisboa-madrid-barreiro-evora-m-s5-start",
+      "endMilestoneId": "lav-lisboa-madrid-barreiro-evora-m-s6-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Projeto, Visto TdC e RECAPE / DCAPE (Previsão)",
+        "en": "Design, Court Clearance & RECAPE / DCAPE (Forecast)"
+      }
+    },
+    {
+      "id": "lav-lisboa-madrid-barreiro-evora-s6",
+      "projectId": "lav-lisboa-madrid-barreiro-evora",
+      "statusTypeId": "s6",
+      "startMilestoneId": "lav-lisboa-madrid-barreiro-evora-m-s6-start",
+      "endMilestoneId": "lav-lisboa-madrid-barreiro-evora-m-s7-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Obras em Curso (Previsão)",
+        "en": "Construction Phase (Forecast)"
+      }
+    },
+    {
+      "id": "lav-lisboa-madrid-barreiro-evora-s7",
+      "projectId": "lav-lisboa-madrid-barreiro-evora",
+      "statusTypeId": "s7",
+      "startMilestoneId": "lav-lisboa-madrid-barreiro-evora-m-s7-start",
+      "endMilestoneId": "lav-lisboa-madrid-barreiro-evora-m-s8-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Ensaios e Certificação (Previsão)",
+        "en": "Testing & Certification (Forecast)"
+      }
+    },
+    {
+      "id": "lav-lisboa-madrid-barreiro-evora-s8",
+      "projectId": "lav-lisboa-madrid-barreiro-evora",
+      "statusTypeId": "s8",
+      "startMilestoneId": "lav-lisboa-madrid-barreiro-evora-m-s8-start",
+      "endMilestoneId": "lav-lisboa-madrid-barreiro-evora-m-s8-end",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Em Serviço (Previsão)",
+        "en": "In Service (Forecast)"
+      }
+    },
+    {
+      "id": "lav-lisboa-madrid-evora-elvas-s6",
+      "projectId": "lav-lisboa-madrid-evora-elvas",
+      "statusTypeId": "s6",
+      "startMilestoneId": "lav-lisboa-madrid-evora-elvas-m-s6-start",
+      "endMilestoneId": "lav-lisboa-madrid-evora-elvas-m-s7-start",
+      "containedMilestoneIds": [
+        "lav-lisboa-madrid-evora-elvas-milestone-track",
+        "lav-lisboa-madrid-evora-elvas-milestone-1"
+      ],
+      "label": {
+        "pt": "Construção Civil da Via Única (Concluída)",
+        "en": "Single-Track Civil Construction (Completed)"
+      }
+    },
+    {
+      "id": "lav-lisboa-madrid-evora-elvas-s7",
+      "projectId": "lav-lisboa-madrid-evora-elvas",
+      "statusTypeId": "s7",
+      "startMilestoneId": "lav-lisboa-madrid-evora-elvas-m-s7-start",
+      "endMilestoneId": "lav-lisboa-madrid-evora-elvas-m-s8-start",
+      "containedMilestoneIds": ["lav-lisboa-madrid-evora-elvas-milestone-convel"],
+      "label": {
+        "pt": "Ensaios e Certificação (CONVEL 2027 → ETCS 2028)",
+        "en": "Testing & Certification (CONVEL 2027 → ETCS 2028)"
+      }
+    },
+    {
+      "id": "lav-lisboa-madrid-evora-elvas-s8",
+      "projectId": "lav-lisboa-madrid-evora-elvas",
+      "statusTypeId": "s8",
+      "startMilestoneId": "lav-lisboa-madrid-evora-elvas-m-s8-start",
+      "endMilestoneId": "lav-lisboa-madrid-evora-elvas-m-s8-end",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Em Serviço Pleno (ETCS 250 km/h, Previsão)",
+        "en": "Full Service Entry (ETCS 250 km/h, Forecast)"
+      }
+    },
+    {
+      "id": "lav-lisboa-madrid-duplicacao-evora-elvas-s3",
+      "projectId": "lav-lisboa-madrid-duplicacao-evora-elvas",
+      "statusTypeId": "s3",
+      "startMilestoneId": "lav-lisboa-madrid-duplicacao-evora-elvas-m-s3-start",
+      "endMilestoneId": "lav-lisboa-madrid-duplicacao-evora-elvas-m-s4-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Concurso Público Internacional (Previsão)",
+        "en": "International Public Tender (Forecast)"
+      }
+    },
+    {
+      "id": "lav-lisboa-madrid-duplicacao-evora-elvas-s4",
+      "projectId": "lav-lisboa-madrid-duplicacao-evora-elvas",
+      "statusTypeId": "s4",
+      "startMilestoneId": "lav-lisboa-madrid-duplicacao-evora-elvas-m-s4-start",
+      "endMilestoneId": "lav-lisboa-madrid-duplicacao-evora-elvas-m-s5-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Avaliação e Adjudicação (Previsão)",
+        "en": "Evaluation & Award (Forecast)"
+      }
+    },
+    {
+      "id": "lav-lisboa-madrid-duplicacao-evora-elvas-s5",
+      "projectId": "lav-lisboa-madrid-duplicacao-evora-elvas",
+      "statusTypeId": "s5",
+      "startMilestoneId": "lav-lisboa-madrid-duplicacao-evora-elvas-m-s5-start",
+      "endMilestoneId": "lav-lisboa-madrid-duplicacao-evora-elvas-m-s6-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Projeto de Execução e Licenciamento (Previsão)",
+        "en": "Detailed Design & Licensing (Forecast)"
+      }
+    },
+    {
+      "id": "lav-lisboa-madrid-duplicacao-evora-elvas-s6",
+      "projectId": "lav-lisboa-madrid-duplicacao-evora-elvas",
+      "statusTypeId": "s6",
+      "startMilestoneId": "lav-lisboa-madrid-duplicacao-evora-elvas-m-s6-start",
+      "endMilestoneId": "lav-lisboa-madrid-duplicacao-evora-elvas-m-s7-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Obras de Duplicação (Previsão)",
+        "en": "Duplication Construction Phase (Forecast)"
+      }
+    },
+    {
+      "id": "lav-lisboa-madrid-duplicacao-evora-elvas-s7",
+      "projectId": "lav-lisboa-madrid-duplicacao-evora-elvas",
+      "statusTypeId": "s7",
+      "startMilestoneId": "lav-lisboa-madrid-duplicacao-evora-elvas-m-s7-start",
+      "endMilestoneId": "lav-lisboa-madrid-duplicacao-evora-elvas-m-s8-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Ensaios e Certificação da Via Dupla (Previsão)",
+        "en": "Double-Track Testing & Certification (Forecast)"
+      }
+    },
+    {
+      "id": "lav-lisboa-madrid-duplicacao-evora-elvas-s8",
+      "projectId": "lav-lisboa-madrid-duplicacao-evora-elvas",
+      "statusTypeId": "s8",
+      "startMilestoneId": "lav-lisboa-madrid-duplicacao-evora-elvas-m-s8-start",
+      "endMilestoneId": "lav-lisboa-madrid-duplicacao-evora-elvas-m-s8-end",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Via Dupla em Serviço (Previsão)",
+        "en": "Double Track in Service (Forecast)"
+      }
+    },
+    {
+      "id": "lav-lisboa-madrid-ligacao-transfonteiriça-s1",
+      "projectId": "lav-lisboa-madrid-ligacao-transfonteiriça",
+      "statusTypeId": "s1",
+      "startMilestoneId": "lav-lisboa-madrid-ligacao-transfonteiriça-milestone-1",
+      "endMilestoneId": "lav-lisboa-madrid-ligacao-transfonteiriça-m-dia-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Estudo Prévio e EIA",
+        "en": "Preliminary Study & EIA"
+      }
+    },
+    {
+      "id": "lav-lisboa-madrid-ligacao-transfonteiriça-s2",
+      "projectId": "lav-lisboa-madrid-ligacao-transfonteiriça",
+      "statusTypeId": "s2",
+      "startMilestoneId": "lav-lisboa-madrid-ligacao-transfonteiriça-m-dia-start",
+      "endMilestoneId": "lav-lisboa-madrid-ligacao-transfonteiriça-m-s2-end",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Avaliação Ambiental (AIA) (Previsão)",
+        "en": "Environmental Assessment (EIA) (Forecast)"
+      }
+    },
+    {
+      "id": "lav-lisboa-madrid-ligacao-transfonteiriça-s3",
+      "projectId": "lav-lisboa-madrid-ligacao-transfonteiriça",
+      "statusTypeId": "s3",
+      "startMilestoneId": "lav-lisboa-madrid-ligacao-transfonteiriça-m-s3-start",
+      "endMilestoneId": "lav-lisboa-madrid-ligacao-transfonteiriça-m-s4-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Concurso Público Internacional (Previsão)",
+        "en": "International Public Tender (Forecast)"
+      }
+    },
+    {
+      "id": "lav-lisboa-madrid-ligacao-transfonteiriça-s4",
+      "projectId": "lav-lisboa-madrid-ligacao-transfonteiriça",
+      "statusTypeId": "s4",
+      "startMilestoneId": "lav-lisboa-madrid-ligacao-transfonteiriça-m-s4-start",
+      "endMilestoneId": "lav-lisboa-madrid-ligacao-transfonteiriça-m-s5-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Avaliação e Adjudicação (Previsão)",
+        "en": "Evaluation & Award (Forecast)"
+      }
+    },
+    {
+      "id": "lav-lisboa-madrid-ligacao-transfonteiriça-s5",
+      "projectId": "lav-lisboa-madrid-ligacao-transfonteiriça",
+      "statusTypeId": "s5",
+      "startMilestoneId": "lav-lisboa-madrid-ligacao-transfonteiriça-m-s5-start",
+      "endMilestoneId": "lav-lisboa-madrid-ligacao-transfonteiriça-m-s6-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Projeto, Visto TdC e RECAPE / DCAPE (Previsão)",
+        "en": "Design, Court Clearance & RECAPE / DCAPE (Forecast)"
+      }
+    },
+    {
+      "id": "lav-lisboa-madrid-ligacao-transfonteiriça-s6",
+      "projectId": "lav-lisboa-madrid-ligacao-transfonteiriça",
+      "statusTypeId": "s6",
+      "startMilestoneId": "lav-lisboa-madrid-ligacao-transfonteiriça-m-s6-start",
+      "endMilestoneId": "lav-lisboa-madrid-ligacao-transfonteiriça-m-s7-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Obras em Curso (Previsão)",
+        "en": "Construction Phase (Forecast)"
+      }
+    },
+    {
+      "id": "lav-lisboa-madrid-ligacao-transfonteiriça-s7",
+      "projectId": "lav-lisboa-madrid-ligacao-transfonteiriça",
+      "statusTypeId": "s7",
+      "startMilestoneId": "lav-lisboa-madrid-ligacao-transfonteiriça-m-s7-start",
+      "endMilestoneId": "lav-lisboa-madrid-ligacao-transfonteiriça-m-s8-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Ensaios e Certificação (Previsão)",
+        "en": "Testing & Certification (Forecast)"
+      }
+    },
+    {
+      "id": "lav-lisboa-madrid-ligacao-transfonteiriça-s8",
+      "projectId": "lav-lisboa-madrid-ligacao-transfonteiriça",
+      "statusTypeId": "s8",
+      "startMilestoneId": "lav-lisboa-madrid-ligacao-transfonteiriça-m-s8-start",
+      "endMilestoneId": "lav-lisboa-madrid-ligacao-transfonteiriça-m-s8-end",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Em Serviço (Previsão)",
+        "en": "In Service (Forecast)"
+      }
+    },
+    {
+      "id": "lav-porto-vigo-fase-1-s1",
+      "projectId": "lav-porto-vigo-fase-1",
+      "statusTypeId": "s1",
+      "startMilestoneId": "lav-porto-vigo-fase-1-milestone-1",
+      "endMilestoneId": "lav-porto-vigo-fase-1-m-s1-end",
+      "containedMilestoneIds": ["lav-porto-vigo-fase-1-milestone-2"],
+      "label": {
+        "pt": "Estudo Prévio e EIA",
+        "en": "Preliminary Study & EIA"
+      }
+    },
+    {
+      "id": "lav-porto-vigo-fase-1-s2",
+      "projectId": "lav-porto-vigo-fase-1",
+      "statusTypeId": "s2",
+      "startMilestoneId": "lav-porto-vigo-fase-1-m-s1-end",
+      "endMilestoneId": "lav-porto-vigo-fase-1-m-s2-end",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Avaliação de Impacte Ambiental (AIA)",
+        "en": "Environmental Impact Assessment (EIA)"
+      }
+    },
+    {
+      "id": "lav-porto-vigo-fase-1-s3",
+      "projectId": "lav-porto-vigo-fase-1",
+      "statusTypeId": "s3",
+      "startMilestoneId": "lav-porto-vigo-fase-1-milestone-3",
+      "endMilestoneId": "lav-porto-vigo-fase-1-m-s4-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Concurso Público Internacional (Previsão)",
+        "en": "International Public Tender (Forecast)"
+      }
+    },
+    {
+      "id": "lav-porto-vigo-fase-1-s4",
+      "projectId": "lav-porto-vigo-fase-1",
+      "statusTypeId": "s4",
+      "startMilestoneId": "lav-porto-vigo-fase-1-m-s4-start",
+      "endMilestoneId": "lav-porto-vigo-fase-1-m-s5-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Avaliação e Adjudicação (Previsão)",
+        "en": "Evaluation & Award (Forecast)"
+      }
+    },
+    {
+      "id": "lav-porto-vigo-fase-1-s5",
+      "projectId": "lav-porto-vigo-fase-1",
+      "statusTypeId": "s5",
+      "startMilestoneId": "lav-porto-vigo-fase-1-m-s5-start",
+      "endMilestoneId": "lav-porto-vigo-fase-1-m-s6-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Projeto, Visto TdC e RECAPE / DCAPE (Previsão)",
+        "en": "Design, Court Clearance & RECAPE / DCAPE (Forecast)"
+      }
+    },
+    {
+      "id": "lav-porto-vigo-fase-1-s6",
+      "projectId": "lav-porto-vigo-fase-1",
+      "statusTypeId": "s6",
+      "startMilestoneId": "lav-porto-vigo-fase-1-m-s6-start",
+      "endMilestoneId": "lav-porto-vigo-fase-1-m-s7-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Obras em Curso (Previsão)",
+        "en": "Construction Phase (Forecast)"
+      }
+    },
+    {
+      "id": "lav-porto-vigo-fase-1-s7",
+      "projectId": "lav-porto-vigo-fase-1",
+      "statusTypeId": "s7",
+      "startMilestoneId": "lav-porto-vigo-fase-1-m-s7-start",
+      "endMilestoneId": "lav-porto-vigo-fase-1-m-s8-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Ensaios e Certificação (Previsão)",
+        "en": "Testing & Certification (Forecast)"
+      }
+    },
+    {
+      "id": "lav-porto-vigo-fase-1-s8",
+      "projectId": "lav-porto-vigo-fase-1",
+      "statusTypeId": "s8",
+      "startMilestoneId": "lav-porto-vigo-fase-1-m-s8-start",
+      "endMilestoneId": "lav-porto-vigo-fase-1-m-s8-end",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Em Serviço (Previsão)",
+        "en": "In Service (Forecast)"
+      }
+    },
+    {
+      "id": "lav-porto-vigo-fase-2-s1",
+      "projectId": "lav-porto-vigo-fase-2",
+      "statusTypeId": "s1",
+      "startMilestoneId": "lav-porto-vigo-fase-2-milestone-1",
+      "endMilestoneId": "lav-porto-vigo-fase-2-m-s1-end",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Estudo Prévio e EIA",
+        "en": "Preliminary Study & EIA"
+      }
+    },
+    {
+      "id": "lav-porto-vigo-fase-2-s2",
+      "projectId": "lav-porto-vigo-fase-2",
+      "statusTypeId": "s2",
+      "startMilestoneId": "lav-porto-vigo-fase-2-m-s1-end",
+      "endMilestoneId": "lav-porto-vigo-fase-2-m-s2-end",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Avaliação de Impacte Ambiental (AIA)",
+        "en": "Environmental Impact Assessment (EIA)"
+      }
+    },
+    {
+      "id": "lav-porto-vigo-fase-2-s3",
+      "projectId": "lav-porto-vigo-fase-2",
+      "statusTypeId": "s3",
+      "startMilestoneId": "lav-porto-vigo-fase-2-m-s3-start",
+      "endMilestoneId": "lav-porto-vigo-fase-2-m-s4-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Concurso Público Internacional (Previsão)",
+        "en": "International Public Tender (Forecast)"
+      }
+    },
+    {
+      "id": "lav-porto-vigo-fase-2-s4",
+      "projectId": "lav-porto-vigo-fase-2",
+      "statusTypeId": "s4",
+      "startMilestoneId": "lav-porto-vigo-fase-2-m-s4-start",
+      "endMilestoneId": "lav-porto-vigo-fase-2-m-s5-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Avaliação e Adjudicação (Previsão)",
+        "en": "Evaluation & Award (Forecast)"
+      }
+    },
+    {
+      "id": "lav-porto-vigo-fase-2-s5",
+      "projectId": "lav-porto-vigo-fase-2",
+      "statusTypeId": "s5",
+      "startMilestoneId": "lav-porto-vigo-fase-2-m-s5-start",
+      "endMilestoneId": "lav-porto-vigo-fase-2-m-s6-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Projeto, Visto TdC e RECAPE / DCAPE (Previsão)",
+        "en": "Design, Court Clearance & RECAPE / DCAPE (Forecast)"
+      }
+    },
+    {
+      "id": "lav-porto-vigo-fase-2-s6",
+      "projectId": "lav-porto-vigo-fase-2",
+      "statusTypeId": "s6",
+      "startMilestoneId": "lav-porto-vigo-fase-2-m-s6-start",
+      "endMilestoneId": "lav-porto-vigo-fase-2-m-s7-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Obras em Curso (Previsão)",
+        "en": "Construction Phase (Forecast)"
+      }
+    },
+    {
+      "id": "lav-porto-vigo-fase-2-s7",
+      "projectId": "lav-porto-vigo-fase-2",
+      "statusTypeId": "s7",
+      "startMilestoneId": "lav-porto-vigo-fase-2-m-s7-start",
+      "endMilestoneId": "lav-porto-vigo-fase-2-m-s8-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Ensaios e Certificação (Previsão)",
+        "en": "Testing & Certification (Forecast)"
+      }
+    },
+    {
+      "id": "lav-porto-vigo-fase-2-s8",
+      "projectId": "lav-porto-vigo-fase-2",
+      "statusTypeId": "s8",
+      "startMilestoneId": "lav-porto-vigo-fase-2-m-s8-start",
+      "endMilestoneId": "lav-porto-vigo-fase-2-m-s8-end",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Em Serviço (Previsão)",
+        "en": "In Service (Forecast)"
+      }
+    },
+    {
+      "id": "sinalizacao-st01-s3",
+      "projectId": "sinalizacao-st01",
+      "statusTypeId": "s3",
+      "startMilestoneId": "sinalizacao-st01-milestone-1",
+      "endMilestoneId": "sinalizacao-st01-m-s4-start",
+      "containedMilestoneIds": ["sinalizacao-st01-tender-launch"],
+      "label": {
+        "pt": "Concurso Público LC+LAV S&T01",
+        "en": "LC+LAV S&T01 Public Tender"
+      }
+    },
+    {
+      "id": "sinalizacao-st01-s4",
+      "projectId": "sinalizacao-st01",
+      "statusTypeId": "s4",
+      "startMilestoneId": "sinalizacao-st01-m-s4-start",
+      "endMilestoneId": "sinalizacao-st01-m-s5-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Avaliação e Adjudicação (Previsão)",
+        "en": "Evaluation & Award (Forecast)"
+      }
+    },
+    {
+      "id": "sinalizacao-st01-s5",
+      "projectId": "sinalizacao-st01",
+      "statusTypeId": "s5",
+      "startMilestoneId": "sinalizacao-st01-m-s5-start",
+      "endMilestoneId": "sinalizacao-st01-m-s6-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Visto TdC e Projeto Técnico (Previsão)",
+        "en": "Court of Auditors Clearance & Technical Design (Forecast)"
+      }
+    },
+    {
+      "id": "sinalizacao-st01-s6",
+      "projectId": "sinalizacao-st01",
+      "statusTypeId": "s6",
+      "startMilestoneId": "sinalizacao-st01-m-s6-start",
+      "endMilestoneId": "sinalizacao-st01-m-s7-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Instalação ETCS Nível 2 e GSM-R (Previsão)",
+        "en": "ETCS Level 2 & GSM-R Installation (Forecast)"
+      }
+    },
+    {
+      "id": "sinalizacao-st01-s7",
+      "projectId": "sinalizacao-st01",
+      "statusTypeId": "s7",
+      "startMilestoneId": "sinalizacao-st01-m-s7-start",
+      "endMilestoneId": "sinalizacao-st01-m-s8-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Ensaios e Certificação ETCS / GSM-R (Previsão)",
+        "en": "ETCS / GSM-R Testing & Certification (Forecast)"
+      }
+    },
+    {
+      "id": "sinalizacao-st01-s8",
+      "projectId": "sinalizacao-st01",
+      "statusTypeId": "s8",
+      "startMilestoneId": "sinalizacao-st01-m-s8-start",
+      "endMilestoneId": "sinalizacao-st01-m-s8-end",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Em Serviço (Previsão)",
+        "en": "In Service (Forecast)"
+      }
+    },
+    {
+      "id": "sinalizacao-evora-elvas-s6",
+      "projectId": "sinalizacao-evora-elvas",
+      "statusTypeId": "s6",
+      "startMilestoneId": "sinalizacao-evora-elvas-m-s6-start",
+      "endMilestoneId": "sinalizacao-evora-elvas-m-s7-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Instalação de Sinalização e Telecomunicações",
+        "en": "Signaling & Telecommunications Installation"
+      }
+    },
+    {
+      "id": "sinalizacao-evora-elvas-s7",
+      "projectId": "sinalizacao-evora-elvas",
+      "statusTypeId": "s7",
+      "startMilestoneId": "sinalizacao-evora-elvas-m-s7-start",
+      "endMilestoneId": "sinalizacao-evora-elvas-m-s8-start",
+      "containedMilestoneIds": [
+        "sinalizacao-evora-elvas-m-convel-cert",
+        "sinalizacao-evora-elvas-m-convel-live"
+      ],
+      "label": {
+        "pt": "Ensaios e Certificação: CONVEL (2027) → ETCS Nível 2 (2028)",
+        "en": "Testing & Certification: CONVEL (2027) → ETCS Level 2 (2028)"
+      }
+    },
+    {
+      "id": "sinalizacao-evora-elvas-s8",
+      "projectId": "sinalizacao-evora-elvas",
+      "statusTypeId": "s8",
+      "startMilestoneId": "sinalizacao-evora-elvas-m-s8-start",
+      "endMilestoneId": "sinalizacao-evora-elvas-m-s8-end",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "ETCS Nível 2 em Serviço Pleno (Previsão)",
+        "en": "ETCS Level 2 in Full Service (Forecast)"
+      }
+    },
+    {
+      "id": "comboios-s3",
+      "projectId": "comboios",
+      "statusTypeId": "s3",
+      "startMilestoneId": "comboios-milestone-2",
+      "endMilestoneId": "comboios-m-s4-start",
+      "containedMilestoneIds": ["comboios-milestone-3", "comboios-milestone-4"],
+      "label": {
+        "pt": "Concurso Público CP (Pré-Qualificação e Propostas)",
+        "en": "CP Public Tender (Pre-Qualification & Bids)"
+      }
+    },
+    {
+      "id": "comboios-s4",
+      "projectId": "comboios",
+      "statusTypeId": "s4",
+      "startMilestoneId": "comboios-m-s4-start",
+      "endMilestoneId": "comboios-m-s5-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Avaliação e Adjudicação (Previsão)",
+        "en": "Evaluation & Award (Forecast)"
+      }
+    },
+    {
+      "id": "comboios-s5",
+      "projectId": "comboios",
+      "statusTypeId": "s5",
+      "startMilestoneId": "comboios-m-s5-start",
+      "endMilestoneId": "comboios-m-s6-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Visto TdC e Projeto Técnico (Previsão)",
+        "en": "Court of Auditors Clearance & Technical Design (Forecast)"
+      }
+    },
+    {
+      "id": "comboios-s6",
+      "projectId": "comboios",
+      "statusTypeId": "s6",
+      "startMilestoneId": "comboios-m-s6-start",
+      "endMilestoneId": "comboios-m-s7-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Fabrico das Automotoras (Previsão)",
+        "en": "Rolling Stock Manufacturing (Forecast)"
+      }
+    },
+    {
+      "id": "comboios-s7",
+      "projectId": "comboios",
+      "statusTypeId": "s7",
+      "startMilestoneId": "comboios-m-s7-start",
+      "endMilestoneId": "comboios-m-s8-start",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Ensaios e Homologação IMT/ERA (Previsão)",
+        "en": "Testing & IMT/ERA Homologation (Forecast)"
+      }
+    },
+    {
+      "id": "comboios-s8",
+      "projectId": "comboios",
+      "statusTypeId": "s8",
+      "startMilestoneId": "comboios-m-s8-start",
+      "endMilestoneId": "comboios-m-s8-end",
+      "containedMilestoneIds": [],
+      "label": {
+        "pt": "Entrada em Serviço (Previsão)",
+        "en": "In Service (Forecast)"
+      }
+    }
+  ]
+}

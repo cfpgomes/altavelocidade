@@ -39,7 +39,7 @@ const Train = () => {
 
     return (
         <div
-            className="absolute left-5 top-0 w-[28px] z-30 pointer-events-none"
+            className="absolute left-3 sm:left-5 top-0 w-[28px] z-30 pointer-events-none"
             aria-hidden="true"
         >
             {/* Animated runner moving top→bottom */}

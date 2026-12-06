@@ -1,6 +1,6 @@
-import React, { useMemo, useState, useEffect } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { getContentByLang } from '../data';
+import { getNormalizedContent } from '../data/normalize';
 
 const STATUS_STYLES = {
     analysis: {
@@ -28,11 +28,11 @@ const SubmitUpdates = ({ lang }) => {
     const [page, setPage] = useState(1);
     const pageSize = 5;
 
-    const content = useMemo(() => getContentByLang(lang), [lang]);
+    const content = useMemo(() => getNormalizedContent(lang), [lang]);
 
     const sectionOptions = useMemo(() => (
-        content.sections.map((section) => ({ id: section.id, label: section.title }))
-    ), [content.sections]);
+        content.projects.map((project) => ({ id: project.id, label: project.title }))
+    ), [content.projects]);
 
     const sectionTitleById = useMemo(() => (
         sectionOptions.reduce((acc, section) => {
@@ -104,7 +104,6 @@ const SubmitUpdates = ({ lang }) => {
         document.body.appendChild(script);
 
         return () => {
-            // Cleanup: avoid removing callback too early (StrictMode runs effects twice)
             if (!didRespond && window[callbackName]) {
                 const staleCallback = window[callbackName];
                 setTimeout(() => {
@@ -192,7 +191,7 @@ const SubmitUpdates = ({ lang }) => {
         setIsSubmitting(true);
         try {
             const response = await fetch(endpoint, {
-                redirect: "follow",
+                redirect: 'follow',
                 method: 'POST',
                 body: JSON.stringify({
                     ...formState,
@@ -217,7 +216,7 @@ const SubmitUpdates = ({ lang }) => {
                     ? 'Obrigado! A sugestão foi enviada com sucesso.'
                     : 'Thanks! Your suggestion was submitted successfully.'
             });
-        } catch (error) {
+        } catch {
             setStatus({
                 type: 'error',
                 message: lang === 'pt'

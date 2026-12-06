@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "intervals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "projectId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "trackId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "statusTypeId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "startMilestoneId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "endMilestoneId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "containedMilestoneIds": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "label": {
+            "type": "object",
+            "properties": {
+              "pt": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "pt",
+              "en"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "projectId",
+          "statusTypeId",
+          "startMilestoneId",
+          "endMilestoneId",
+          "containedMilestoneIds"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "intervals"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "statuses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "color": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ui": {
+            "type": "string",
+            "minLength": 1
+          },
+          "label": {
+            "type": "object",
+            "properties": {
+              "pt": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "pt",
+              "en"
+            ],
+            "additionalProperties": false
+          },
+          "legendOrder": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "signalLightMode": {
+            "type": "string",
+            "enum": [
+              "all",
+              "first",
+              "middle",
+              "last"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "color",
+          "ui",
+          "label",
+          "legendOrder",
+          "signalLightMode"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "statuses"
+  ],
+  "additionalProperties": false
+}

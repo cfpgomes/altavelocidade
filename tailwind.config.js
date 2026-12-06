@@ -4,6 +4,7 @@ export default {
     "./index.html",
     "./main.html",
     "./src/**/*.{js,ts,jsx,tsx}",
+    "./src/data/**/*.json",
   ],
   theme: {
     fontFamily: {

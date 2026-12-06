@@ -1,0 +1,69 @@
+{
+  "$schema": "./schemas/statuses.schema.json",
+  "statuses": [
+    {
+      "id": "s1",
+      "color": "#64748b",
+      "ui": "bg-slate-100 text-slate-700 border-slate-200",
+      "label": { "pt": "Estudo Prévio e EIA", "en": "Preliminary Study & EIA" },
+      "legendOrder": 1,
+      "signalLightMode": "all"
+    },
+    {
+      "id": "s2",
+      "color": "#0ea5e9",
+      "ui": "bg-sky-100 text-sky-700 border-sky-200",
+      "label": { "pt": "Avaliação Ambiental (AIA)", "en": "Environmental Assessment (EIA)" },
+      "legendOrder": 2,
+      "signalLightMode": "all"
+    },
+    {
+      "id": "s3",
+      "color": "#ec4899",
+      "ui": "bg-pink-100 text-pink-700 border-pink-200",
+      "label": { "pt": "Concurso Público", "en": "Public Tender" },
+      "legendOrder": 3,
+      "signalLightMode": "all"
+    },
+    {
+      "id": "s4",
+      "color": "#a855f7",
+      "ui": "bg-purple-100 text-purple-700 border-purple-200",
+      "label": { "pt": "Avaliação e Adjudicação", "en": "Evaluation & Award" },
+      "legendOrder": 4,
+      "signalLightMode": "all"
+    },
+    {
+      "id": "s5",
+      "color": "#ef4444",
+      "ui": "bg-red-100 text-red-700 border-red-200",
+      "label": { "pt": "Projeto e Licenciamento", "en": "Design & Licensing" },
+      "legendOrder": 5,
+      "signalLightMode": "first"
+    },
+    {
+      "id": "s6",
+      "color": "#eab308",
+      "ui": "bg-yellow-100 text-yellow-700 border-yellow-200",
+      "label": { "pt": "Obras em Curso", "en": "Construction" },
+      "legendOrder": 6,
+      "signalLightMode": "middle"
+    },
+    {
+      "id": "s7",
+      "color": "#0d9488",
+      "ui": "bg-teal-100 text-teal-700 border-teal-200",
+      "label": { "pt": "Ensaios e Certificação", "en": "Testing & Certification" },
+      "legendOrder": 7,
+      "signalLightMode": "middle"
+    },
+    {
+      "id": "s8",
+      "color": "#22c55e",
+      "ui": "bg-green-100 text-green-700 border-green-200",
+      "label": { "pt": "Em Serviço", "en": "In Service" },
+      "legendOrder": 8,
+      "signalLightMode": "last"
+    }
+  ]
+}

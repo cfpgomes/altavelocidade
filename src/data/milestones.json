@@ -1,0 +1,1973 @@
+{
+  "$schema": "./schemas/milestones.schema.json",
+  "milestones": [
+    {
+      "id": "ppp1-m-s1-start",
+      "projectId": "ppp1",
+      "date": "2021-07-01",
+      "kind": "phase-start",
+      "label": {
+        "pt": "Início do Estudo Prévio e Estudo de Impacte Ambiental",
+        "en": "Start of Preliminary Study and Environmental Impact Assessment"
+      },
+      "predicted": false,
+      "source": "https://siaia.apambiente.pt/AIADOC/AIA3610/pf102a_amb.ep.10.10.01.rnt.02202382892115.pdf"
+    },
+    {
+      "id": "ppp1-milestone-1",
+      "projectId": "ppp1",
+      "date": "2022-09-01",
+      "kind": "event",
+      "label": {
+        "pt": "Apresentação da Nova Linha de Alta Velocidade Porto - Lisboa",
+        "en": "Presentation of the New Porto - Lisbon High-Speed Line"
+      },
+      "predicted": false,
+      "source": "https://www.infraestruturasdeportugal.pt/pt-pt/apresentacao-da-nova-linha-de-alta-velocidade-porto-lisboa"
+    },
+    {
+      "id": "ppp1-m-dia-start",
+      "projectId": "ppp1",
+      "date": "2023-03-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Submissão do EIA e início da Avaliação de Impacte Ambiental (AIA)",
+        "en": "EIA submission and start of Environmental Impact Assessment"
+      },
+      "predicted": false,
+      "source": "https://siaia.apambiente.pt/AIADOC/AIA3610/pf102a_amb.ep.10.10.01.rnt.02202382892115.pdf"
+    },
+    {
+      "id": "ppp1-m-dia-approved",
+      "projectId": "ppp1",
+      "date": "2023-08-01",
+      "kind": "phase-end",
+      "label": {
+        "pt": "Declaração de Impacte Ambiental (DIA) Aprovada",
+        "en": "Environmental Impact Statement (EIS) Approved"
+      },
+      "predicted": false,
+      "source": "https://www.infraestruturasdeportugal.pt/pt-pt/rede-de-alta-velocidade/impacte-ambiental"
+    },
+    {
+      "id": "ppp1-m-tender-launch",
+      "projectId": "ppp1",
+      "date": "2024-01-01",
+      "kind": "phase-start",
+      "label": {
+        "pt": "Lançamento do Concurso Público Internacional",
+        "en": "International Public Tender Launch"
+      },
+      "predicted": false,
+      "source": "https://www.infraestruturasdeportugal.pt/pt-pt/rede-de-alta-velocidade"
+    },
+    {
+      "id": "ppp1-m-eval-start",
+      "projectId": "ppp1",
+      "date": "2024-07-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Entrega de propostas e início da avaliação",
+        "en": "Proposal submission and start of evaluation"
+      },
+      "predicted": false,
+      "source": "https://www.infraestruturasdeportugal.pt/pt-pt/rede-de-alta-velocidade"
+    },
+    {
+      "id": "ppp1-milestone-2",
+      "projectId": "ppp1",
+      "date": "2024-10-01",
+      "kind": "event",
+      "label": {
+        "pt": "Adjudicação do Troço Campanhã - Oiã à AVAN Norte",
+        "en": "Awarding of the Campanhã - Oiã Section to AVAN Norte"
+      },
+      "predicted": false,
+      "source": "https://www.infraestruturasdeportugal.pt/pt-pt/adjudicacao-da-concessao-da-linha-ferroviaria-de-alta-velocidade-entre-porto-campanha-e-oia"
+    },
+    {
+      "id": "ppp1-milestone-3",
+      "projectId": "ppp1",
+      "date": "2025-07-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Assinatura do contrato de concessão e fecho financeiro do PPP1",
+        "en": "Concession contract signature and PPP1 financial close"
+      },
+      "predicted": false,
+      "source": "https://www.infraestruturasdeportugal.pt/pt-pt/alta-velocidade-lisboa-porto-assinada-concessao-e-apresentado-financiamento-do-primeiro-troco"
+    },
+    {
+      "id": "ppp1-milestone-4",
+      "projectId": "ppp1",
+      "date": "2025-10-01",
+      "kind": "event",
+      "label": {
+        "pt": "Consulta Pública do RECAPE para o troço Porto - Oiã",
+        "en": "Public Consultation on the RECAPE for the Porto - Oiã section"
+      },
+      "predicted": false,
+      "source": "https://participa.pt/pt/consulta/recape-linha-ferroviaria-de-alta-velocidade-entre-porto-e-lisboa-troco-porto-campanha-a-oia"
+    },
+    {
+      "id": "ppp1-milestone-5",
+      "projectId": "ppp1",
+      "date": "2025-11-01",
+      "kind": "event",
+      "label": {
+        "pt": "Síntese das mudanças polémicas propostas pela AVAN Norte, incluindo a deslocação da estação de Santo Ovídio para Vilar do Paraíso",
+        "en": "Summary of controversial changes proposed by AVAN Norte, including the relocation of Santo Ovídio station to Vilar do Paraíso"
+      },
+      "predicted": false,
+      "source": "https://www.jn.pt/pais/artigo/as-tres-principais-mudancas-ao-projeto-do-tgv-no-porto-e-em-gaia/18015424"
+    },
+    {
+      "id": "ppp1-milestone-6",
+      "projectId": "ppp1",
+      "date": "2025-11-01",
+      "kind": "event",
+      "label": {
+        "pt": "Consulta pública ao RECAPE do troço Porto - Oiã com 259 participações",
+        "en": "Public consultation on the RECAPE for the Porto - Oiã section with 259 participations"
+      },
+      "predicted": false,
+      "source": "https://www.jornaldenegocios.pt/empresas/detalhe/consulta-publica-ao-relatorio-do-troco-porto-oia-da-linha-de-tgv-com-259-participacoes"
+    },
+    {
+      "id": "ppp1-milestone-7",
+      "projectId": "ppp1",
+      "date": "2025-12-01",
+      "kind": "event",
+      "label": {
+        "pt": "Agência Portuguesa do Ambiente chumba alterações que a AVAN Norte queria fazer em Gaia e no Porto",
+        "en": "Portuguese Environment Agency rejects changes that AVAN Norte wanted to make in Gaia and Porto"
+      },
+      "predicted": false,
+      "source": "https://www.jornaldenegocios.pt/empresas/transportes/detalhe/20251222-140409-apa-chumba-alteracoes-que-o-consorcio-do-tgv-queria-fazer-em-gaia-e-no-porto"
+    },
+    {
+      "id": "ppp1-milestone-8",
+      "projectId": "ppp1",
+      "date": "2026-01-01",
+      "kind": "event",
+      "label": {
+        "pt": "AVAN Norte prepara novo RECAPE e Projeto de Execução para o troço Porto - Oiã",
+        "en": "AVAN Norte prepares new RECAPE and Execution Project for the Porto - Oiã section"
+      },
+      "predicted": false,
+      "source": "https://eco.sapo.pt/2026/01/21/consorcio-da-mota-engil-vai-entregar-novo-projeto-para-tgv-em-gaia/"
+    },
+    {
+      "id": "ppp1-milestone-9",
+      "projectId": "ppp1",
+      "date": "2026-06-01",
+      "kind": "event",
+      "label": {
+        "pt": "Consulta pública ao RECAPE do troço Porto - Oiã",
+        "en": "Public consultation on the RECAPE for the Porto - Oiã section"
+      },
+      "predicted": false,
+      "source": "https://participa.pt/pt/consulta/recape-linha-ferroviaria-de-alta-velocidade-troco-porto-campanha-a-oia-subtroco-4-e-subtroco-5"
+    },
+    {
+      "id": "ppp1-milestone-10",
+      "projectId": "ppp1",
+      "date": "2026-08-01",
+      "kind": "phase-end",
+      "label": {
+        "pt": "RECAPE / DCAPE do troço Porto - Oiã aprovado pela APA",
+        "en": "RECAPE / DCAPE for the Porto - Oiã section approved by APA"
+      },
+      "predicted": false,
+      "source": "https://expresso.pt/economia/transportes/2026-08-11-construcao-da-alta-velocidade-porto-lisboa-pode-finalmente-avancar-apa-deu-luz-verde-ao-primeiro-troco-240413b8"
+    },
+    {
+      "id": "ppp1-milestone-11",
+      "projectId": "ppp1",
+      "date": "2026-09-01",
+      "kind": "phase-start",
+      "label": {
+        "pt": "Início dos trabalhos preparatórios do troço Porto - Oiã, a começar em Oiã",
+        "en": "Start of preparatory works for the Porto - Oiã section, starting in Oiã"
+      },
+      "predicted": false,
+      "source": "https://observador.pt/2026/09/15/trabalhos-preparatorios-da-linha-de-alta-velocidade-porto-oia-arrancam-este-mes/"
+    },
+    {
+      "id": "ppp1-milestone-12",
+      "projectId": "ppp1",
+      "date": "2026-10-12",
+      "kind": "event",
+      "label": {
+        "pt": "Arranque oficial no terreno das obras do troço Porto (Campanhã) - Oiã pela AVAN Norte",
+        "en": "Official on-site construction kickoff for the Porto (Campanhã) - Oiã section by AVAN Norte"
+      },
+      "predicted": false,
+      "source": "https://www.infraestruturasdeportugal.pt/pt-pt/arrancam-obras-do-primeiro-troco-da-linha-de-alta-velocidade-entre-porto-campanha-e-oia"
+    },
+    {
+      "id": "ppp1-m-testing-start",
+      "projectId": "ppp1",
+      "date": "2030-03-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Conclusão física das obras e início dos ensaios e certificação (Previsão)",
+        "en": "Physical works completion and start of testing & certification (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "ppp1-m-service-start",
+      "projectId": "ppp1",
+      "date": "2030-09-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Conclusão da certificação e início da entrada em serviço (Previsão)",
+        "en": "Certification complete and start of service entry (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "ppp1-m-service-end",
+      "projectId": "ppp1",
+      "date": "2030-12-01",
+      "kind": "phase-end",
+      "label": {
+        "pt": "Entrada em Serviço Pleno (Previsão)",
+        "en": "Full Service Entry (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "ppp2-m-s1-start",
+      "projectId": "ppp2",
+      "date": "2021-07-01",
+      "kind": "phase-start",
+      "label": {
+        "pt": "Início do Estudo Prévio e Estudo de Impacte Ambiental",
+        "en": "Start of Preliminary Study and Environmental Impact Assessment"
+      },
+      "predicted": false,
+      "source": "https://siaia.apambiente.pt/AIADOC/AIA3624/pf102b_amb.ep.10.01.01-rnt-v0120231117103128.pdf"
+    },
+    {
+      "id": "ppp2-milestone-1",
+      "projectId": "ppp2",
+      "date": "2022-09-01",
+      "kind": "event",
+      "label": {
+        "pt": "Apresentação da Nova Linha de Alta Velocidade Porto - Lisboa",
+        "en": "Presentation of the New Porto - Lisbon High-Speed Line"
+      },
+      "predicted": false,
+      "source": "https://www.infraestruturasdeportugal.pt/pt-pt/apresentacao-da-nova-linha-de-alta-velocidade-porto-lisboa"
+    },
+    {
+      "id": "ppp2-m-dia-start",
+      "projectId": "ppp2",
+      "date": "2023-06-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Submissão do EIA e início da Avaliação de Impacte Ambiental (AIA)",
+        "en": "EIA submission and start of Environmental Impact Assessment"
+      },
+      "predicted": false,
+      "source": "https://siaia.apambiente.pt/AIADOC/AIA3624/pf102b_amb.ep.10.01.01-rnt-v0120231117103128.pdf"
+    },
+    {
+      "id": "ppp2-m-dia-approved",
+      "projectId": "ppp2",
+      "date": "2023-11-01",
+      "kind": "phase-end",
+      "label": {
+        "pt": "Declaração de Impacte Ambiental (DIA) Aprovada",
+        "en": "Environmental Impact Statement (EIS) Approved"
+      },
+      "predicted": false,
+      "source": "https://www.infraestruturasdeportugal.pt/pt-pt/rede-de-alta-velocidade/impacte-ambiental"
+    },
+    {
+      "id": "ppp2-milestone-2",
+      "projectId": "ppp2",
+      "date": "2024-07-01",
+      "kind": "phase-start",
+      "label": {
+        "pt": "Lançamento do Concurso Público Internacional para o Troço Oiã - Soure",
+        "en": "Launch of the International Public Tender for the Oiã - Soure Section"
+      },
+      "predicted": false,
+      "source": "https://www.infraestruturasdeportugal.pt/pt-pt/lancamento-do-concurso-publico-para-concessao-da-linha-ferroviaria-de-alta-velocidade-entre-oia-e"
+    },
+    {
+      "id": "ppp2-milestone-3",
+      "projectId": "ppp2",
+      "date": "2024-12-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Câmara de Coimbra contesta proposta única por deslocar estação para Taveiro",
+        "en": "Coimbra municipality contests sole bid over relocating station to Taveiro"
+      },
+      "predicted": false,
+      "source": "https://observador.pt/2025/02/17/camara-de-coimbra-quer-exclusao-de-proposta-de-alta-velocidade-e-novo-concurso/"
+    },
+    {
+      "id": "ppp2-milestone-4",
+      "projectId": "ppp2",
+      "date": "2025-02-01",
+      "kind": "phase-end",
+      "label": {
+        "pt": "Única proposta para o troço Oiã - Soure é excluída por não cumprir o caderno de encargos",
+        "en": "Only proposal for the Oiã - Soure section is excluded for not meeting the tender specifications"
+      },
+      "predicted": false,
+      "source": "https://www.jornaldenegocios.pt/empresas/transportes/detalhe/consorcio-da-mota-engil-excluido-do-concurso-para-o-segundo-troco-da-alta-velocidade"
+    },
+    {
+      "id": "ppp2-milestone-5",
+      "projectId": "ppp2",
+      "date": "2025-04-01",
+      "kind": "event",
+      "label": {
+        "pt": "Novo concurso mantém a estação em Coimbra-B, reduz o troço em 11km e revê encargos",
+        "en": "New tender maintains station at Coimbra-B, shortens section by 11km, and revises requirements"
+      },
+      "predicted": false,
+      "source": "https://observador.pt/2025/04/23/novo-concurso-da-ppp2-do-tgv-mantem-estacao-em-coimbra-b-mas-reduz-encargos/"
+    },
+    {
+      "id": "ppp2-milestone-6",
+      "projectId": "ppp2",
+      "date": "2026-01-01",
+      "kind": "phase-start",
+      "label": {
+        "pt": "Relançamento do Concurso Público Internacional para o Troço Oiã - Soure",
+        "en": "Relaunch of the International Public Tender for the Oiã - Soure Section"
+      },
+      "predicted": false,
+      "source": "https://observador.pt/2026/01/22/alta-velocidade-entra-numa-nova-etapa-concreta-diz-infraestruturas-de-portugal/"
+    },
+    {
+      "id": "ppp2-milestone-7",
+      "projectId": "ppp2",
+      "date": "2026-07-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Duas propostas recebidas para o concurso do troço Oiã - Soure",
+        "en": "Two proposals received for the tender for the Oiã - Soure section"
+      },
+      "predicted": false,
+      "source": "https://eco.sapo.pt/2026/07/06/consorcios-da-mota-e-dst-disputam-segunda-ppp-da-alta-velocidade/"
+    },
+    {
+      "id": "ppp2-milestone-8",
+      "projectId": "ppp2",
+      "date": "2026-09-01",
+      "kind": "event",
+      "label": {
+        "pt": "Júri exclui a proposta da Lusolav e recomenda adjudicação ao consórcio Sacyr, DST e ACA",
+        "en": "Jury excludes Lusolav bid and recommends award to Sacyr, DST, and ACA consortium"
+      },
+      "predicted": false,
+      "source": "https://www.jornaldenegocios.pt/empresas/transportes/detalhe/sacyr-dst-e-aca-em-vias-de-ganhar-troco-oia-soure-juri-recomenda-exclusao-do-lusolav"
+    },
+    {
+      "id": "ppp2-milestone-9",
+      "projectId": "ppp2",
+      "date": "2026-11-26",
+      "kind": "event",
+      "label": {
+        "pt": "Relatório final do júri confirma exclusão da Lusolav e recomenda adjudicação ao consórcio Sacyr, DST e ACA",
+        "en": "Final jury report confirms Lusolav exclusion and recommends awarding contract to Sacyr, DST, and ACA consortium"
+      },
+      "predicted": false,
+      "source": "https://observador.pt/2026/11/26/consorcio-liderado-pela-espanhola-sacyr-vence-segundo-concurso-da-alta-velocidade-concorrente-portugues-foi-excluido/"
+    },
+    {
+      "id": "ppp2-m-contract-start",
+      "projectId": "ppp2",
+      "date": "2027-06-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Assinatura do contrato de concessão e fecho financeiro (Previsão)",
+        "en": "Concession contract signature and financial close (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "ppp2-m-construction-start",
+      "projectId": "ppp2",
+      "date": "2028-01-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "DCAPE emitida e início das obras (Previsão)",
+        "en": "DCAPE issued and start of construction (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "ppp2-m-testing-start",
+      "projectId": "ppp2",
+      "date": "2033-03-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Conclusão física das obras e início dos ensaios e certificação (Previsão)",
+        "en": "Physical completion and start of testing & certification (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "ppp2-m-service-start",
+      "projectId": "ppp2",
+      "date": "2033-09-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Conclusão da certificação e entrada em serviço (Previsão)",
+        "en": "Certification complete and start of service entry (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "ppp2-m-service-end",
+      "projectId": "ppp2",
+      "date": "2033-12-01",
+      "kind": "phase-end",
+      "label": {
+        "pt": "Entrada em Serviço Pleno (Previsão)",
+        "en": "Full Service Entry (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "ppp3-m-s1-start",
+      "projectId": "ppp3",
+      "date": "2022-08-01",
+      "kind": "phase-start",
+      "label": {
+        "pt": "Início do Estudo Prévio e Estudo de Impacte Ambiental",
+        "en": "Start of Preliminary Study and Environmental Impact Assessment"
+      },
+      "predicted": false,
+      "source": "https://participa.pt/pt/consulta/linha-ferroviaria-de-alta-velocidade-entre-porto-e-lisboa--a-linha-ferroviaria-de-alta-velocidade"
+    },
+    {
+      "id": "ppp3-milestone-1",
+      "projectId": "ppp3",
+      "date": "2022-09-01",
+      "kind": "event",
+      "label": {
+        "pt": "Apresentação da Nova Linha de Alta Velocidade Porto - Lisboa",
+        "en": "Presentation of the New Porto - Lisbon High-Speed Line"
+      },
+      "predicted": false,
+      "source": "https://www.infraestruturasdeportugal.pt/pt-pt/apresentacao-da-nova-linha-de-alta-velocidade-porto-lisboa"
+    },
+    {
+      "id": "ppp3-m-dia-start",
+      "projectId": "ppp3",
+      "date": "2025-02-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Submissão do EIA e início da Avaliação de Impacte Ambiental (AIA)",
+        "en": "EIA submission and start of Environmental Impact Assessment"
+      },
+      "predicted": false,
+      "source": "https://participa.pt/pt/consulta/linha-ferroviaria-de-alta-velocidade-entre-porto-e-lisboa--a-linha-ferroviaria-de-alta-velocidade"
+    },
+    {
+      "id": "ppp3-milestone-2",
+      "projectId": "ppp3",
+      "date": "2025-07-02",
+      "kind": "phase-end",
+      "label": {
+        "pt": "Declaração de Impacte Ambiental (DIA) favorável condicionada emitida pela APA",
+        "en": "Conditional favorable Environmental Impact Statement (EIS) issued by APA"
+      },
+      "predicted": false,
+      "source": "https://observador.pt/2025/07/03/agencia-portuguesa-do-ambiente-da-parecer-favoravel-condicionado-ao-troco-soure-carregado-da-alta-velocidade/"
+    },
+    {
+      "id": "ppp3-m-s3-start",
+      "projectId": "ppp3",
+      "date": "2027-01-01",
+      "kind": "phase-start",
+      "label": {
+        "pt": "Lançamento do Concurso Público Internacional (Previsão)",
+        "en": "International Public Tender Launch (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "ppp3-m-s4-start",
+      "projectId": "ppp3",
+      "date": "2027-07-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Entrega de propostas e início da avaliação (Previsão)",
+        "en": "Bid submission and start of evaluation (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "ppp3-m-s5-start",
+      "projectId": "ppp3",
+      "date": "2028-01-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Assinatura do contrato e início do licenciamento / RECAPE (Previsão)",
+        "en": "Contract signature and start of design / RECAPE (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "ppp3-m-s6-start",
+      "projectId": "ppp3",
+      "date": "2028-07-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Visto TdC, DCAPE emitida e início das obras (Previsão)",
+        "en": "Court of Auditors clearance, DCAPE issued, and start of works (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "ppp3-m-s7-start",
+      "projectId": "ppp3",
+      "date": "2032-12-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Conclusão física das obras e início dos ensaios e certificação (Previsão)",
+        "en": "Physical completion and start of testing & certification (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "ppp3-m-s8-start",
+      "projectId": "ppp3",
+      "date": "2033-06-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Conclusão da certificação e início da entrada em serviço (Previsão)",
+        "en": "Certification complete and start of service entry (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "ppp3-m-s8-end",
+      "projectId": "ppp3",
+      "date": "2033-12-01",
+      "kind": "phase-end",
+      "label": {
+        "pt": "Entrada em Serviço Pleno (Previsão)",
+        "en": "Full Service Entry (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "quadruplicacao-linha-norte-m-s1-start",
+      "projectId": "quadruplicacao-linha-norte",
+      "date": "2021-09-01",
+      "kind": "phase-start",
+      "label": {
+        "pt": "Despacho n.º 9567/2021 autoriza contratação de estudos e projeto (Alverca - Castanheira do Ribatejo)",
+        "en": "Order No. 9567/2021 authorizes procurement of studies and design (Alverca - Castanheira do Ribatejo)"
+      },
+      "predicted": false,
+      "source": "https://dgsl.pt/legislacao/despacho_9567-2021"
+    },
+    {
+      "id": "quadruplicacao-linha-norte-milestone-1",
+      "projectId": "quadruplicacao-linha-norte",
+      "date": "2022-09-01",
+      "kind": "event",
+      "label": {
+        "pt": "Consulta Pública prévia do EIA para Alverca - Castanheira do Ribatejo",
+        "en": "Preliminary EIA public consultation for Alverca - Castanheira do Ribatejo"
+      },
+      "predicted": false,
+      "source": "https://participa.pt/pt/consulta/modernizacao-do-troco-entre-alverca-e-castanheira-do-ribatejo"
+    },
+    {
+      "id": "quadruplicacao-linha-norte-m-s2-start",
+      "projectId": "quadruplicacao-linha-norte",
+      "date": "2026-01-19",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Consulta pública de Licenciamento Único de Ambiente (AIA)",
+        "en": "Environmental Single Licensing (EIA) public consultation"
+      },
+      "predicted": false,
+      "source": "https://participa.pt/pt/consulta/modernizacao-do-troco-entre-alverca-e-castanheira-do-ribatejo"
+    },
+    {
+      "id": "quadruplicacao-linha-norte-milestone-2",
+      "projectId": "quadruplicacao-linha-norte",
+      "date": "2026-05-22",
+      "kind": "phase-end",
+      "label": {
+        "pt": "Declaração de Impacte Ambiental (DIA) aprovada pela APA",
+        "en": "Environmental Impact Statement (EIS) approved by APA"
+      },
+      "predicted": false,
+      "source": "https://www.publico.pt/2026/05/22/local/noticia/ambiente-aprova-quadruplicacao-linha-alverca-castanheira-obras-podem-avancar-2175654"
+    },
+    {
+      "id": "quadruplicacao-linha-norte-m-s3-start",
+      "projectId": "quadruplicacao-linha-norte",
+      "date": "2027-01-01",
+      "kind": "phase-start",
+      "label": {
+        "pt": "Lançamento do Concurso Público de Empreitada (Previsão)",
+        "en": "Construction Public Tender Launch (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "quadruplicacao-linha-norte-m-s4-start",
+      "projectId": "quadruplicacao-linha-norte",
+      "date": "2027-07-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Entrega de propostas e início da avaliação (Previsão)",
+        "en": "Bid submission and start of evaluation (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "quadruplicacao-linha-norte-m-s5-start",
+      "projectId": "quadruplicacao-linha-norte",
+      "date": "2027-10-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Assinatura do contrato e visto / consignação (Previsão)",
+        "en": "Contract signature, clearance, and site handover (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "quadruplicacao-linha-norte-m-s6-start",
+      "projectId": "quadruplicacao-linha-norte",
+      "date": "2028-01-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Início das Obras em Curso (Previsão)",
+        "en": "Start of Construction Works (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "quadruplicacao-linha-norte-m-s7-start",
+      "projectId": "quadruplicacao-linha-norte",
+      "date": "2032-09-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Conclusão das obras e início dos ensaios e certificação (Previsão)",
+        "en": "Works completion and start of testing & certification (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "quadruplicacao-linha-norte-m-s8-start",
+      "projectId": "quadruplicacao-linha-norte",
+      "date": "2033-03-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Conclusão da certificação e entrada em serviço (Previsão)",
+        "en": "Certification complete and start of service entry (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "quadruplicacao-linha-norte-m-s8-end",
+      "projectId": "quadruplicacao-linha-norte",
+      "date": "2033-06-01",
+      "kind": "phase-end",
+      "label": {
+        "pt": "Entrada em Serviço Pleno (Previsão)",
+        "en": "Full Service Entry (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "quadruplicacao-castanheira-azambuja-m-s1-start",
+      "projectId": "quadruplicacao-castanheira-azambuja",
+      "date": "2021-12-20",
+      "kind": "phase-start",
+      "label": {
+        "pt": "Despacho n.º 12406/2021 autoriza contratação de Projeto e EIA para Castanheira do Ribatejo - Azambuja",
+        "en": "Order No. 12406/2021 authorizes Design and EIA procurement for Castanheira do Ribatejo - Azambuja"
+      },
+      "predicted": false,
+      "source": "https://files.dre.pt/gratuitos/2s/2021/12/2S244A0000S00.pdf"
+    },
+    {
+      "id": "quadruplicacao-castanheira-azambuja-milestone-1",
+      "projectId": "quadruplicacao-castanheira-azambuja",
+      "date": "2024-02-06",
+      "kind": "event",
+      "label": {
+        "pt": "Despacho n.º 1477/2024 aprova repartição de encargos PNI 2030 para estudos e projetos Castanheira/Azambuja",
+        "en": "Order No. 1477/2024 approves PNI 2030 multi-year funding for Castanheira/Azambuja studies and design"
+      },
+      "predicted": false,
+      "source": "https://diariodarepublica.pt/dr/detalhe/despacho/1477-2024-840369040"
+    },
+    {
+      "id": "quadruplicacao-castanheira-azambuja-milestone-2",
+      "projectId": "quadruplicacao-castanheira-azambuja",
+      "date": "2026-02-19",
+      "kind": "event",
+      "label": {
+        "pt": "Portaria n.º 79/2026/2 autoriza aquisição de aparelhos de via para o troço Castanheira - Azambuja",
+        "en": "Ordinance No. 79/2026/2 authorizes turnout/switch procurement for the Castanheira - Azambuja section"
+      },
+      "predicted": false,
+      "source": "https://diariodarepublica.pt/dr/detalhe/diario-republica/35-2026-1051701748"
+    },
+    {
+      "id": "quadruplicacao-castanheira-azambuja-m-s2-start",
+      "projectId": "quadruplicacao-castanheira-azambuja",
+      "date": "2026-05-21",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Consulta pública de Licenciamento Único de Ambiente (AIA) até 3 de julho de 2026",
+        "en": "Environmental Single Licensing (EIA) public consultation through July 3, 2026"
+      },
+      "predicted": false,
+      "source": "https://www.cm-vfxira.pt/municipio/camara-municipal/comunicacao/noticias/noticia/consulta-publica-ate-3-de-julho-licenciamento-unico-de-ambiente-para-a-quadruplicacao-do-troco-entre-castanheira-do-ribatejo-e-azambuja"
+    },
+    {
+      "id": "quadruplicacao-castanheira-azambuja-m-s2-end",
+      "projectId": "quadruplicacao-castanheira-azambuja",
+      "date": "2027-01-01",
+      "kind": "phase-end",
+      "label": {
+        "pt": "Emissão da Declaração de Impacte Ambiental (DIA) (Previsão)",
+        "en": "Issuance of Environmental Impact Statement (EIS) (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "quadruplicacao-castanheira-azambuja-m-s3-start",
+      "projectId": "quadruplicacao-castanheira-azambuja",
+      "date": "2027-04-01",
+      "kind": "phase-start",
+      "label": {
+        "pt": "Lançamento do Concurso Público (Previsão)",
+        "en": "Public Tender Launch (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "quadruplicacao-castanheira-azambuja-m-s4-start",
+      "projectId": "quadruplicacao-castanheira-azambuja",
+      "date": "2027-10-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Entrega de propostas e início da avaliação (Previsão)",
+        "en": "Bid submission and start of evaluation (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "quadruplicacao-castanheira-azambuja-m-s5-start",
+      "projectId": "quadruplicacao-castanheira-azambuja",
+      "date": "2028-01-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Assinatura do contrato, visto TdC e projeto de execução (Previsão)",
+        "en": "Contract signature, Court of Auditors clearance, and detailed design (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "quadruplicacao-castanheira-azambuja-m-s6-start",
+      "projectId": "quadruplicacao-castanheira-azambuja",
+      "date": "2028-06-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Início das Obras em Curso (Previsão)",
+        "en": "Start of Construction Works (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "quadruplicacao-castanheira-azambuja-m-s7-start",
+      "projectId": "quadruplicacao-castanheira-azambuja",
+      "date": "2033-03-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Conclusão das obras e início dos ensaios e certificação (Previsão)",
+        "en": "Works completion and start of testing & certification (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "quadruplicacao-castanheira-azambuja-m-s8-start",
+      "projectId": "quadruplicacao-castanheira-azambuja",
+      "date": "2033-09-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Conclusão da certificação e entrada em serviço (Previsão)",
+        "en": "Certification complete and start of service entry (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "quadruplicacao-castanheira-azambuja-m-s8-end",
+      "projectId": "quadruplicacao-castanheira-azambuja",
+      "date": "2033-12-01",
+      "kind": "phase-end",
+      "label": {
+        "pt": "Entrada em Serviço Pleno (Previsão)",
+        "en": "Full Service Entry (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "lav-lisboa-madrid-terceira-travessia-milestone-1",
+      "projectId": "lav-lisboa-madrid-terceira-travessia",
+      "date": "2024-05-01",
+      "kind": "phase-start",
+      "label": {
+        "pt": "A Infraestruturas de Portugal é mandatada a concluir os estudos da Terceira Travessia do Tejo",
+        "en": "Infraestruturas de Portugal is mandated to complete the studies for the Third Tagus Crossing"
+      },
+      "predicted": false,
+      "source": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/68-2024-867194464"
+    },
+    {
+      "id": "lav-lisboa-madrid-terceira-travessia-milestone-2",
+      "projectId": "lav-lisboa-madrid-terceira-travessia",
+      "date": "2026-01-01",
+      "kind": "event",
+      "label": {
+        "pt": "Infraestruturas de Portugal prepara modelo para concessão das travessias do Tejo, incluindo a TTT",
+        "en": "Infraestruturas de Portugal prepares concession model for the Tagus crossings, including the TTT"
+      },
+      "predicted": false,
+      "source": "https://eco.sapo.pt/2026/01/23/ip-entrega-em-breve-modelo-para-concessao-das-tres-travessias-do-tejo/"
+    },
+    {
+      "id": "lav-lisboa-madrid-terceira-travessia-milestone-3",
+      "projectId": "lav-lisboa-madrid-terceira-travessia",
+      "date": "2026-07-15",
+      "kind": "event",
+      "label": {
+        "pt": "Futura concessão prevê integrar quatro travessias do Tejo, incluindo a Terceira Travessia",
+        "en": "Future concession plans to integrate four Tagus crossings, including the Third Tagus Crossing"
+      },
+      "predicted": false,
+      "source": "https://eco.sapo.pt/2026/07/15/futura-concessao-vai-integrar-quatro-travessias-do-tejo/"
+    },
+    {
+      "id": "lav-lisboa-madrid-terceira-travessia-m-dia-start",
+      "projectId": "lav-lisboa-madrid-terceira-travessia",
+      "date": "2027-01-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Conclusão do Estudo Prévio e início da AIA (Previsão)",
+        "en": "Completion of Preliminary Study and start of EIA assessment (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "lav-lisboa-madrid-terceira-travessia-m-s2-end",
+      "projectId": "lav-lisboa-madrid-terceira-travessia",
+      "date": "2027-12-01",
+      "kind": "phase-end",
+      "label": {
+        "pt": "Emissão da Declaração de Impacte Ambiental (DIA) (Previsão)",
+        "en": "Environmental Impact Statement (EIS) issued (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "lav-lisboa-madrid-terceira-travessia-m-s3-start",
+      "projectId": "lav-lisboa-madrid-terceira-travessia",
+      "date": "2028-01-01",
+      "kind": "phase-start",
+      "label": {
+        "pt": "Lançamento do Concurso Público Internacional (Previsão)",
+        "en": "International Public Tender Launch (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "lav-lisboa-madrid-terceira-travessia-m-s4-start",
+      "projectId": "lav-lisboa-madrid-terceira-travessia",
+      "date": "2028-07-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Entrega de propostas e início da avaliação (Previsão)",
+        "en": "Bid submission and start of evaluation (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "lav-lisboa-madrid-terceira-travessia-m-s5-start",
+      "projectId": "lav-lisboa-madrid-terceira-travessia",
+      "date": "2029-01-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Assinatura do contrato e início de projeto / RECAPE (Previsão)",
+        "en": "Contract signature and start of design / RECAPE (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "lav-lisboa-madrid-terceira-travessia-m-s6-start",
+      "projectId": "lav-lisboa-madrid-terceira-travessia",
+      "date": "2029-12-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Visto TdC, DCAPE emitida e início das obras (Previsão)",
+        "en": "Court of Auditors clearance, DCAPE issued, and start of works (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "lav-lisboa-madrid-terceira-travessia-m-s7-start",
+      "projectId": "lav-lisboa-madrid-terceira-travessia",
+      "date": "2034-03-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Conclusão das obras e início dos ensaios e certificação (Previsão)",
+        "en": "Works completion and start of testing & certification (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "lav-lisboa-madrid-terceira-travessia-m-s8-start",
+      "projectId": "lav-lisboa-madrid-terceira-travessia",
+      "date": "2034-09-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Conclusão da certificação e entrada em serviço (Previsão)",
+        "en": "Certification complete and start of service entry (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "lav-lisboa-madrid-terceira-travessia-m-s8-end",
+      "projectId": "lav-lisboa-madrid-terceira-travessia",
+      "date": "2034-12-01",
+      "kind": "phase-end",
+      "label": {
+        "pt": "Entrada em Serviço Pleno (Previsão)",
+        "en": "Full Service Entry (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "lav-lisboa-madrid-barreiro-evora-milestone-1",
+      "projectId": "lav-lisboa-madrid-barreiro-evora",
+      "date": "2024-05-01",
+      "kind": "phase-start",
+      "label": {
+        "pt": "A Infraestruturas de Portugal é mandatada a concluir os estudos da LAV Lisboa-Madrid",
+        "en": "Infraestruturas de Portugal is mandated to complete the studies for the Lisbon-Madrid HSR"
+      },
+      "predicted": false,
+      "source": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/68-2024-867194464"
+    },
+    {
+      "id": "lav-lisboa-madrid-barreiro-evora-milestone-2",
+      "projectId": "lav-lisboa-madrid-barreiro-evora",
+      "date": "2025-10-01",
+      "kind": "event",
+      "label": {
+        "pt": "Sumário Executivo de Consulta aos Stakeholders do Aeroporto Luís de Camões inclui traçado preliminar Barreiro-Évora",
+        "en": "Executive Summary of Luís de Camões Airport Stakeholder Consultation includes preliminary Barreiro-Évora alignment"
+      },
+      "predicted": false,
+      "source": "https://www.imt-ip.pt/noticias/novo-aeroporto-de-lisboa-aeroporto-luis-de-camoes/"
+    },
+    {
+      "id": "lav-lisboa-madrid-barreiro-evora-m-dia-start",
+      "projectId": "lav-lisboa-madrid-barreiro-evora",
+      "date": "2027-01-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Conclusão do Estudo Prévio e início da AIA (Previsão)",
+        "en": "Completion of Preliminary Study and start of EIA assessment (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "lav-lisboa-madrid-barreiro-evora-m-s2-end",
+      "projectId": "lav-lisboa-madrid-barreiro-evora",
+      "date": "2027-12-01",
+      "kind": "phase-end",
+      "label": {
+        "pt": "Emissão da Declaração de Impacte Ambiental (DIA) (Previsão)",
+        "en": "Environmental Impact Statement (EIS) issued (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "lav-lisboa-madrid-barreiro-evora-m-s3-start",
+      "projectId": "lav-lisboa-madrid-barreiro-evora",
+      "date": "2028-01-01",
+      "kind": "phase-start",
+      "label": {
+        "pt": "Lançamento do Concurso Público Internacional (Previsão)",
+        "en": "International Public Tender Launch (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "lav-lisboa-madrid-barreiro-evora-m-s4-start",
+      "projectId": "lav-lisboa-madrid-barreiro-evora",
+      "date": "2028-07-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Entrega de propostas e início da avaliação (Previsão)",
+        "en": "Bid submission and start of evaluation (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "lav-lisboa-madrid-barreiro-evora-m-s5-start",
+      "projectId": "lav-lisboa-madrid-barreiro-evora",
+      "date": "2029-01-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Assinatura do contrato e início de projeto / RECAPE (Previsão)",
+        "en": "Contract signature and start of design / RECAPE (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "lav-lisboa-madrid-barreiro-evora-m-s6-start",
+      "projectId": "lav-lisboa-madrid-barreiro-evora",
+      "date": "2029-12-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Visto TdC, DCAPE emitida e início das obras (Previsão)",
+        "en": "Court of Auditors clearance, DCAPE issued, and start of works (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "lav-lisboa-madrid-barreiro-evora-m-s7-start",
+      "projectId": "lav-lisboa-madrid-barreiro-evora",
+      "date": "2034-03-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Conclusão das obras e início dos ensaios e certificação (Previsão)",
+        "en": "Works completion and start of testing & certification (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "lav-lisboa-madrid-barreiro-evora-m-s8-start",
+      "projectId": "lav-lisboa-madrid-barreiro-evora",
+      "date": "2034-09-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Conclusão da certificação e entrada em serviço (Previsão)",
+        "en": "Certification complete and start of service entry (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "lav-lisboa-madrid-barreiro-evora-m-s8-end",
+      "projectId": "lav-lisboa-madrid-barreiro-evora",
+      "date": "2034-12-01",
+      "kind": "phase-end",
+      "label": {
+        "pt": "Entrada em Serviço Pleno (Previsão)",
+        "en": "Full Service Entry (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "lav-lisboa-madrid-evora-elvas-m-s6-start",
+      "projectId": "lav-lisboa-madrid-evora-elvas",
+      "date": "2021-01-01",
+      "kind": "phase-start",
+      "label": {
+        "pt": "Obras civis da nova Linha de Évora em curso no terreno (consignações de 2019–2020)",
+        "en": "Civil construction of the new Évora Line underway on site (2019–2020 handovers)"
+      },
+      "predicted": false,
+      "source": "https://www.infraestruturasdeportugal.pt/pt-pt/corredor-internacional-sul-0"
+    },
+    {
+      "id": "lav-lisboa-madrid-evora-elvas-milestone-track",
+      "projectId": "lav-lisboa-madrid-evora-elvas",
+      "date": "2021-07-01",
+      "kind": "event",
+      "label": {
+        "pt": "Consignação da empreitada de Via e Catenária: nova Linha de Évora integralmente em obra",
+        "en": "Track & Catenary handover: entire new Évora Line officially under construction"
+      },
+      "predicted": false,
+      "source": "https://www.infraestruturasdeportugal.pt/pt-pt/nova-linha-de-evora-esta-integralmente-em-fase-de-obra"
+    },
+    {
+      "id": "lav-lisboa-madrid-evora-elvas-milestone-1",
+      "projectId": "lav-lisboa-madrid-evora-elvas",
+      "date": "2026-01-01",
+      "kind": "event",
+      "label": {
+        "pt": "Linha Évora/Espanha pronta mas início da circulação adiado para fase de testes e certificação",
+        "en": "Évora/Spain infrastructure ready while train operations await testing and certification phase"
+      },
+      "predicted": false,
+      "source": "https://eco.sapo.pt/2026/01/16/linha-evora-espanha-pronta-mas-comboios-so-no-final-do-ano/"
+    },
+    {
+      "id": "lav-lisboa-madrid-evora-elvas-m-s7-start",
+      "projectId": "lav-lisboa-madrid-evora-elvas",
+      "date": "2026-02-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Conclusão física da linha Évora - Elvas e entrada na fase de ensaios e certificação",
+        "en": "Physical completion of Évora - Elvas line and entry into testing & certification phase"
+      },
+      "predicted": false,
+      "source": "https://portugal.gov.pt/gc25/comunicacao/noticias/alta-velocidade-concluida-primeira-linha-ferroviaria-portuguesa"
+    },
+    {
+      "id": "lav-lisboa-madrid-evora-elvas-milestone-convel",
+      "projectId": "lav-lisboa-madrid-evora-elvas",
+      "date": "2027-09-01",
+      "kind": "event",
+      "label": {
+        "pt": "Abertura faseada prevista com sinalização eletrónica e CONVEL (2.º semestre de 2027)",
+        "en": "Phased opening expected with electronic signaling and CONVEL (H2 2027)"
+      },
+      "predicted": true,
+      "source": "https://www.dn.pt/sociedade/nova-linha-frrea-vora-elvas-dever-entrar-ao-servio-no-2-semestre-de-2027"
+    },
+    {
+      "id": "lav-lisboa-madrid-evora-elvas-m-s8-start",
+      "projectId": "lav-lisboa-madrid-evora-elvas",
+      "date": "2028-06-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Certificação plena do ETCS Nível 2 e entrada em operação até 250 km/h (Previsão)",
+        "en": "Full ETCS Level 2 certification and start of up to 250 km/h operations (Forecast)"
+      },
+      "predicted": true,
+      "source": "https://www.dn.pt/sociedade/nova-linha-frrea-vora-elvas-dever-entrar-ao-servio-no-2-semestre-de-2027"
+    },
+    {
+      "id": "lav-lisboa-madrid-evora-elvas-m-s8-end",
+      "projectId": "lav-lisboa-madrid-evora-elvas",
+      "date": "2028-12-01",
+      "kind": "phase-end",
+      "label": {
+        "pt": "Operação Plena com ETCS Nível 2 (Previsão)",
+        "en": "Full ETCS Level 2 Operations (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "lav-lisboa-madrid-duplicacao-evora-elvas-m-s3-start",
+      "projectId": "lav-lisboa-madrid-duplicacao-evora-elvas",
+      "date": "2030-01-01",
+      "kind": "phase-start",
+      "label": {
+        "pt": "Lançamento do Concurso Público Internacional (Previsão)",
+        "en": "International Public Tender Launch (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "lav-lisboa-madrid-duplicacao-evora-elvas-m-s4-start",
+      "projectId": "lav-lisboa-madrid-duplicacao-evora-elvas",
+      "date": "2030-07-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Entrega de propostas e início da avaliação (Previsão)",
+        "en": "Bid submission and start of evaluation (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "lav-lisboa-madrid-duplicacao-evora-elvas-m-s5-start",
+      "projectId": "lav-lisboa-madrid-duplicacao-evora-elvas",
+      "date": "2030-10-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Assinatura do contrato e projeto de execução (Previsão)",
+        "en": "Contract signature and detailed design (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "lav-lisboa-madrid-duplicacao-evora-elvas-m-s6-start",
+      "projectId": "lav-lisboa-madrid-duplicacao-evora-elvas",
+      "date": "2031-01-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Início das Obras de Duplicação da Via (Previsão)",
+        "en": "Start of Track Duplication Works (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "lav-lisboa-madrid-duplicacao-evora-elvas-m-s7-start",
+      "projectId": "lav-lisboa-madrid-duplicacao-evora-elvas",
+      "date": "2034-03-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Conclusão das obras e início dos ensaios e certificação (Previsão)",
+        "en": "Works completion and start of testing & certification (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "lav-lisboa-madrid-duplicacao-evora-elvas-m-s8-start",
+      "projectId": "lav-lisboa-madrid-duplicacao-evora-elvas",
+      "date": "2034-09-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Conclusão da certificação e entrada em serviço da via dupla (Previsão)",
+        "en": "Certification complete and double-track service entry (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "lav-lisboa-madrid-duplicacao-evora-elvas-m-s8-end",
+      "projectId": "lav-lisboa-madrid-duplicacao-evora-elvas",
+      "date": "2034-12-01",
+      "kind": "phase-end",
+      "label": {
+        "pt": "Via Dupla em Serviço Pleno (Previsão)",
+        "en": "Double Track in Full Service (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "lav-lisboa-madrid-ligacao-transfonteiriça-milestone-1",
+      "projectId": "lav-lisboa-madrid-ligacao-transfonteiriça",
+      "date": "2024-05-01",
+      "kind": "phase-start",
+      "label": {
+        "pt": "A Infraestruturas de Portugal é mandatada a concluir os estudos da LAV Lisboa-Madrid",
+        "en": "Infraestruturas de Portugal is mandated to complete the studies for the Lisbon-Madrid HSR"
+      },
+      "predicted": false,
+      "source": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/68-2024-867194464"
+    },
+    {
+      "id": "lav-lisboa-madrid-ligacao-transfonteiriça-m-dia-start",
+      "projectId": "lav-lisboa-madrid-ligacao-transfonteiriça",
+      "date": "2027-01-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Conclusão do Estudo Prévio e início da AIA (Previsão)",
+        "en": "Completion of Preliminary Study and start of EIA assessment (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "lav-lisboa-madrid-ligacao-transfonteiriça-m-s2-end",
+      "projectId": "lav-lisboa-madrid-ligacao-transfonteiriça",
+      "date": "2027-12-01",
+      "kind": "phase-end",
+      "label": {
+        "pt": "Emissão da Declaração de Impacte Ambiental (DIA) (Previsão)",
+        "en": "Environmental Impact Statement (EIS) issued (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "lav-lisboa-madrid-ligacao-transfonteiriça-m-s3-start",
+      "projectId": "lav-lisboa-madrid-ligacao-transfonteiriça",
+      "date": "2028-01-01",
+      "kind": "phase-start",
+      "label": {
+        "pt": "Lançamento do Concurso Público Internacional (Previsão)",
+        "en": "International Public Tender Launch (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "lav-lisboa-madrid-ligacao-transfonteiriça-m-s4-start",
+      "projectId": "lav-lisboa-madrid-ligacao-transfonteiriça",
+      "date": "2028-07-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Entrega de propostas e início da avaliação (Previsão)",
+        "en": "Bid submission and start of evaluation (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "lav-lisboa-madrid-ligacao-transfonteiriça-m-s5-start",
+      "projectId": "lav-lisboa-madrid-ligacao-transfonteiriça",
+      "date": "2029-01-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Assinatura do contrato e início de projeto / RECAPE (Previsão)",
+        "en": "Contract signature and start of design / RECAPE (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "lav-lisboa-madrid-ligacao-transfonteiriça-m-s6-start",
+      "projectId": "lav-lisboa-madrid-ligacao-transfonteiriça",
+      "date": "2029-12-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Visto TdC, DCAPE emitida e início das obras (Previsão)",
+        "en": "Court of Auditors clearance, DCAPE issued, and start of works (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "lav-lisboa-madrid-ligacao-transfonteiriça-m-s7-start",
+      "projectId": "lav-lisboa-madrid-ligacao-transfonteiriça",
+      "date": "2034-03-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Conclusão das obras e início dos ensaios e certificação (Previsão)",
+        "en": "Works completion and start of testing & certification (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "lav-lisboa-madrid-ligacao-transfonteiriça-m-s8-start",
+      "projectId": "lav-lisboa-madrid-ligacao-transfonteiriça",
+      "date": "2034-09-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Conclusão da certificação e entrada em serviço (Previsão)",
+        "en": "Certification complete and start of service entry (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "lav-lisboa-madrid-ligacao-transfonteiriça-m-s8-end",
+      "projectId": "lav-lisboa-madrid-ligacao-transfonteiriça",
+      "date": "2034-12-01",
+      "kind": "phase-end",
+      "label": {
+        "pt": "Entrada em Serviço Pleno (Previsão)",
+        "en": "Full Service Entry (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "lav-porto-vigo-fase-1-milestone-1",
+      "projectId": "lav-porto-vigo-fase-1",
+      "date": "2024-02-01",
+      "kind": "phase-start",
+      "label": {
+        "pt": "Início da Fase 1 em Estudo Prévio e EIA",
+        "en": "Phase 1 starts under Preliminary Study and EIA"
+      },
+      "predicted": false,
+      "source": "https://www.infraestruturasdeportugal.pt/pt-pt/rede-de-alta-velocidade"
+    },
+    {
+      "id": "lav-porto-vigo-fase-1-milestone-2",
+      "projectId": "lav-porto-vigo-fase-1",
+      "date": "2026-04-01",
+      "kind": "event",
+      "label": {
+        "pt": "Faseamento Porto - Aeroporto FSC e Braga - Valença consolidado",
+        "en": "Phasing for Porto - FSC Airport and Braga - Valença consolidated"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "lav-porto-vigo-fase-1-m-s1-end",
+      "projectId": "lav-porto-vigo-fase-1",
+      "date": "2026-06-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Estudo Prévio e EIA da Fase 1 submetidos à APA para Avaliação de Impacte Ambiental",
+        "en": "Phase 1 Preliminary Study and EIA submitted to APA for Environmental Assessment"
+      },
+      "predicted": false,
+      "source": "https://www.infraestruturasdeportugal.pt/pt-pt/rede-de-alta-velocidade/impacte-ambiental"
+    },
+    {
+      "id": "lav-porto-vigo-fase-1-m-s2-end",
+      "projectId": "lav-porto-vigo-fase-1",
+      "date": "2027-03-01",
+      "kind": "phase-end",
+      "label": {
+        "pt": "Emissão da Declaração de Impacte Ambiental (DIA) (Previsão)",
+        "en": "Environmental Impact Statement (EIS) issued (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "lav-porto-vigo-fase-1-milestone-3",
+      "projectId": "lav-porto-vigo-fase-1",
+      "date": "2027-05-01",
+      "kind": "phase-start",
+      "label": {
+        "pt": "Lançamento do Concurso Público Internacional (Previsão)",
+        "en": "International Public Tender Launch (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "lav-porto-vigo-fase-1-m-s4-start",
+      "projectId": "lav-porto-vigo-fase-1",
+      "date": "2027-10-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Entrega de propostas e início da avaliação (Previsão)",
+        "en": "Bid submission and start of evaluation (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "lav-porto-vigo-fase-1-m-s5-start",
+      "projectId": "lav-porto-vigo-fase-1",
+      "date": "2028-02-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Assinatura do contrato e início de projeto / RECAPE (Previsão)",
+        "en": "Contract signature and start of design / RECAPE (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "lav-porto-vigo-fase-1-m-s6-start",
+      "projectId": "lav-porto-vigo-fase-1",
+      "date": "2028-07-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Visto TdC, DCAPE emitida e início das obras (Previsão)",
+        "en": "Court of Auditors clearance, DCAPE issued, and start of works (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "lav-porto-vigo-fase-1-m-s7-start",
+      "projectId": "lav-porto-vigo-fase-1",
+      "date": "2032-12-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Conclusão das obras e início dos ensaios e certificação (Previsão)",
+        "en": "Works completion and start of testing & certification (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "lav-porto-vigo-fase-1-m-s8-start",
+      "projectId": "lav-porto-vigo-fase-1",
+      "date": "2033-06-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Conclusão da certificação e entrada em serviço (Previsão)",
+        "en": "Certification complete and start of service entry (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "lav-porto-vigo-fase-1-m-s8-end",
+      "projectId": "lav-porto-vigo-fase-1",
+      "date": "2033-12-01",
+      "kind": "phase-end",
+      "label": {
+        "pt": "Entrada em Serviço Pleno (Previsão)",
+        "en": "Full Service Entry (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "lav-porto-vigo-fase-2-milestone-1",
+      "projectId": "lav-porto-vigo-fase-2",
+      "date": "2024-02-01",
+      "kind": "phase-start",
+      "label": {
+        "pt": "Início da Fase 2 em Estudo Prévio e EIA",
+        "en": "Phase 2 starts under Preliminary Study and EIA"
+      },
+      "predicted": false,
+      "source": "https://www.infraestruturasdeportugal.pt/pt-pt/rede-de-alta-velocidade"
+    },
+    {
+      "id": "lav-porto-vigo-fase-2-m-s1-end",
+      "projectId": "lav-porto-vigo-fase-2",
+      "date": "2026-07-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Estudo Prévio e EIA da Fase 2 submetidos à APA para Avaliação de Impacte Ambiental",
+        "en": "Phase 2 Preliminary Study and EIA submitted to APA for Environmental Assessment"
+      },
+      "predicted": false,
+      "source": "https://www.infraestruturasdeportugal.pt/pt-pt/rede-de-alta-velocidade/impacte-ambiental"
+    },
+    {
+      "id": "lav-porto-vigo-fase-2-m-s2-end",
+      "projectId": "lav-porto-vigo-fase-2",
+      "date": "2027-04-01",
+      "kind": "phase-end",
+      "label": {
+        "pt": "Emissão da Declaração de Impacte Ambiental (DIA) (Previsão)",
+        "en": "Environmental Impact Statement (EIS) issued (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "lav-porto-vigo-fase-2-milestone-2",
+      "projectId": "lav-porto-vigo-fase-2",
+      "date": "2030-09-01",
+      "kind": "event",
+      "label": {
+        "pt": "Aprofundamento técnico do segmento Aeroporto FSC - Nine (Previsão)",
+        "en": "Technical refinement of the FSC Airport - Nine segment (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "lav-porto-vigo-fase-2-m-s3-start",
+      "projectId": "lav-porto-vigo-fase-2",
+      "date": "2031-01-01",
+      "kind": "phase-start",
+      "label": {
+        "pt": "Lançamento do Concurso Público Internacional (Previsão)",
+        "en": "International Public Tender Launch (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "lav-porto-vigo-fase-2-m-s4-start",
+      "projectId": "lav-porto-vigo-fase-2",
+      "date": "2031-07-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Entrega de propostas e início da avaliação (Previsão)",
+        "en": "Bid submission and start of evaluation (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "lav-porto-vigo-fase-2-m-s5-start",
+      "projectId": "lav-porto-vigo-fase-2",
+      "date": "2031-10-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Assinatura do contrato da Fase 2 e início de projeto / RECAPE (Previsão)",
+        "en": "Phase 2 contract signature and start of design / RECAPE (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "lav-porto-vigo-fase-2-m-s6-start",
+      "projectId": "lav-porto-vigo-fase-2",
+      "date": "2032-03-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Visto TdC, DCAPE emitida e início das obras (Previsão)",
+        "en": "Court of Auditors clearance, DCAPE issued, and start of works (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "lav-porto-vigo-fase-2-m-s7-start",
+      "projectId": "lav-porto-vigo-fase-2",
+      "date": "2034-03-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Conclusão das obras e início dos ensaios e certificação (Previsão)",
+        "en": "Works completion and start of testing & certification (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "lav-porto-vigo-fase-2-m-s8-start",
+      "projectId": "lav-porto-vigo-fase-2",
+      "date": "2034-09-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Conclusão da certificação e entrada em serviço (Previsão)",
+        "en": "Certification complete and start of service entry (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "lav-porto-vigo-fase-2-m-s8-end",
+      "projectId": "lav-porto-vigo-fase-2",
+      "date": "2034-12-01",
+      "kind": "phase-end",
+      "label": {
+        "pt": "Entrada em Serviço Pleno (Previsão)",
+        "en": "Full Service Entry (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "sinalizacao-st01-milestone-1",
+      "projectId": "sinalizacao-st01",
+      "date": "2026-01-19",
+      "kind": "phase-start",
+      "label": {
+        "pt": "RCM n.º 9/2026 autoriza despesa para sinalização, telecomunicações e ETCS da LAV e RFN",
+        "en": "Cabinet Resolution No. 9/2026 authorizes expenditure for HSR and conventional network signaling & ETCS"
+      },
+      "predicted": false,
+      "source": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/9-2026-1014316396"
+    },
+    {
+      "id": "sinalizacao-st01-tender-launch",
+      "projectId": "sinalizacao-st01",
+      "date": "2026-06-11",
+      "kind": "event",
+      "label": {
+        "pt": "Lançamento do concurso público LC+LAV S&T01 (360 M€): LAV Porto - Oiã + RFN Entroncamento - Leixões",
+        "en": "Launch of LC+LAV S&T01 public tender (€360M): HSR Porto - Oiã + RFN Entroncamento - Leixões"
+      },
+      "predicted": false,
+      "source": "https://diariodarepublica.pt/dr/detalhe/anuncio-procedimento/15030-2026-1130702360"
+    },
+    {
+      "id": "sinalizacao-st01-m-s4-start",
+      "projectId": "sinalizacao-st01",
+      "date": "2027-02-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Entrega de propostas e início da avaliação do LC+LAV S&T01 (Previsão)",
+        "en": "Bid submission and start of LC+LAV S&T01 evaluation (Forecast)"
+      },
+      "predicted": true,
+      "source": "https://diariodarepublica.pt/dr/detalhe/anuncio-procedimento/27398-2026-1195884709"
+    },
+    {
+      "id": "sinalizacao-st01-m-s5-start",
+      "projectId": "sinalizacao-st01",
+      "date": "2027-06-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Assinatura do contrato LC+LAV S&T01 e início de visto TdC / projeto técnico (Previsão)",
+        "en": "LC+LAV S&T01 contract signature, Court of Auditors clearance & technical design (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "sinalizacao-st01-m-s6-start",
+      "projectId": "sinalizacao-st01",
+      "date": "2027-10-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Visto TdC obtido e início da instalação de ETCS Nível 2 e GSM-R (Previsão)",
+        "en": "Court of Auditors clearance and start of ETCS Level 2 & GSM-R installation (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "sinalizacao-st01-m-s7-start",
+      "projectId": "sinalizacao-st01",
+      "date": "2031-03-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Conclusão da instalação e início dos ensaios dinâmicos e certificação ETCS (Previsão)",
+        "en": "Installation complete and start of dynamic testing & ETCS certification (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "sinalizacao-st01-m-s8-start",
+      "projectId": "sinalizacao-st01",
+      "date": "2031-09-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Certificação concluída e sistemas em serviço (Previsão)",
+        "en": "Certification complete and systems in service (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "sinalizacao-st01-m-s8-end",
+      "projectId": "sinalizacao-st01",
+      "date": "2031-12-01",
+      "kind": "phase-end",
+      "label": {
+        "pt": "Entrada em Serviço Pleno (Previsão)",
+        "en": "Full Service Entry (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "sinalizacao-evora-elvas-m-s6-start",
+      "projectId": "sinalizacao-evora-elvas",
+      "date": "2021-11-01",
+      "kind": "phase-start",
+      "label": {
+        "pt": "Apresentação do piloto ETCS Nível 2 em Elvas (IP / Thales) e instalação de sinalização no Corredor Internacional Sul",
+        "en": "ETCS Level 2 pilot presentation in Elvas (IP / Thales) and South International Corridor signaling rollout"
+      },
+      "predicted": false,
+      "source": "https://www.infraestruturasdeportugal.pt/pt-pt/apresentacao-da-instalacao-de-piloto-etcs-l2"
+    },
+    {
+      "id": "sinalizacao-evora-elvas-m-s7-start",
+      "projectId": "sinalizacao-evora-elvas",
+      "date": "2026-02-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Via fisicamente concluída; início dos ensaios e certificação de sinalização (CONVEL e ETCS)",
+        "en": "Track physically completed; start of signaling testing and certification (CONVEL and ETCS)"
+      },
+      "predicted": false,
+      "source": "https://portugal.gov.pt/gc25/comunicacao/noticias/alta-velocidade-concluida-primeira-linha-ferroviaria-portuguesa"
+    },
+    {
+      "id": "sinalizacao-evora-elvas-m-convel-cert",
+      "projectId": "sinalizacao-evora-elvas",
+      "date": "2027-03-01",
+      "kind": "event",
+      "label": {
+        "pt": "Conclusão prevista dos ensaios e certificação do sistema CONVEL (1.º trimestre de 2027)",
+        "en": "Expected completion of CONVEL testing and safety certification (Q1 2027)"
+      },
+      "predicted": true,
+      "source": "https://www.dn.pt/sociedade/nova-linha-frrea-vora-elvas-dever-entrar-ao-servio-no-2-semestre-de-2027"
+    },
+    {
+      "id": "sinalizacao-evora-elvas-m-convel-live",
+      "projectId": "sinalizacao-evora-elvas",
+      "date": "2027-09-01",
+      "kind": "event",
+      "label": {
+        "pt": "Entrada em funcionamento da 1.ª fase com sinalização eletrónica e CONVEL (2.º semestre de 2027)",
+        "en": "Phase 1 launch under electronic signaling and CONVEL (H2 2027)"
+      },
+      "predicted": true,
+      "source": "https://www.dn.pt/sociedade/nova-linha-frrea-vora-elvas-dever-entrar-ao-servio-no-2-semestre-de-2027"
+    },
+    {
+      "id": "sinalizacao-evora-elvas-m-s8-start",
+      "projectId": "sinalizacao-evora-elvas",
+      "date": "2028-06-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Certificação e entrada em serviço do sistema ETCS Nível 2 até 250 km/h (Previsão)",
+        "en": "ETCS Level 2 certification and service entry up to 250 km/h (Forecast)"
+      },
+      "predicted": true,
+      "source": "https://www.dn.pt/sociedade/nova-linha-frrea-vora-elvas-dever-entrar-ao-servio-no-2-semestre-de-2027"
+    },
+    {
+      "id": "sinalizacao-evora-elvas-m-s8-end",
+      "projectId": "sinalizacao-evora-elvas",
+      "date": "2028-12-01",
+      "kind": "phase-end",
+      "label": {
+        "pt": "ETCS Nível 2 em Operação Plena (Previsão)",
+        "en": "ETCS Level 2 in Full Operation (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "comboios-milestone-1",
+      "projectId": "comboios",
+      "date": "2026-01-01",
+      "kind": "event",
+      "label": {
+        "pt": "CP autorizada a adquirir até 20 automotoras para a LAV (584 M€)",
+        "en": "CP authorized to acquire up to 20 high-speed trainsets (€584M)"
+      },
+      "predicted": false,
+      "source": "https://www.portugal.gov.pt/pt/gc25/comunicacao/noticia?i=alta-velocidade-governo-avanca-com-compra-de-20-comboios-e-lanca-concurso-para-troco-oia-soure"
+    },
+    {
+      "id": "comboios-milestone-2",
+      "projectId": "comboios",
+      "date": "2026-05-01",
+      "kind": "phase-start",
+      "label": {
+        "pt": "Lançamento do Concurso Limitado por Prévia Qualificação para Material Circulante",
+        "en": "Launch of Restricted Pre-Qualification Tender for High-Speed Rolling Stock"
+      },
+      "predicted": false,
+      "source": "https://eco.sapo.pt/2026/05/20/cada-comboio-da-alta-velocidade-vai-custar-42-milhoes-a-cp-revisao-de-preco-tem-travao-de-10/"
+    },
+    {
+      "id": "comboios-milestone-3",
+      "projectId": "comboios",
+      "date": "2026-09-01",
+      "kind": "event",
+      "label": {
+        "pt": "CP conclui pré-qualificação e convida Alstom e Patentes Talgo a apresentar propostas",
+        "en": "CP completes pre-qualification and invites Alstom and Patentes Talgo to submit proposals"
+      },
+      "predicted": false,
+      "source": "https://www.cp.pt/info/w/institucional/alta-velocidade-propostas"
+    },
+    {
+      "id": "comboios-milestone-4",
+      "projectId": "comboios",
+      "date": "2026-11-12",
+      "kind": "event",
+      "label": {
+        "pt": "Alstom inclui montagem de comboios de alta velocidade em Matosinhos na proposta para a CP",
+        "en": "Alstom includes high-speed train assembly in Matosinhos in its proposal for CP"
+      },
+      "predicted": false,
+      "source": "https://eco.sapo.pt/2026/11/12/alston-inclui-montagem-de-comboios-de-alta-velocidade-em-matosinhos-na-proposta-para-a-cp/"
+    },
+    {
+      "id": "comboios-m-s4-start",
+      "projectId": "comboios",
+      "date": "2026-12-15",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Entrega de propostas finais e avaliação pelo júri da CP (Previsão)",
+        "en": "Final bid submission and evaluation by CP jury (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "comboios-m-s5-start",
+      "projectId": "comboios",
+      "date": "2027-03-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Assinatura do contrato, visto TdC e projeto técnico de fabrico (Previsão)",
+        "en": "Contract signature, Court of Auditors clearance & technical design (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "comboios-m-s6-start",
+      "projectId": "comboios",
+      "date": "2027-06-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Início do fabrico das automotoras (Previsão)",
+        "en": "Start of trainset manufacturing (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "comboios-m-s7-start",
+      "projectId": "comboios",
+      "date": "2030-09-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Entrega da primeira unidade e início dos ensaios e homologação IMT/ERA (Previsão)",
+        "en": "First trainset delivery and start of dynamic testing & IMT/ERA homologation (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "comboios-m-s8-start",
+      "projectId": "comboios",
+      "date": "2031-03-01",
+      "kind": "phase-boundary",
+      "label": {
+        "pt": "Homologação concluída e entrada em serviço da primeira unidade (Previsão)",
+        "en": "Homologation complete and first unit entry into service (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    },
+    {
+      "id": "comboios-m-s8-end",
+      "projectId": "comboios",
+      "date": "2032-06-01",
+      "kind": "phase-end",
+      "label": {
+        "pt": "Frota Base Completa em Serviço (Previsão)",
+        "en": "Full Base Fleet in Service (Forecast)"
+      },
+      "predicted": true,
+      "source": null
+    }
+  ]
+}
