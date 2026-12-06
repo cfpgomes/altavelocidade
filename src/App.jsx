@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useMemo } from 'react';
+import { useState, useEffect, useRef, useMemo, lazy, Suspense } from 'react';
 import { Routes, Route, useLocation, Link, useNavigate } from 'react-router-dom';
 import { useMediaQuery, useResizeObserver } from 'usehooks-ts';
 import {
@@ -10,7 +10,7 @@ import {
     useInteractions,
     useRole
 } from '@floating-ui/react';
-import { TrainFront, Globe, ChevronDown, Send } from 'lucide-react';
+import { TrainFront, Globe, ChevronDown, Send, Satellite } from 'lucide-react';
 import LegendItem from './components/LegendItem';
 import Section from './components/Section';
 import CorridorSignalingReadiness from './components/CorridorSignalingReadiness';
@@ -20,6 +20,8 @@ import SubmitUpdates from './components/SubmitUpdates';
 import CompleteGanttChart from './components/CompleteGanttChart';
 import ComboiosMapView from './components/ComboiosMapView';
 import { getNormalizedContent } from './data/normalize';
+
+const ProgressViewer = lazy(() => import('./components/ProgressViewer'));
 
 const shouldShowSignalLight = (signalLightMode, lightPosition) => (
     signalLightMode === 'all' || signalLightMode === lightPosition
@@ -227,32 +229,44 @@ function MainApp({ lang, setLang }) {
             {/* LEFT: Map Area */}
             <div className="w-full md:w-1/2 md:h-full bg-slate-100 relative border-r border-slate-200 shadow-xl z-10 flex flex-col transition-colors duration-700">
                 <div className="h-[80vh] md:h-full relative flex items-center justify-center pt-24 md:pt-6 px-1 md:px-6 py-6">
-                    <div ref={comboiosHeaderRef} className="absolute top-6 left-6 pr-6 z-20">
-                        <div className="flex items-center gap-2 mb-1">
-                            <div className="bg-slate-900 text-white p-1.5 rounded">
-                                <TrainFront size={16} />
+                    <div
+                        ref={comboiosHeaderRef}
+                        className="absolute top-4 left-4 right-4 md:top-6 md:left-6 md:right-6 z-20 flex flex-col xl:flex-row xl:items-start xl:justify-between gap-2.5 pointer-events-none"
+                    >
+                        <div className="pointer-events-auto min-w-0">
+                            <div className="flex items-center gap-2 mb-1">
+                                <div className="bg-slate-900 text-white p-1.5 rounded">
+                                    <TrainFront size={16} />
+                                </div>
+                                <span className="text-xs font-bold text-slate-500 tracking-widest">LAV TRACKER</span>
                             </div>
-                            <span className="text-xs font-bold text-slate-500 tracking-widest">LAV TRACKER</span>
+                            <h1 className="text-xl sm:text-2xl font-black text-slate-900 leading-tight">{content.title}</h1>
+                            <p className="text-xs sm:text-sm text-slate-600 font-medium">{content.subtitle}</p>
                         </div>
-                        <h1 className="text-2xl font-black text-slate-900 leading-tight">{content.title}</h1>
-                        <p className="text-sm text-slate-600 font-medium">{content.subtitle}</p>
-                    </div>
 
-                    <div className="absolute top-6 right-6 z-20 flex items-center gap-2">
-                        <Link
-                            to="/submit"
-                            className="bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 px-3 py-1.5 rounded-full text-xs font-bold transition-all shadow-sm flex items-center gap-2"
-                        >
-                            <Send size={14} />
-                            {lang === 'pt' ? 'Submeter Novidades' : 'Submit Updates'}
-                        </Link>
-                        <button
-                            onClick={() => setLang((l) => (l === 'pt' ? 'en' : 'pt'))}
-                            className="bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 px-3 py-1.5 rounded-full text-xs font-bold transition-all shadow-sm flex items-center gap-2 cursor-pointer"
-                        >
-                            <Globe size={14} />
-                            {lang === 'pt' ? 'EN' : 'PT'}
-                        </button>
+                        <div className="pointer-events-auto flex flex-wrap items-center justify-start xl:justify-end gap-1.5 sm:gap-2 shrink-0">
+                            <Link
+                                to="/progress"
+                                className="bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold transition-all shadow-sm flex items-center gap-1.5 sm:gap-2 whitespace-nowrap"
+                            >
+                                <Satellite size={14} className="text-sky-600" />
+                                {lang === 'pt' ? 'Satélite' : 'Satellite'}
+                            </Link>
+                            <Link
+                                to="/submit"
+                                className="bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold transition-all shadow-sm flex items-center gap-1.5 sm:gap-2 whitespace-nowrap"
+                            >
+                                <Send size={14} />
+                                {lang === 'pt' ? 'Submeter Novidades' : 'Submit Updates'}
+                            </Link>
+                            <button
+                                onClick={() => setLang((l) => (l === 'pt' ? 'en' : 'pt'))}
+                                className="bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold transition-all shadow-sm flex items-center gap-1.5 sm:gap-2 cursor-pointer whitespace-nowrap"
+                            >
+                                <Globe size={14} />
+                                {lang === 'pt' ? 'EN' : 'PT'}
+                            </button>
+                        </div>
                     </div>
 
                     {/* Legend - Desktop only */}
@@ -268,7 +282,7 @@ function MainApp({ lang, setLang }) {
                     )}
 
                     <div
-                        className={`absolute inset-0 flex items-center justify-center transition-opacity duration-700 ease-in-out ${
+                        className={`absolute inset-0 flex items-center justify-center pt-36 sm:pt-32 md:pt-28 xl:pt-16 pb-4 transition-opacity duration-700 ease-in-out ${
                             isComboiosMapView ? 'opacity-0 pointer-events-none' : 'opacity-100'
                         }`}
                     >
@@ -655,6 +669,20 @@ function App() {
     return (
         <Routes>
             <Route path="/" element={<MainApp lang={lang} setLang={setLang} />} />
+            <Route
+                path="/progress"
+                element={
+                    <Suspense
+                        fallback={
+                            <div className="fixed inset-0 h-[100dvh] w-full flex items-center justify-center bg-slate-50 text-sm font-semibold text-slate-600">
+                                {lang === 'pt' ? 'A carregar mapa...' : 'Loading map...'}
+                            </div>
+                        }
+                    >
+                        <ProgressViewer lang={lang} setLang={setLang} />
+                    </Suspense>
+                }
+            />
             <Route path=":sectionId" element={<TimelineDetail lang={lang} />} />
             <Route path="/submit" element={<SubmitUpdates lang={lang} />} />
         </Routes>

@@ -1,0 +1,193 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-06T21:26:19.126Z",
+  "defaultCorridorId": "ppp1",
+  "corridors": [
+    {
+      "id": "ppp1",
+      "name": {
+        "pt": "PPP1 · Porto (Campanhã) – Oiã",
+        "en": "PPP1 · Porto (Campanhã) – Oiã"
+      },
+      "corridorUrl": "corridor-ppp1.json",
+      "direction": "north-to-south",
+      "totalLengthKm": 71.098,
+      "bounds": [
+        -8.621424,
+        40.535774,
+        -8.507821,
+        41.161116
+      ],
+      "minZoom": 11,
+      "maxZoom": 14,
+      "pois": [
+        {
+          "id": "campanha",
+          "kind": "station",
+          "pk": 0.51,
+          "coordinates": [
+            -8.584576,
+            41.14938
+          ],
+          "label": {
+            "pt": "Estação de Porto-Campanhã",
+            "en": "Porto-Campanhã Station"
+          }
+        },
+        {
+          "id": "ponte-douro",
+          "kind": "bridge",
+          "pk": 1.66,
+          "coordinates": [
+            -8.591701,
+            41.141
+          ],
+          "label": {
+            "pt": "Nova Ponte sobre o Douro",
+            "en": "New Douro Rail Bridge"
+          }
+        },
+        {
+          "id": "santo-ovidio",
+          "kind": "station",
+          "pk": 4.49,
+          "coordinates": [
+            -8.605266,
+            41.118214
+          ],
+          "label": {
+            "pt": "Estação de Santo Ovídio (VNG)",
+            "en": "Santo Ovídio Station (VNG)"
+          }
+        },
+        {
+          "id": "tunel-gaia",
+          "kind": "tunnel",
+          "pk": 6.44,
+          "coordinates": [
+            -8.609796,
+            41.101093
+          ],
+          "label": {
+            "pt": "Túnel de Vila Nova de Gaia",
+            "en": "Vila Nova de Gaia Tunnel"
+          }
+        },
+        {
+          "id": "st4-st3",
+          "kind": "subtroco",
+          "pk": 21.15,
+          "coordinates": [
+            -8.61166,
+            40.970897
+          ],
+          "label": {
+            "pt": "Transição ST4 / ST3 · Feira",
+            "en": "ST4 / ST3 Boundary · Feira"
+          }
+        },
+        {
+          "id": "st3-st2",
+          "kind": "subtroco",
+          "pk": 37.87,
+          "coordinates": [
+            -8.555932,
+            40.827887
+          ],
+          "label": {
+            "pt": "Transição ST3 / ST2 · Estarreja",
+            "en": "ST3 / ST2 Boundary · Estarreja"
+          }
+        },
+        {
+          "id": "cmc-aveiro",
+          "kind": "depot",
+          "pk": 42.64,
+          "coordinates": [
+            -8.543931,
+            40.786106
+          ],
+          "label": {
+            "pt": "Centro de Manutenção de Comboios",
+            "en": "Train Maintenance Depot"
+          }
+        },
+        {
+          "id": "ramal-aveiro",
+          "kind": "junction",
+          "pk": 52.16,
+          "coordinates": [
+            -8.518059,
+            40.703521
+          ],
+          "label": {
+            "pt": "Ligação a Aveiro (ST6)",
+            "en": "Aveiro Spur Junction (ST6)"
+          }
+        },
+        {
+          "id": "st2-st1",
+          "kind": "subtroco",
+          "pk": 55.59,
+          "coordinates": [
+            -8.518908,
+            40.672795
+          ],
+          "label": {
+            "pt": "Transição ST2 / ST1 · Aveiro",
+            "en": "ST2 / ST1 Boundary · Aveiro"
+          }
+        },
+        {
+          "id": "tunel-oia",
+          "kind": "tunnel",
+          "pk": 67.09,
+          "coordinates": [
+            -8.570222,
+            40.577904
+          ],
+          "label": {
+            "pt": "Túnel de Oiã (ST1)",
+            "en": "Oiã Tunnel (ST1)"
+          }
+        },
+        {
+          "id": "oia",
+          "kind": "junction",
+          "pk": 71.1,
+          "coordinates": [
+            -8.56303,
+            40.542944
+          ],
+          "label": {
+            "pt": "Oiã · Ligação à Linha do Norte",
+            "en": "Oiã · Northern Line Junction"
+          }
+        }
+      ]
+    }
+  ],
+  "months": [
+    {
+      "month": "2026-09",
+      "url": "months/2026-09.pmtiles",
+      "sizeBytes": 525723,
+      "tileCount": 142,
+      "generatedAt": "2026-12-06T19:05:13.441Z"
+    },
+    {
+      "month": "2026-10",
+      "url": "months/2026-10.pmtiles",
+      "sizeBytes": 497167,
+      "tileCount": 142,
+      "generatedAt": "2026-12-06T21:23:56.707Z"
+    },
+    {
+      "month": "2026-11",
+      "url": "months/2026-11.pmtiles",
+      "sizeBytes": 478629,
+      "tileCount": 142,
+      "generatedAt": "2026-12-06T21:26:19.105Z"
+    }
+  ]
+}
