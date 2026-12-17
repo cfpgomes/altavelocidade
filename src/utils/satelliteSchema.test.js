@@ -511,7 +511,7 @@ describe('selectBestOverpass & acquisition timestamp formatting', () => {
         expect(compositeRangePt.pillText).toContain('17–30');
         expect(compositeRangePt.pillText).toContain('2026');
         expect(compositeRangePt.compactText).toBe('2026-11-17..30');
-        expect(compositeRangePt.exportDate).toBe('2026-11');
+        expect(compositeRangePt.exportDate).toBe('2026-11-XX');
         expect(compositeRangePt.tooltip).toContain('7 passagens');
 
         const compositeEn = formatAcquisitionDisplay(
@@ -527,8 +527,11 @@ describe('selectBestOverpass & acquisition timestamp formatting', () => {
         );
         expect(compositeEn.pillText).toBe('2026-12 · Composite');
         expect(compositeEn.compactText).toBe('2026-12 (composite)');
-        expect(compositeEn.exportDate).toBe('2026-12');
+        expect(compositeEn.exportDate).toBe('2026-12-XX');
         expect(compositeEn.tooltip).toContain('4 passes');
         expect(compositeEn.tooltip).toContain('Sentinel-2C');
+
+        const fallback = formatAcquisitionDisplay({ month: '2027-01' }, 'pt');
+        expect(fallback.exportDate).toBe('2027-01-XX');
     });
 });

@@ -266,7 +266,7 @@ export function formatAcquisitionDisplay(monthEntry, lang = 'pt') {
         return {
             pillText: monthEntry.month,
             compactText: monthEntry.month,
-            exportDate: monthEntry.month,
+            exportDate: `${monthEntry.month}-XX`,
             tooltip: monthEntry.month
         };
     }
@@ -335,7 +335,7 @@ export function formatAcquisitionDisplay(monthEntry, lang = 'pt') {
             return {
                 pillText: rangeStr,
                 compactText: compactRange,
-                exportDate: monthEntry.month,
+                exportDate: `${monthEntry.month}-XX`,
                 tooltip: isPt
                     ? `${platformLabel} · Compósito ${rangeStr} (${passPart}nuvens residuais: ${hasCloud ? `${monthEntry.cloudCoverPct}%` : 'n/d'}${refPart})`
                     : `${platformLabel} · Composite ${rangeStr} (${passPart}residual clouds: ${hasCloud ? `${monthEntry.cloudCoverPct}%` : 'n/a'}${refPart})`
@@ -345,7 +345,7 @@ export function formatAcquisitionDisplay(monthEntry, lang = 'pt') {
         return {
             pillText: `${monthEntry.month} · ${isPt ? 'Compósito' : 'Composite'}`,
             compactText: `${monthEntry.month} (${isPt ? 'compósito' : 'composite'})`,
-            exportDate: monthEntry.month,
+            exportDate: `${monthEntry.month}-XX`,
             tooltip: isPt
                 ? `${platformLabel} · Compósito mensal (${passPart}passagem mais limpa: ${dayStr} às ${hhmm} UTC${cloudSuffix})`
                 : `${platformLabel} · Monthly composite (${passPart}clearest pass: ${dayStr} at ${hhmm} UTC${cloudSuffix})`
