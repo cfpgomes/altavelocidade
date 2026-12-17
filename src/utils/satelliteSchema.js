@@ -43,15 +43,40 @@ export const satellitePoiSchema = z.object({
     kind: satellitePoiKindSchema,
     pk: z.number().min(0),
     coordinates: lngLatSchema,
+    lengthMeters: z.number().positive().optional(),
+    branch: z.string().trim().min(1).optional(),
+    featured: z.boolean().optional(),
     label: localizedLabelSchema
 });
+
+export const DAY_KEY_REGEX = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
+
+export const satelliteAcquisitionModeSchema = z.enum(['single-pass', 'monthly-composite']);
 
 export const satelliteMonthSchema = z.object({
     month: monthKeySchema,
     url: z.string().trim().min(1),
     sizeBytes: z.number().int().positive(),
     tileCount: z.number().int().positive(),
-    generatedAt: z.string().trim().min(1)
+    generatedAt: z.string().trim().min(1),
+    acquisitionAt: z
+        .string()
+        .trim()
+        .min(1)
+        .refine((v) => !Number.isNaN(Date.parse(v)), 'acquisitionAt must be a valid ISO timestamp')
+        .optional(),
+    acquisitionFrom: z
+        .string()
+        .regex(DAY_KEY_REGEX, 'acquisitionFrom must use YYYY-MM-DD format')
+        .optional(),
+    acquisitionTo: z
+        .string()
+        .regex(DAY_KEY_REGEX, 'acquisitionTo must use YYYY-MM-DD format')
+        .optional(),
+    acquisitionMode: satelliteAcquisitionModeSchema.optional(),
+    cloudCoverPct: z.number().min(0).max(100).optional(),
+    platform: z.string().trim().min(1).optional(),
+    passCount: z.number().int().positive().optional()
 });
 
 export const satelliteCorridorSummarySchema = z.object({
@@ -140,6 +165,11 @@ const polygonGeometrySchema = z.object({
     coordinates: z.array(z.unknown()).min(1)
 });
 
+const lineStringCollectionSchema = z.object({
+    type: z.literal('FeatureCollection'),
+    features: z.array(lineStringFeatureSchema)
+});
+
 export const satelliteCorridorDetailSchema = z
     .object({
         id: z.string().trim().min(1),
@@ -153,6 +183,8 @@ export const satelliteCorridorDetailSchema = z
         bounds: bboxSchema,
         centerline: lineStringFeatureSchema,
         fullCenterline: lineStringFeatureSchema.optional(),
+        connections: lineStringCollectionSchema.optional(),
+        fullConnections: lineStringCollectionSchema.optional(),
         bufferPolygon: z.object({
             type: z.literal('Feature'),
             properties: z.record(z.string(), z.unknown()).optional(),
@@ -204,4 +236,128 @@ export function validateSatelliteCorridor(data) {
         return { success: true, data: result.data, errors: [] };
     }
     return { success: false, data: null, errors: formatZodIssues(result.error) };
+}
+
+export function formatSatellitePlatform(platform) {
+    if (!platform || typeof platform !== 'string') return 'Sentinel-2';
+    const normalized = platform.trim().toLowerCase();
+    if (normalized === 'sentinel-2a') return 'Sentinel-2A';
+    if (normalized === 'sentinel-2b') return 'Sentinel-2B';
+    if (normalized === 'sentinel-2c') return 'Sentinel-2C';
+    return platform.trim();
+}
+
+export function formatAcquisitionDisplay(monthEntry, lang = 'pt') {
+    if (!monthEntry || !monthEntry.month) return null;
+
+    const isPt = lang === 'pt';
+    const rawIso = monthEntry.acquisitionAt;
+    const ts = typeof rawIso === 'string' ? Date.parse(rawIso) : NaN;
+    const hasTs = Number.isFinite(ts);
+    const fromDay = monthEntry.acquisitionFrom;
+    const toDay = monthEntry.acquisitionTo;
+    const hasRange =
+        typeof fromDay === 'string' &&
+        typeof toDay === 'string' &&
+        DAY_KEY_REGEX.test(fromDay) &&
+        DAY_KEY_REGEX.test(toDay);
+
+    if (!hasTs && !hasRange) {
+        return {
+            pillText: monthEntry.month,
+            compactText: monthEntry.month,
+            exportDate: monthEntry.month,
+            tooltip: monthEntry.month
+        };
+    }
+
+    const locale = isPt ? 'pt-PT' : 'en-GB';
+    const stripDots = (s) => s.replace(/\.$/, '').replace(/\b(\p{L}+)\./gu, '$1');
+    const platformLabel = formatSatellitePlatform(monthEntry.platform);
+    const hasCloud =
+        monthEntry.cloudCoverPct !== undefined &&
+        monthEntry.cloudCoverPct !== null &&
+        Number.isFinite(monthEntry.cloudCoverPct);
+    const cloudSuffix = hasCloud
+        ? isPt
+            ? ` · ${monthEntry.cloudCoverPct}% nuvens`
+            : ` · ${monthEntry.cloudCoverPct}% clouds`
+        : '';
+
+    let dayStr = '';
+    let hhmm = '';
+    let isoDay = '';
+    if (hasTs) {
+        const dt = new Date(ts);
+        dayStr = stripDots(
+            new Intl.DateTimeFormat(locale, {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric',
+                timeZone: 'UTC'
+            }).format(dt)
+        );
+        hhmm = `${String(dt.getUTCHours()).padStart(2, '0')}:${String(dt.getUTCMinutes()).padStart(2, '0')}`;
+        isoDay = dt.toISOString().slice(0, 10);
+    }
+
+    if (monthEntry.acquisitionMode === 'monthly-composite') {
+        const passPart =
+            monthEntry.passCount && monthEntry.passCount > 0
+                ? isPt
+                    ? `${monthEntry.passCount} passagens · `
+                    : `${monthEntry.passCount} passes · `
+                : '';
+
+        if (hasRange) {
+            const d1 = Number(fromDay.slice(8, 10));
+            const d2 = Number(toDay.slice(8, 10));
+            const year = fromDay.slice(0, 4);
+            const monthShort = stripDots(
+                new Intl.DateTimeFormat(locale, {
+                    month: 'short',
+                    timeZone: 'UTC'
+                }).format(new Date(`${fromDay}T12:00:00Z`))
+            );
+            const rangeStr =
+                fromDay.slice(0, 7) === toDay.slice(0, 7)
+                    ? `${d1}–${d2} ${monthShort} ${year}`
+                    : `${fromDay}..${toDay}`;
+            const compactRange =
+                fromDay.slice(0, 7) === toDay.slice(0, 7)
+                    ? `${fromDay}..${toDay.slice(8, 10)}`
+                    : `${fromDay}..${toDay}`;
+            const refPart = hasTs
+                ? isPt
+                    ? ` · ref. ${dayStr} ${hhmm} UTC`
+                    : ` · ref. ${dayStr} ${hhmm} UTC`
+                : '';
+            return {
+                pillText: rangeStr,
+                compactText: compactRange,
+                exportDate: monthEntry.month,
+                tooltip: isPt
+                    ? `${platformLabel} · Compósito ${rangeStr} (${passPart}nuvens residuais: ${hasCloud ? `${monthEntry.cloudCoverPct}%` : 'n/d'}${refPart})`
+                    : `${platformLabel} · Composite ${rangeStr} (${passPart}residual clouds: ${hasCloud ? `${monthEntry.cloudCoverPct}%` : 'n/a'}${refPart})`
+            };
+        }
+
+        return {
+            pillText: `${monthEntry.month} · ${isPt ? 'Compósito' : 'Composite'}`,
+            compactText: `${monthEntry.month} (${isPt ? 'compósito' : 'composite'})`,
+            exportDate: monthEntry.month,
+            tooltip: isPt
+                ? `${platformLabel} · Compósito mensal (${passPart}passagem mais limpa: ${dayStr} às ${hhmm} UTC${cloudSuffix})`
+                : `${platformLabel} · Monthly composite (${passPart}clearest pass: ${dayStr} at ${hhmm} UTC${cloudSuffix})`
+        };
+    }
+
+    return {
+        pillText: `${dayStr} · ${hhmm} UTC`,
+        compactText: `${isoDay} · ${hhmm} UTC`,
+        exportDate: isoDay,
+        tooltip: isPt
+            ? `${platformLabel} · ${dayStr} às ${hhmm} UTC${cloudSuffix} (passagem única)`
+            : `${platformLabel} · ${dayStr} at ${hhmm} UTC${cloudSuffix} (single pass)`
+    };
 }

@@ -10,10 +10,10 @@ import turfLength from '@turf/length';
 import { lineString as turfLineString } from '@turf/helpers';
 import {
     ArrowLeft,
+    Clock,
     Download,
     Film,
     Globe,
-    Layers,
     MapPin,
     Minus,
     Pause,
@@ -31,6 +31,7 @@ import {
 } from '../utils/portugalBasemapStyle';
 import { createSatelliteMonthLru } from '../utils/satelliteLru';
 import {
+    formatAcquisitionDisplay,
     validateSatelliteCorridor,
     validateSatelliteManifest
 } from '../utils/satelliteSchema';
@@ -82,14 +83,13 @@ const COPY = {
         emptyMonthsHint:
             'Adicione as credenciais CDSE ao ficheiro .env e execute npm run satellite:fetch -- --month 2026-09. O traçado RECAPE, POIs e mapa base de Portugal permanecem interativos.',
         pkLabel: 'Quilómetro (Norte → Sul)',
-        dateLabel: 'Mês Sentinel-2',
+        dateLabel: 'Imagem Sentinel-2',
         zoomLabel: 'Zoom',
         play: 'Reproduzir timelapse',
         pause: 'Pausar timelapse',
         compare: 'Comparar linha de base',
         baseline: 'Base',
         current: 'Atual',
-        cachedPrefix: 'Cache WebGL',
         showRailLine: 'Mostrar traçado',
         showExportLocations: 'Mostrar locais',
         exportBtn: 'Exportar',
@@ -114,14 +114,13 @@ const COPY = {
         emptyMonthsHint:
             'Add CDSE credentials to .env and run npm run satellite:fetch -- --month 2026-09. The RECAPE centerline, POIs, and Portugal basemap remain interactive.',
         pkLabel: 'Kilometer (North → South)',
-        dateLabel: 'Sentinel-2 Month',
+        dateLabel: 'Sentinel-2 Image',
         zoomLabel: 'Zoom',
         play: 'Play timelapse',
         pause: 'Pause timelapse',
         compare: 'Compare baseline',
         baseline: 'Baseline',
         current: 'Current',
-        cachedPrefix: 'WebGL cache',
         showRailLine: 'Show rail line',
         showExportLocations: 'Show locations',
         exportBtn: 'Export',
@@ -167,7 +166,6 @@ function ProgressViewer({ lang, setLang }) {
     const [baselineMonth, setBaselineMonth] = useState('');
     const [compareMix, setCompareMix] = useState(1);
     const [activePoiId, setActivePoiId] = useState(null);
-    const [cachedMonths, setCachedMonths] = useState([]);
     const [showRailLine, setShowRailLine] = useState(true);
 
     const [exportMode, setExportMode] = useState(false);
@@ -388,6 +386,8 @@ function ProgressViewer({ lang, setLang }) {
                     id: poi.id,
                     kind: poi.kind,
                     pk: poi.pk,
+                    featured: poi.featured !== false,
+                    lengthMeters: poi.lengthMeters ?? null,
                     color: POI_KIND_COLORS[poi.kind] || '#0f172a',
                     label: poi.label[lang] || poi.label.en
                 },
@@ -396,6 +396,11 @@ function ProgressViewer({ lang, setLang }) {
                     coordinates: poi.coordinates
                 }
             }))
+        };
+
+        const connectionsData = corridor.connections || {
+            type: 'FeatureCollection',
+            features: []
         };
 
         const pkPoint = {
@@ -471,6 +476,39 @@ function ProgressViewer({ lang, setLang }) {
             map.getSource('corridor-line').setData(corridor.centerline);
         }
 
+        if (!map.getSource('corridor-connections')) {
+            map.addSource('corridor-connections', {
+                type: 'geojson',
+                data: connectionsData
+            });
+            map.addLayer({
+                id: 'corridor-connections-casing',
+                type: 'line',
+                source: 'corridor-connections',
+                layout: { 'line-cap': 'butt', 'line-join': 'round', visibility: 'visible' },
+                paint: {
+                    'line-color': '#ffffff',
+                    'line-width': ['interpolate', ['linear'], ['zoom'], 10, 2.4, 15, 3.8],
+                    'line-dasharray': [3, 3],
+                    'line-opacity': 0.25
+                }
+            });
+            map.addLayer({
+                id: 'corridor-connections',
+                type: 'line',
+                source: 'corridor-connections',
+                layout: { 'line-cap': 'butt', 'line-join': 'round', visibility: 'visible' },
+                paint: {
+                    'line-color': '#059669',
+                    'line-width': ['interpolate', ['linear'], ['zoom'], 10, 1.2, 15, 2.2],
+                    'line-dasharray': [3, 3],
+                    'line-opacity': 0.65
+                }
+            });
+        } else {
+            map.getSource('corridor-connections').setData(connectionsData);
+        }
+
         if (!map.getSource('corridor-pois')) {
             map.addSource('corridor-pois', {
                 type: 'geojson',
@@ -481,10 +519,15 @@ function ProgressViewer({ lang, setLang }) {
                 type: 'circle',
                 source: 'corridor-pois',
                 paint: {
-                    'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, 4.5, 14, 7],
+                    'circle-radius': [
+                        'case',
+                        ['==', ['get', 'featured'], true],
+                        ['interpolate', ['linear'], ['zoom'], 10, 4.5, 14, 7],
+                        ['interpolate', ['linear'], ['zoom'], 10, 3, 14, 5]
+                    ],
                     'circle-color': ['get', 'color'],
                     'circle-stroke-color': '#ffffff',
-                    'circle-stroke-width': 2
+                    'circle-stroke-width': ['case', ['==', ['get', 'featured'], true], 2, 1.5]
                 }
             });
             map.addLayer({
@@ -492,6 +535,7 @@ function ProgressViewer({ lang, setLang }) {
                 type: 'symbol',
                 source: 'corridor-pois',
                 minzoom: 11.2,
+                filter: ['==', ['get', 'featured'], true],
                 layout: {
                     'text-field': ['get', 'label'],
                     'text-font': ['Noto Sans Bold'],
@@ -504,6 +548,26 @@ function ProgressViewer({ lang, setLang }) {
                     'text-color': '#0f172a',
                     'text-halo-color': '#ffffff',
                     'text-halo-width': 1.8
+                }
+            });
+            map.addLayer({
+                id: 'corridor-pois-label-secondary',
+                type: 'symbol',
+                source: 'corridor-pois',
+                minzoom: 12.4,
+                filter: ['!=', ['get', 'featured'], true],
+                layout: {
+                    'text-field': ['get', 'label'],
+                    'text-font': ['Noto Sans Regular'],
+                    'text-size': 10,
+                    'text-offset': [1, 0],
+                    'text-anchor': 'left',
+                    'text-allow-overlap': false
+                },
+                paint: {
+                    'text-color': '#334155',
+                    'text-halo-color': '#ffffff',
+                    'text-halo-width': 1.6
                 }
             });
         } else {
@@ -541,7 +605,7 @@ function ProgressViewer({ lang, setLang }) {
         map.jumpTo({ center: getCoordAtPk(pkRef.current), zoom: 12.5 });
     }, [corridor, getCoordAtPk, lang, mapReady]);
 
-    // Toggle translucent rail corridor line & buffer visibility
+    // Toggle translucent rail corridor line, connections & buffer visibility
     useEffect(() => {
         const map = mapRef.current;
         if (!map || !mapReady || !corridor) return;
@@ -550,7 +614,9 @@ function ProgressViewer({ lang, setLang }) {
             'corridor-buffer-fill',
             'corridor-buffer-outline',
             'corridor-centerline-casing',
-            'corridor-centerline'
+            'corridor-centerline',
+            'corridor-connections-casing',
+            'corridor-connections'
         ]) {
             if (map.getLayer(layerId)) {
                 map.setLayoutProperty(layerId, 'visibility', visibility);
@@ -563,7 +629,11 @@ function ProgressViewer({ lang, setLang }) {
         const map = mapRef.current;
         if (!map || !mapReady || !corridor) return;
         const visibility = !exportMode || showExportLocations ? 'visible' : 'none';
-        for (const layerId of ['corridor-pois-circle', 'corridor-pois-label']) {
+        for (const layerId of [
+            'corridor-pois-circle',
+            'corridor-pois-label',
+            'corridor-pois-label-secondary'
+        ]) {
             if (map.getLayer(layerId)) {
                 map.setLayoutProperty(layerId, 'visibility', visibility);
             }
@@ -674,16 +744,20 @@ function ProgressViewer({ lang, setLang }) {
 
             setActivePoiId(poiId);
             setPk(targetPk);
-            const coord = getCoordAtPk(targetPk);
+            const pkCoord = getCoordAtPk(targetPk);
             const src = map.getSource('corridor-pk-marker');
             if (src) {
                 src.setData({
                     type: 'Feature',
                     properties: {},
-                    geometry: { type: 'Point', coordinates: coord }
+                    geometry: { type: 'Point', coordinates: pkCoord }
                 });
             }
-            map.easeTo({ center: coord, duration: 550 });
+            const targetCoord =
+                feature.geometry?.type === 'Point' && Array.isArray(feature.geometry.coordinates)
+                    ? feature.geometry.coordinates
+                    : pkCoord;
+            map.easeTo({ center: targetCoord, duration: 550 });
         };
 
         const onMouseEnter = () => {
@@ -707,6 +781,10 @@ function ProgressViewer({ lang, setLang }) {
     const months = useMemo(() => manifest?.months || [], [manifest]);
     const activeMonthObj = months[selectedMonthIdx] || null;
     const activeMonth = activeMonthObj?.month || '';
+    const activeAcquisition = useMemo(
+        () => formatAcquisitionDisplay(activeMonthObj, lang),
+        [activeMonthObj, lang]
+    );
 
     // Manage WebGL raster sources/layers with max 3 months LRU cache
     useEffect(() => {
@@ -777,7 +855,6 @@ function ProgressViewer({ lang, setLang }) {
         ensureLayer(activeMonth);
         const activeTouch = lru.touch(activeMonth, pinned);
         evictMonths(activeTouch.evicted);
-        setCachedMonths(activeTouch.active);
 
         const beforeId = map.getLayer(SATELLITE_INSERT_BEFORE_LAYER)
             ? SATELLITE_INSERT_BEFORE_LAYER
@@ -853,8 +930,23 @@ function ProgressViewer({ lang, setLang }) {
     };
 
     const handlePoiSelect = (poi) => {
-        handlePkChange(poi.pk, true);
+        const clamped = Math.max(0, Math.min(lineLengthKm || 72, poi.pk));
+        setPk(clamped);
         setActivePoiId(poi.id);
+
+        const map = mapRef.current;
+        if (!map) return;
+
+        const pkCoord = getCoordAtPk(clamped);
+        const src = map.getSource('corridor-pk-marker');
+        if (src) {
+            src.setData({
+                type: 'Feature',
+                properties: {},
+                geometry: { type: 'Point', coordinates: pkCoord }
+            });
+        }
+        map.easeTo({ center: poi.coordinates || pkCoord, duration: 550 });
     };
 
     const handleZoomChange = (nextZoom) => {
@@ -956,9 +1048,11 @@ function ProgressViewer({ lang, setLang }) {
                 ctx.drawImage(mapCanvas, sx, sy, sSize, sSize, 0, 0, targetSize, targetSize);
 
                 const centerPk = estimateSquareCenterPk();
+                const exportLabel =
+                    formatAcquisitionDisplay(monthEntry, lang)?.exportDate || monthEntry.month;
 
                 drawExportFrameOverlay(ctx, targetSize, {
-                    month: monthEntry.month,
+                    month: exportLabel,
                     pkKm: centerPk,
                     watermarkUrl: WATERMARK_URL
                 });
@@ -1054,11 +1148,14 @@ function ProgressViewer({ lang, setLang }) {
                 </div>
 
                 <div className="pointer-events-auto shrink-0 flex items-center gap-1.5 sm:gap-2">
-                    {cachedMonths.length > 0 && (
-                        <div className="hidden sm:flex items-center gap-1.5 bg-white/95 backdrop-blur-md border border-slate-200/80 shadow-sm rounded-full px-3 py-1.5 text-[11px] font-semibold text-slate-600">
-                            <Layers size={13} className="text-sky-600" />
-                            <span>
-                                {t.cachedPrefix}: {cachedMonths.length}/3
+                    {activeAcquisition && (
+                        <div
+                            title={activeAcquisition.tooltip}
+                            className="hidden sm:flex items-center gap-1.5 bg-white/95 backdrop-blur-md border border-slate-200/80 shadow-sm rounded-full px-3 py-1.5 text-[11px] font-semibold text-slate-700"
+                        >
+                            <Clock size={13} className="text-sky-600 shrink-0" />
+                            <span className="font-mono whitespace-nowrap">
+                                {activeAcquisition.pillText}
                             </span>
                         </div>
                     )}
@@ -1137,7 +1234,7 @@ function ProgressViewer({ lang, setLang }) {
                             style={{ fontFamily: '"Atkinson Hyperlegible Mono", ui-monospace, monospace' }}
                             className="absolute top-2.5 left-2.5 bg-slate-900/80 text-white border border-white/20 rounded-full px-2.5 py-1 text-[11px] font-bold"
                         >
-                            {activeMonth || '—'} · PK {previewPk.toFixed(1)} km
+                            {activeAcquisition?.exportDate || activeMonth || '—'} · PK {previewPk.toFixed(1)} km
                         </div>
 
                         {!isExporting && (
@@ -1185,7 +1282,9 @@ function ProgressViewer({ lang, setLang }) {
                             />
                             {/* Clickable POI track dots */}
                             <div className="relative h-4 mt-0.5">
-                                {corridor.pois.map((poi) => {
+                                {corridor.pois
+                                    .filter((poi) => poi.featured !== false)
+                                    .map((poi) => {
                                     const pct = maxPk > 0 ? (poi.pk / maxPk) * 100 : 0;
                                     const isSelected = activePoiId === poi.id;
                                     return (
@@ -1230,8 +1329,11 @@ function ProgressViewer({ lang, setLang }) {
                         <div className="sm:col-span-8 space-y-2">
                             <div className="flex items-center justify-between text-xs">
                                 <span className="font-bold text-slate-700">{t.dateLabel}</span>
-                                <span className="font-mono font-bold text-slate-900">
-                                    {activeMonth || '—'}
+                                <span
+                                    title={activeAcquisition?.tooltip}
+                                    className="font-mono font-bold text-slate-900"
+                                >
+                                    {activeAcquisition?.compactText || activeMonth || '—'}
                                 </span>
                             </div>
 
@@ -1288,7 +1390,7 @@ function ProgressViewer({ lang, setLang }) {
                                     >
                                         {months.map((m) => (
                                             <option key={m.month} value={m.month}>
-                                                {m.month}
+                                                {formatAcquisitionDisplay(m, lang)?.exportDate || m.month}
                                             </option>
                                         ))}
                                     </select>

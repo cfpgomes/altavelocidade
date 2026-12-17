@@ -32,7 +32,7 @@ async function readShapefileFromZip(zip, basePath) {
     }
     const shpBuf = await shpFile.async('nodebuffer');
     const dbfBuf = dbfFile ? await dbfFile.async('nodebuffer') : undefined;
-    const source = await shapefile.open(shpBuf, dbfBuf);
+    const source = await shapefile.open(shpBuf, dbfBuf, { encoding: 'utf-8' });
     const features = [];
     while (true) {
         const record = await source.read();
@@ -123,6 +123,141 @@ function centroidWgs84(features) {
     });
     const center = turf.centroid(turf.featureCollection(wgsFeatures));
     return center.geometry.coordinates.map((n) => Number(n.toFixed(6)));
+}
+
+function geometryToWgs84Feature(geom) {
+    if (geom.type === 'Polygon') {
+        return turf.polygon(geom.coordinates.map((ring) => ring.map(toWgs84)));
+    }
+    if (geom.type === 'MultiPolygon') {
+        return turf.multiPolygon(
+            geom.coordinates.map((poly) => poly.map((ring) => ring.map(toWgs84)))
+        );
+    }
+    if (geom.type === 'LineString') {
+        return turf.lineString(geom.coordinates.map(toWgs84));
+    }
+    if (geom.type === 'Point') {
+        return turf.point(toWgs84(geom.coordinates));
+    }
+    return null;
+}
+
+const LOCALITY_OVERRIDES = {
+    'União das freguesias de Anta e Guetim': 'Anta / Guetim',
+    'União das freguesias de Santa Maria da Feira, Travanca, Sanfins e Espargo': 'Santa Maria da Feira',
+    'União de freguesias de São Miguel de Souto e Mosteirô': 'Souto / Mosteirô',
+    'União das freguesias de Ovar, São João, Arada e São Vicente de Pereira Jusã': 'Ovar',
+    'União das freguesias de Beduído e Veiros': 'Estarreja (Beduído)',
+    'União das freguesias de Canelas e Fermelã': 'Canelas / Fermelã',
+    'Albergaria-a-Velha e Valmaior': 'Albergaria-a-Velha',
+    'São João de Loure e Frossos': 'São João de Loure',
+    'Eixo e Eirol': 'Eixo / Eirol',
+    'Requeixo, Nossa Senhora de Fátima e Nariz': 'Oiã / Requeixo'
+};
+
+function normalizeLocality(freguesia, municipio) {
+    if (!freguesia) return municipio || 'LAV';
+    if (LOCALITY_OVERRIDES[freguesia]) return LOCALITY_OVERRIDES[freguesia];
+    return freguesia
+        .replace(/^Uni[aã]o d(?:as|e) freguesias d[aeo]s?\s+/i, '')
+        .trim();
+}
+
+function slugifyAscii(text) {
+    return String(text)
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+}
+
+function formatStructureLength(meters, lang) {
+    if (meters >= 1000) {
+        const km = (meters / 1000).toFixed(1);
+        return lang === 'pt' ? `${km.replace('.', ',')} km` : `${km} km`;
+    }
+    return `${meters} m`;
+}
+
+function extractSt6AveiroConnection(tikFeatures, textFeatures) {
+    const midpoints = tikFeatures
+        .filter((f) => f.geometry?.type === 'LineString' && f.geometry.coordinates.length >= 2)
+        .map((f) => tickMidpoint3763(f.geometry.coordinates));
+
+    const byPk = new Map();
+    for (const feature of textFeatures) {
+        if (feature.geometry?.type !== 'Point') continue;
+        const pk = parsePkMeters(feature.properties?.TEXTSTRING);
+        if (pk === null || pk >= 15500) continue;
+
+        const [tx, ty] = feature.geometry.coordinates;
+        let bestDist = Infinity;
+        let bestMid = null;
+        for (const mid of midpoints) {
+            const dist = Math.hypot(mid[0] - tx, mid[1] - ty);
+            if (dist < bestDist) {
+                bestDist = dist;
+                bestMid = mid;
+            }
+        }
+        if (bestMid && bestDist <= 25) {
+            if (!byPk.has(pk)) byPk.set(pk, []);
+            byPk.get(pk).push(bestMid);
+        }
+    }
+
+    const avgPts = (pts) => [
+        pts.reduce((s, p) => s + p[0], 0) / pts.length,
+        pts.reduce((s, p) => s + p[1], 0) / pts.length
+    ];
+
+    const pk200 = byPk.get(200);
+    if (!pk200?.length) {
+        throw new Error('Missing ST6 0+200 reference ticks in ST2/Km_tiks');
+    }
+    const mid200 = avgPts(pk200);
+
+    const pk0Near = (byPk.get(0) || []).filter((p) => Math.hypot(p[0] - mid200[0], p[1] - mid200[1]) < 400);
+    const pk100Near = (byPk.get(100) || []).filter((p) => Math.hypot(p[0] - mid200[0], p[1] - mid200[1]) < 250);
+
+    const coords3763 = [];
+    if (pk0Near.length > 0) coords3763.push(avgPts(pk0Near));
+    if (pk100Near.length > 0) coords3763.push(avgPts(pk100Near));
+
+    for (let pk = 200; pk <= 8300; pk += 100) {
+        const pts = byPk.get(pk);
+        if (pts?.length) coords3763.push(avgPts(pts));
+    }
+    const pk8325 = byPk.get(8325);
+    if (pk8325?.length) coords3763.push(pk8325[0]);
+
+    // Reverse to run from mainline bifurcation (PK 47.09) -> Linha do Norte (Cacia/Aveiro)
+    return coords3763.reverse().map(toWgs84);
+}
+
+function extractSt5NorthTieIn(st5All, northEndpointWgs) {
+    const northTicks = st5All
+        .filter(
+            (f) =>
+                f.properties?.LAYER === 'TRA_PLA_EIXO_VDL_PK_Tick_LXI_VD' &&
+                f.geometry?.type === 'LineString' &&
+                f.geometry.coordinates.length >= 2
+        )
+        .map((f) => tickMidpoint3763(f.geometry.coordinates))
+        .map(toWgs84)
+        .filter(([, lat]) => lat > northEndpointWgs[1])
+        .sort((a, b) => a[1] - b[1]);
+
+    const deduped = [northEndpointWgs];
+    for (const pt of northTicks) {
+        const prev = deduped[deduped.length - 1];
+        if (turf.distance(turf.point(prev), turf.point(pt), { units: 'meters' }) >= 15) {
+            deduped.push(pt);
+        }
+    }
+    return deduped;
 }
 
 function computeCoveringTiles(bounds, mercatorSegments, bufferMeters) {
@@ -251,15 +386,105 @@ async function main() {
     displayCoords[0] = wgsCoordsNorthToSouth[0];
     displayCoords[displayCoords.length - 1] = wgsCoordsNorthToSouth[wgsCoordsNorthToSouth.length - 1];
 
-    // 5. +-800m corridor buffer polygon and bounds
-    const rawBuffer = turf.buffer(fullLine, BUFFER_METERS / 1000, { units: 'kilometers', steps: 10 });
+    // 5. Reconstruct connections to Linha do Norte (ST6 Aveiro spur + ST5 Contumil tie-in)
+    const st6Coords = extractSt6AveiroConnection(st2Tiks, st2Text);
+    const st5NorthCoords = extractSt5NorthTieIn(st5All, wgsCoordsNorthToSouth[0]);
+
+    const simplifyConnection = (coords) => {
+        const line = turf.lineString(coords);
+        const simp = turf.simplify(line, { tolerance: 0.00005, highQuality: true });
+        const out = simp.geometry.coordinates.map(([lon, lat]) => [
+            Number(lon.toFixed(6)),
+            Number(lat.toFixed(6))
+        ]);
+        out[0] = coords[0];
+        out[out.length - 1] = coords[coords.length - 1];
+        return out;
+    };
+
+    const fullConnections = {
+        type: 'FeatureCollection',
+        features: [
+            {
+                type: 'Feature',
+                properties: {
+                    id: 'st6-aveiro-linha-norte',
+                    name: {
+                        pt: 'Ligação à Linha do Norte · Aveiro (ST6)',
+                        en: 'Northern Line Connection · Aveiro (ST6)'
+                    }
+                },
+                geometry: { type: 'LineString', coordinates: st6Coords }
+            },
+            {
+                type: 'Feature',
+                properties: {
+                    id: 'st5-campanha-linha-norte',
+                    name: {
+                        pt: 'Ligação à Linha do Norte · Contumil (ST5)',
+                        en: 'Northern Line Connection · Contumil (ST5)'
+                    }
+                },
+                geometry: { type: 'LineString', coordinates: st5NorthCoords }
+            }
+        ]
+    };
+
+    const connections = {
+        type: 'FeatureCollection',
+        features: fullConnections.features.map((feat) => ({
+            ...feat,
+            geometry: {
+                type: 'LineString',
+                coordinates: simplifyConnection(feat.geometry.coordinates)
+            }
+        }))
+    };
+
+    // 6. +-800m corridor buffer polygon and bounds covering mainline + Linha do Norte connections
+    const bufferInputs = turf.featureCollection([
+        fullLine,
+        ...fullConnections.features
+    ]);
+    const bufferedFc = turf.buffer(bufferInputs, BUFFER_METERS / 1000, {
+        units: 'kilometers',
+        steps: 10
+    });
+    let rawBuffer = bufferedFc.features[0];
+    if (bufferedFc.features.length > 1) {
+        try {
+            rawBuffer = turf.union(bufferedFc) || bufferedFc.features[0];
+        } catch {
+            const polyRings = bufferedFc.features.flatMap((f) =>
+                f.geometry.type === 'Polygon'
+                    ? [f.geometry.coordinates]
+                    : f.geometry.coordinates
+            );
+            rawBuffer = turf.multiPolygon(polyRings);
+        }
+    }
     const simplifiedBuffer = turf.simplify(rawBuffer, { tolerance: 0.0002, highQuality: true });
     const bounds = turf.bbox(rawBuffer).map((n) => Number(n.toFixed(6)));
 
-    // 6. Curated POIs snapped to exact North -> South PK
-    const [cmcFeats, tunelOiaFeats] = await Promise.all([
+    // 7. Curated POIs + ALL RECAPE Viadutos & Pontes snapped to exact North -> South PK
+    const [
+        cmcFeats,
+        tunelOiaFeats,
+        fregFeatures,
+        st5ViadFeats,
+        st4OaFeats,
+        st3OaFeats,
+        st2OaFeats,
+        st1OaFeats
+    ] = await Promise.all([
         readShapefileFromZip(aneInner, 'BASES/1_SHP_Tracado/ST2/CentroManComboios'),
-        readShapefileFromZip(aneInner, 'BASES/1_SHP_Tracado/ST1/Tunel')
+        readShapefileFromZip(aneInner, 'BASES/1_SHP_Tracado/ST1/Tunel'),
+        readShapefileFromZip(aneInner, 'BASES/01_Enquadramento/Freguesias'),
+        readShapefileFromZip(aneInner, 'BASES/1_SHP_Tracado/Estacao_Viaduto_Campanha/NovoTracadoViadCampanha'),
+        readShapefileFromZip(aneInner, 'BASES/1_SHP_Tracado/ST4/OA4'),
+        readShapefileFromZip(aneInner, 'BASES/1_SHP_Tracado/ST3/OA'),
+        readShapefileFromZip(aneInner, 'BASES/1_SHP_Tracado/ST2/OA'),
+        readShapefileFromZip(aneInner, 'BASES/1_SHP_Tracado/ST1/OA')
     ]);
 
     const campanhaFeats = st5All.filter((f) => f.properties?.LAYER === 'T-VIA-CAIS');
@@ -268,17 +493,157 @@ async function main() {
         throw new Error('Missing expected AX15 RECAPE POI features for ST4/ST5');
     }
 
+    const parishes = fregFeatures
+        .map((f) => ({
+            locality: normalizeLocality(
+                f.properties?.freguesia || f.properties?.designacao,
+                f.properties?.municipio
+            ),
+            geom: geometryToWgs84Feature(f.geometry)
+        }))
+        .filter((p) => p.geom);
+
+    const findLocality = (coord) => {
+        const pt = turf.point(coord);
+        for (const parish of parishes) {
+            if (turf.booleanPointInPolygon(pt, parish.geom)) {
+                return parish.locality;
+            }
+        }
+        return 'LAV';
+    };
+
+    const rawOas = [];
+    for (const [stLabel, feats] of [
+        ['ST5', st5ViadFeats],
+        ['ST4', st4OaFeats],
+        ['ST3', st3OaFeats],
+        ['ST2', st2OaFeats],
+        ['ST1', st1OaFeats]
+    ]) {
+        for (const feat of feats) {
+            const wgsGeom = geometryToWgs84Feature(feat.geometry);
+            if (!wgsGeom) continue;
+            const c = turf
+                .centroid(wgsGeom)
+                .geometry.coordinates.map((n) => Number(n.toFixed(6)));
+            const oaBbox = turf.bbox(wgsGeom);
+            const spanM = Math.max(
+                1,
+                Math.round(
+                    turf.distance(
+                        turf.point([oaBbox[0], oaBbox[1]]),
+                        turf.point([oaBbox[2], oaBbox[3]]),
+                        { units: 'meters' }
+                    )
+                )
+            );
+            rawOas.push({ stLabel, c, spanM });
+        }
+    }
+
+    // Merge twin left/right decks whose centroids are within 150 m
+    const mergedOas = [];
+    for (const oa of rawOas) {
+        const existing = mergedOas.find(
+            (m) => turf.distance(turf.point(m.c), turf.point(oa.c), { units: 'meters' }) < 150
+        );
+        if (existing) {
+            existing.c = [
+                Number(((existing.c[0] + oa.c[0]) / 2).toFixed(6)),
+                Number(((existing.c[1] + oa.c[1]) / 2).toFixed(6))
+            ];
+            existing.spanM = Math.max(existing.spanM, oa.spanM);
+        } else {
+            mergedOas.push({ ...oa });
+        }
+    }
+
+    const enrichedOas = mergedOas
+        .map((oa) => {
+            const snapped = turf.nearestPointOnLine(fullLine, turf.point(oa.c), {
+                units: 'kilometers'
+            });
+            const distM = snapped.properties.dist * 1000;
+            const branch = distM > 150 ? 'st6' : 'main';
+            const pk = Number(snapped.properties.location.toFixed(2));
+            const locality = oa.stLabel === 'ST5' ? 'Campanhã' : findLocality(oa.c);
+            const kind = oa.spanM >= 100 ? 'viaduct' : 'bridge';
+            return { ...oa, pk, branch, locality, kind };
+        })
+        .sort((a, b) => a.pk - b.pk);
+
+    // Group by (locality, kind, branch) to disambiguate duplicate names cleanly N -> S
+    const groupCounts = new Map();
+    const groupTotals = new Map();
+    for (const oa of enrichedOas) {
+        const key = `${oa.locality}::${oa.kind}::${oa.branch}`;
+        groupTotals.set(key, (groupTotals.get(key) || 0) + 1);
+    }
+
+    const oaPois = enrichedOas.map((oa) => {
+        const key = `${oa.locality}::${oa.kind}::${oa.branch}`;
+        const totalInGroup = groupTotals.get(key) || 1;
+        const idxInGroup = (groupCounts.get(key) || 0) + 1;
+        groupCounts.set(key, idxInGroup);
+
+        let suffix = '';
+        if (totalInGroup === 2) {
+            suffix = idxInGroup === 1 ? ' Norte' : ' Sul';
+        } else if (totalInGroup > 2) {
+            suffix = ` ${idxInGroup}`;
+        }
+        const suffixEn =
+            suffix === ' Norte' ? ' North' : suffix === ' Sul' ? ' South' : suffix;
+        const branchTag = oa.branch === 'st6' ? ' · ST6' : '';
+
+        const lenPt = formatStructureLength(oa.spanM, 'pt');
+        const lenEn = formatStructureLength(oa.spanM, 'en');
+        const ptPrefix = oa.kind === 'viaduct' ? 'Viaduto de' : 'Ponte de';
+        const enType = oa.kind === 'viaduct' ? 'Viaduct' : 'Bridge';
+
+        const baseSlug = `${oa.kind === 'viaduct' ? 'viaduto' : 'ponte'}-${slugifyAscii(oa.locality)}${oa.branch === 'st6' ? '-st6' : ''}`;
+        const id = totalInGroup > 1 ? `${baseSlug}-${idxInGroup}` : baseSlug;
+
+        return {
+            id,
+            kind: oa.kind,
+            pk: oa.pk,
+            coordinates: oa.c,
+            lengthMeters: oa.spanM,
+            branch: oa.branch,
+            featured: oa.spanM >= 1000 || id === 'viaduto-campanha',
+            label: {
+                pt: `${ptPrefix} ${oa.locality}${suffix}${branchTag} (${lenPt})`,
+                en: `${oa.locality}${suffixEn} ${enType}${branchTag} (${lenEn})`
+            }
+        };
+    });
+
     const findKmSt = (prefix) => {
         const feat = kmStFeatures.find((f) => String(f.properties?.['ST Inicio'] || '').startsWith(prefix));
         if (!feat) throw new Error(`Missing Km_ST feature starting with ${prefix}`);
         return toWgs84(feat.geometry.coordinates);
     };
 
-    const rawPois = [
+    const rawLandmarkPois = [
+        {
+            id: 'ligacao-campanha-ln',
+            kind: 'junction',
+            coordinates: st5NorthCoords.at(-1),
+            branch: 'st5-ln',
+            featured: false,
+            label: {
+                pt: 'Ligação à Linha do Norte · Contumil',
+                en: 'Northern Line Connection · Contumil'
+            }
+        },
         {
             id: 'campanha',
             kind: 'station',
             coordinates: centroidWgs84(campanhaFeats),
+            branch: 'main',
+            featured: true,
             label: { pt: 'Estação de Porto-Campanhã', en: 'Porto-Campanhã Station' }
         },
         {
@@ -286,93 +651,134 @@ async function main() {
             kind: 'bridge',
             coordinates: [-8.591701, 41.141],
             snapToLine: true,
+            branch: 'main',
+            featured: true,
             label: { pt: 'Nova Ponte sobre o Douro', en: 'New Douro Rail Bridge' }
         },
         {
             id: 'santo-ovidio',
             kind: 'station',
             coordinates: centroidWgs84(santoOvidioFeats),
+            branch: 'main',
+            featured: true,
             label: { pt: 'Estação de Santo Ovídio (VNG)', en: 'Santo Ovídio Station (VNG)' }
         },
         {
             id: 'tunel-gaia',
             kind: 'tunnel',
             coordinates: centroidWgs84(tunelGaiaFeats),
+            branch: 'main',
+            featured: true,
             label: { pt: 'Túnel de Vila Nova de Gaia', en: 'Vila Nova de Gaia Tunnel' }
         },
         {
             id: 'st4-st3',
             kind: 'subtroco',
             coordinates: findKmSt('ST4'),
+            branch: 'main',
+            featured: true,
             label: { pt: 'Transição ST4 / ST3 · Feira', en: 'ST4 / ST3 Boundary · Feira' }
         },
         {
             id: 'st3-st2',
             kind: 'subtroco',
             coordinates: findKmSt('ST3'),
+            branch: 'main',
+            featured: true,
             label: { pt: 'Transição ST3 / ST2 · Estarreja', en: 'ST3 / ST2 Boundary · Estarreja' }
         },
         {
             id: 'cmc-aveiro',
             kind: 'depot',
             coordinates: centroidWgs84(cmcFeats),
+            branch: 'main',
+            featured: true,
             label: { pt: 'Centro de Manutenção de Comboios', en: 'Train Maintenance Depot' }
         },
         {
-            id: 'ramal-aveiro',
+            id: 'bifurcacao-aveiro',
             kind: 'junction',
-            coordinates: findKmSt('ST6'),
+            coordinates: st6Coords[0],
             snapToLine: true,
-            label: { pt: 'Ligação a Aveiro (ST6)', en: 'Aveiro Spur Junction (ST6)' }
+            branch: 'main',
+            featured: true,
+            label: { pt: 'Bifurcação de Aveiro (ST6)', en: 'Aveiro Spur Junction (ST6)' }
+        },
+        {
+            id: 'ligacao-aveiro-ln',
+            kind: 'junction',
+            coordinates: st6Coords.at(-1),
+            branch: 'st6',
+            featured: true,
+            label: {
+                pt: 'Ligação à Linha do Norte · Aveiro (ST6)',
+                en: 'Northern Line Connection · Aveiro (ST6)'
+            }
         },
         {
             id: 'st2-st1',
             kind: 'subtroco',
             coordinates: findKmSt('ST2'),
+            branch: 'main',
+            featured: true,
             label: { pt: 'Transição ST2 / ST1 · Aveiro', en: 'ST2 / ST1 Boundary · Aveiro' }
         },
         {
             id: 'tunel-oia',
             kind: 'tunnel',
             coordinates: centroidWgs84(tunelOiaFeats),
+            branch: 'main',
+            featured: true,
             label: { pt: 'Túnel de Oiã (ST1)', en: 'Oiã Tunnel (ST1)' }
         },
         {
             id: 'oia',
             kind: 'junction',
             coordinates: findKmSt('ST1'),
-            label: { pt: 'Oiã · Ligação à Linha do Norte', en: 'Oiã · Northern Line Junction' }
+            branch: 'main',
+            featured: true,
+            label: {
+                pt: 'Ligação à Linha do Norte · Oiã',
+                en: 'Northern Line Connection · Oiã'
+            }
         }
     ];
 
-    const pois = rawPois
-        .map((poi) => {
-            const snapped = turf.nearestPointOnLine(fullLine, turf.point(poi.coordinates), {
-                units: 'kilometers'
-            });
-            const pk = Number(snapped.properties.location.toFixed(2));
-            const coords = poi.snapToLine
-                ? snapped.geometry.coordinates.map((n) => Number(n.toFixed(6)))
-                : poi.coordinates;
-            return {
-                id: poi.id,
-                kind: poi.kind,
-                pk,
-                coordinates: coords,
-                label: poi.label
-            };
-        })
-        .sort((a, b) => a.pk - b.pk);
+    const landmarkPois = rawLandmarkPois.map((poi) => {
+        const snapped = turf.nearestPointOnLine(fullLine, turf.point(poi.coordinates), {
+            units: 'kilometers'
+        });
+        const pk = Number(snapped.properties.location.toFixed(2));
+        const coords = poi.snapToLine
+            ? snapped.geometry.coordinates.map((n) => Number(n.toFixed(6)))
+            : poi.coordinates;
+        return {
+            id: poi.id,
+            kind: poi.kind,
+            pk,
+            coordinates: coords,
+            branch: poi.branch,
+            featured: poi.featured,
+            label: poi.label
+        };
+    });
 
-    // 7. Compute minimal covering XYZ tiles for z11..z14
-    const mercatorSegments = lineStringToMercatorSegments(wgsCoordsNorthToSouth);
+    const pois = [...landmarkPois, ...oaPois].sort((a, b) => a.pk - b.pk);
+
+    // 8. Compute minimal covering XYZ tiles for z11..z14 (mainline + Linha do Norte connections)
+    const mercatorSegments = [
+        ...lineStringToMercatorSegments(wgsCoordsNorthToSouth),
+        ...fullConnections.features.flatMap((f) =>
+            lineStringToMercatorSegments(f.geometry.coordinates)
+        )
+    ];
     const coveringTiles = computeCoveringTiles(bounds, mercatorSegments, BUFFER_METERS);
     const tileCounts = Object.fromEntries(
         Object.entries(coveringTiles).map(([z, list]) => [z, list.length])
     );
     const totalTiles = Object.values(tileCounts).reduce((sum, n) => sum + n, 0);
 
-    // 8. Write outputs
+    // 9. Write outputs
     await fs.mkdir(OUT_DIR, { recursive: true });
 
     const corridorPayload = {
@@ -404,6 +810,8 @@ async function main() {
                 coordinates: wgsCoordsNorthToSouth
             }
         },
+        connections,
+        fullConnections,
         bufferPolygon: {
             type: 'Feature',
             properties: { id: 'ppp1-buffer-800m' },

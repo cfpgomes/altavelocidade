@@ -14,6 +14,11 @@ import {
 const TOKEN_URL =
     'https://identity.dataspace.copernicus.eu/auth/realms/CDSE/protocol/openid-connect/token';
 const PROCESS_URL = 'https://sh.dataspace.copernicus.eu/api/v1/process';
+const CATALOG_URL = 'https://sh.dataspace.copernicus.eu/api/v1/catalog/1.0.0/search';
+const STATS_URL = 'https://sh.dataspace.copernicus.eu/api/v1/statistics';
+const SINGLE_PASS_MAX_CLOUD_PCT = 5;
+const DEFAULT_MIN_DAY = 17;
+const MIN_COMPOSITE_CLEAR_PCT = 85;
 const TILE_SIZE = 256;
 const MONTH_REGEX = /^\d{4}-(0[1-9]|1[0-2])$/;
 
@@ -85,12 +90,70 @@ function evaluatePixel(samples) {
   return [0, 0, 0, 0];
 }`;
 
+const STATS_DAILY_CLEAR_EVALSCRIPT = `//VERSION=3
+function setup() {
+  return {
+    input: [{ bands: ["SCL", "dataMask"] }],
+    output: [
+      { id: "clear", bands: 1 },
+      { id: "dataMask", bands: 1 }
+    ]
+  };
+}
+
+function isClear(scl) {
+  return scl !== 0 && scl !== 1 && scl !== 3 && scl !== 8 && scl !== 9 && scl !== 10 && scl !== 11;
+}
+
+function evaluatePixel(s) {
+  var ok = s.dataMask === 1 && isClear(s.SCL);
+  return {
+    clear: [ok ? 1 : 0],
+    dataMask: [s.dataMask]
+  };
+}`;
+
+const STATS_COMPOSITE_CLEAR_EVALSCRIPT = `//VERSION=3
+function setup() {
+  return {
+    input: [{ bands: ["SCL", "dataMask"] }],
+    output: [
+      { id: "clear", bands: 1 },
+      { id: "dataMask", bands: 1 }
+    ],
+    mosaicking: "ORBIT"
+  };
+}
+
+function isClear(scl) {
+  return scl !== 0 && scl !== 1 && scl !== 3 && scl !== 8 && scl !== 9 && scl !== 10 && scl !== 11;
+}
+
+function evaluatePixel(samples) {
+  var anyClear = 0;
+  var hasMask = 0;
+  for (var i = 0; i < samples.length; i++) {
+    if (samples[i].dataMask === 1) {
+      hasMask = 1;
+      if (isClear(samples[i].SCL)) {
+        anyClear = 1;
+      }
+    }
+  }
+  return {
+    clear: [anyClear],
+    dataMask: [hasMask]
+  };
+}`;
+
 export function parseArgs(argv) {
     const args = {
         month: '',
         corridor: 'ppp1',
         dryRun: false,
-        force: false
+        force: false,
+        composite: false,
+        minDay: DEFAULT_MIN_DAY
     };
     for (let i = 0; i < argv.length; i += 1) {
         const token = argv[i];
@@ -104,16 +167,176 @@ export function parseArgs(argv) {
             i += 1;
         } else if (token.startsWith('--corridor=')) {
             args.corridor = token.slice('--corridor='.length);
+        } else if (token === '--min-day' && argv[i + 1]) {
+            args.minDay = Number.parseInt(argv[i + 1], 10);
+            i += 1;
+        } else if (token.startsWith('--min-day=')) {
+            args.minDay = Number.parseInt(token.slice('--min-day='.length), 10);
         } else if (token === '--dry-run') {
             args.dryRun = true;
         } else if (token === '--force') {
             args.force = true;
+        } else if (token === '--composite') {
+            args.composite = true;
         }
+    }
+    if (!Number.isInteger(args.minDay) || args.minDay < 1 || args.minDay > 28) {
+        throw new Error(`Invalid --min-day "${args.minDay}". Expected integer 1..28.`);
     }
     return args;
 }
 
+function roundToOneDecimal(num) {
+    return Math.round(num * 10) / 10;
+}
+
+function toWholeSecondIso(ms) {
+    return new Date(ms).toISOString().replace(/\.\d{3}Z$/, 'Z');
+}
+
+export function selectBestOverpass(
+    features,
+    {
+        maxSinglePassCloudPct = SINGLE_PASS_MAX_CLOUD_PCT,
+        forceComposite = false,
+        minDay = DEFAULT_MIN_DAY,
+        dailyCorridorCloudMap = null
+    } = {}
+) {
+    const items = Array.isArray(features) ? features : [];
+    const groups = new Map();
+
+    for (const feature of items) {
+        const props = feature?.properties || {};
+        const dt = props.datetime;
+        const ts = typeof dt === 'string' ? Date.parse(dt) : NaN;
+        if (!Number.isFinite(ts)) continue;
+        if (new Date(ts).getUTCDate() < minDay) continue;
+
+        const mgrsMatch =
+            typeof feature?.id === 'string' ? feature.id.match(/_T(\d{2}[A-Z]{3})_/) : null;
+        const tileId = props['s2:mgrs_tile'] || mgrsMatch?.[1] || 'unknown';
+
+        const rawCloud = props['eo:cloud_cover'];
+        const cloudCover =
+            rawCloud !== null && rawCloud !== undefined && Number.isFinite(Number(rawCloud))
+                ? Number(rawCloud)
+                : 100;
+        const platform = (props.platform || 'sentinel-2').toLowerCase();
+        const hourBucket = new Date(ts).toISOString().slice(0, 13);
+        const key = `${platform}|${hourBucket}`;
+
+        let group = groups.get(key);
+        if (!group) {
+            group = {
+                platform,
+                tiles: new Set(),
+                timestamps: [],
+                cloudCovers: []
+            };
+            groups.set(key, group);
+        }
+        group.tiles.add(tileId);
+        group.timestamps.push(ts);
+        group.cloudCovers.push(cloudCover);
+    }
+
+    if (groups.size === 0) {
+        return {
+            acquisitionMode: 'monthly-composite',
+            acquisitionAt: null,
+            cloudCoverPct: null,
+            platform: null,
+            passCount: 0,
+            fetchDateRange: null
+        };
+    }
+
+    const overpasses = [...groups.values()].map((g) => {
+        const sortedTs = [...g.timestamps].sort((a, b) => a - b);
+        const minTs = sortedTs[0];
+        const maxTs = sortedTs[sortedTs.length - 1];
+        const sumCc = g.cloudCovers.reduce((acc, v) => acc + v, 0);
+        const avgCloudCover = roundToOneDecimal(sumCc / g.cloudCovers.length);
+        const maxCloudCover = roundToOneDecimal(Math.max(...g.cloudCovers));
+        const dayKey = new Date(minTs).toISOString().slice(0, 10);
+        const corridorCloud =
+            dailyCorridorCloudMap instanceof Map && dailyCorridorCloudMap.has(dayKey)
+                ? dailyCorridorCloudMap.get(dayKey)
+                : null;
+        const effectiveCloudCover = corridorCloud !== null ? corridorCloud : avgCloudCover;
+        const effectiveMaxCloudCover = corridorCloud !== null ? corridorCloud : maxCloudCover;
+        return {
+            platform: g.platform,
+            tiles: g.tiles,
+            minTs,
+            maxTs,
+            acquisitionAt: toWholeSecondIso(minTs),
+            avgCloudCover,
+            maxCloudCover,
+            effectiveCloudCover,
+            effectiveMaxCloudCover
+        };
+    });
+
+    const maxTilesInPass = Math.max(...overpasses.map((p) => p.tiles.size), 0);
+    const fullPasses = overpasses.filter((p) => p.tiles.size >= maxTilesInPass);
+    const candidates = fullPasses.length > 0 ? fullPasses : overpasses;
+
+    const clearOverpasses = overpasses.filter((p) => p.effectiveCloudCover <= 85);
+    const passCount = clearOverpasses.length > 0 ? clearOverpasses.length : overpasses.length;
+
+    const goodVisibilityPasses = fullPasses.filter(
+        (p) => p.effectiveMaxCloudCover <= maxSinglePassCloudPct
+    );
+    if (!forceComposite && goodVisibilityPasses.length > 0) {
+        const latestGood = [...goodVisibilityPasses].sort((a, b) => {
+            if (b.minTs !== a.minTs) return b.minTs - a.minTs;
+            if (a.effectiveCloudCover !== b.effectiveCloudCover) {
+                return a.effectiveCloudCover - b.effectiveCloudCover;
+            }
+            return a.avgCloudCover - b.avgCloudCover;
+        });
+        const best = latestGood[0];
+        return {
+            acquisitionMode: 'single-pass',
+            acquisitionAt: best.acquisitionAt,
+            cloudCoverPct: best.effectiveCloudCover,
+            platform: best.platform,
+            passCount,
+            fetchDateRange: {
+                from: toWholeSecondIso(best.minTs - 60_000),
+                to: toWholeSecondIso(best.maxTs + 60_000)
+            }
+        };
+    }
+
+    const ranked = [...candidates].sort((a, b) => {
+        const maxDiff = Math.round(a.effectiveMaxCloudCover) - Math.round(b.effectiveMaxCloudCover);
+        if (maxDiff !== 0) return maxDiff;
+        if (a.effectiveCloudCover !== b.effectiveCloudCover) {
+            return a.effectiveCloudCover - b.effectiveCloudCover;
+        }
+        return b.minTs - a.minTs;
+    });
+
+    const best = ranked[0] || null;
+
+    return {
+        acquisitionMode: 'monthly-composite',
+        acquisitionAt: best?.acquisitionAt ?? null,
+        cloudCoverPct: best?.effectiveCloudCover ?? null,
+        platform: best?.platform ?? null,
+        passCount,
+        fetchDateRange: null
+    };
+}
+
 export function getMonthDateRange(month) {
+    return getPreferredDateRange(month, 1);
+}
+
+export function getPreferredDateRange(month, minDay = DEFAULT_MIN_DAY) {
     if (!MONTH_REGEX.test(month)) {
         throw new Error(`Invalid --month "${month}". Expected YYYY-MM.`);
     }
@@ -121,9 +344,15 @@ export function getMonthDateRange(month) {
     const year = Number(yearStr);
     const monthNum = Number(monthStr);
     const lastDay = new Date(Date.UTC(year, monthNum, 0)).getUTCDate();
+    const clampedMinDay = Math.min(Math.max(1, minDay), lastDay);
+    const fromDay = `${month}-${String(clampedMinDay).padStart(2, '0')}`;
+    const toDay = `${month}-${String(lastDay).padStart(2, '0')}`;
     return {
-        from: `${month}-01T00:00:00Z`,
-        to: `${month}-${String(lastDay).padStart(2, '0')}T23:59:59Z`
+        from: `${fromDay}T00:00:00Z`,
+        to: `${toDay}T23:59:59Z`,
+        fromDay,
+        toDay,
+        statsToExclusive: toWholeSecondIso(Date.UTC(year, monthNum, 1))
     };
 }
 
@@ -203,7 +432,117 @@ async function getCdseAccessToken(clientId, clientSecret) {
     return json.access_token;
 }
 
-async function fetchBatchPng(token, batch, dateRange) {
+async function searchCatalogOverpasses(token, bounds, dateRange) {
+    const features = [];
+    let nextToken = undefined;
+    for (let page = 0; page < 5; page += 1) {
+        const payload = {
+            collections: ['sentinel-2-l2a'],
+            bbox: bounds,
+            datetime: `${dateRange.from}/${dateRange.to}`,
+            limit: 100
+        };
+        if (nextToken !== undefined) {
+            payload.next = nextToken;
+        }
+        const res = await fetchWithRetry(CATALOG_URL, {
+            method: 'POST',
+            headers: {
+                Authorization: `Bearer ${token}`,
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(payload)
+        });
+        const json = await res.json();
+        if (Array.isArray(json.features)) {
+            features.push(...json.features);
+        }
+        if (json.context?.next !== undefined && json.context?.next !== null) {
+            nextToken = json.context.next;
+        } else {
+            break;
+        }
+    }
+    return features;
+}
+
+async function fetchDailyCorridorCloudMap(token, geometry, preferredRange) {
+    const payload = {
+        input: {
+            bounds: { geometry },
+            data: [{ type: 'sentinel-2-l2a', dataFilter: { maxCloudCoverage: 100 } }]
+        },
+        aggregation: {
+            timeRange: {
+                from: preferredRange.from,
+                to: preferredRange.statsToExclusive
+            },
+            aggregationInterval: { of: 'P1D' },
+            evalscript: STATS_DAILY_CLEAR_EVALSCRIPT,
+            resx: 0.001,
+            resy: 0.001
+        }
+    };
+
+    const res = await fetchWithRetry(STATS_URL, {
+        method: 'POST',
+        headers: {
+            Authorization: `Bearer ${token}`,
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(payload)
+    });
+    const json = await res.json();
+    const out = new Map();
+    for (const bucket of json.data || []) {
+        const stats = bucket?.outputs?.clear?.bands?.B0?.stats;
+        const dayKey = bucket?.interval?.from?.slice(0, 10);
+        if (!dayKey || !stats || stats.sampleCount === stats.noDataCount) continue;
+        if (!Number.isFinite(stats.mean)) continue;
+        out.set(dayKey, roundToOneDecimal((1 - stats.mean) * 100));
+    }
+    return out;
+}
+
+async function fetchCompositeCorridorCloudPct(token, geometry, range) {
+    const spanDays = Math.max(
+        1,
+        Math.round((Date.parse(range.statsToExclusive) - Date.parse(range.from)) / 86_400_000)
+    );
+    const payload = {
+        input: {
+            bounds: { geometry },
+            data: [{ type: 'sentinel-2-l2a', dataFilter: { maxCloudCoverage: 100 } }]
+        },
+        aggregation: {
+            timeRange: {
+                from: range.from,
+                to: range.statsToExclusive
+            },
+            aggregationInterval: { of: `P${spanDays}D` },
+            evalscript: STATS_COMPOSITE_CLEAR_EVALSCRIPT,
+            resx: 0.001,
+            resy: 0.001
+        }
+    };
+
+    const res = await fetchWithRetry(STATS_URL, {
+        method: 'POST',
+        headers: {
+            Authorization: `Bearer ${token}`,
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(payload)
+    });
+    const json = await res.json();
+    const stats = json.data?.[0]?.outputs?.clear?.bands?.B0?.stats;
+    if (!stats || stats.sampleCount === stats.noDataCount || !Number.isFinite(stats.mean)) {
+        return null;
+    }
+    return roundToOneDecimal((1 - stats.mean) * 100);
+}
+
+async function fetchBatchPng(token, batch, dateRange, maxCloudCoverage = 85) {
     const payload = {
         input: {
             bounds: {
@@ -220,7 +559,7 @@ async function fetchBatchPng(token, batch, dateRange) {
                             from: dateRange.from,
                             to: dateRange.to
                         },
-                        maxCloudCoverage: 85
+                        maxCloudCoverage
                     }
                 }
             ]
@@ -287,7 +626,8 @@ async function main() {
     if (!args.month) {
         throw new Error('Missing required --month YYYY-MM argument.');
     }
-    const dateRange = getMonthDateRange(args.month);
+    const fullRange = getMonthDateRange(args.month);
+    const preferredRange = getPreferredDateRange(args.month, args.minDay);
 
     const dataDir = path.resolve('public/data/satellite');
     const corridorPath = path.join(dataDir, `corridor-${args.corridor}.json`);
@@ -313,7 +653,10 @@ async function main() {
 
     if (args.dryRun) {
         console.log(`Dry-run validation passed for ${args.corridor} (${args.month}):`);
-        console.log(`  Date window: ${dateRange.from} -> ${dateRange.to}`);
+        console.log(
+            `  Preferred window (minDay=${args.minDay}): ${preferredRange.from} -> ${preferredRange.to}`
+        );
+        console.log(`  Fallback month window: ${fullRange.from} -> ${fullRange.to}`);
         console.log(
             `  Tile counts: z11=${corridor.tileCounts['11']}, z12=${corridor.tileCounts['12']}, z13=${corridor.tileCounts['13']}, z14=${corridor.tileCounts['14']}`
         );
@@ -350,6 +693,60 @@ async function main() {
     console.log(`Authenticating with Copernicus CDSE for ${args.month}...`);
     const token = await getCdseAccessToken(clientId, clientSecret);
 
+    console.log(
+        `Querying CDSE Catalog & corridor visibility for ${args.month} (day >= ${args.minDay})...`
+    );
+    const [catalogFeatures, dailyCorridorCloudMap] = await Promise.all([
+        searchCatalogOverpasses(token, corridor.bounds, preferredRange),
+        fetchDailyCorridorCloudMap(token, corridor.bufferPolygon.geometry, preferredRange)
+    ]);
+    const selected = selectBestOverpass(catalogFeatures, {
+        forceComposite: args.composite,
+        minDay: args.minDay,
+        dailyCorridorCloudMap
+    });
+
+    let fetchDateRange;
+    let acquisitionFrom = null;
+    let acquisitionTo = null;
+    let cloudCoverPct = selected.cloudCoverPct;
+    let passCount = selected.passCount;
+    const maxCloudCoverage = 100;
+
+    if (selected.acquisitionMode === 'single-pass' && selected.fetchDateRange) {
+        fetchDateRange = selected.fetchDateRange;
+    } else {
+        const lateCloudPct = await fetchCompositeCorridorCloudPct(
+            token,
+            corridor.bufferPolygon.geometry,
+            preferredRange
+        );
+        if (lateCloudPct !== null && 100 - lateCloudPct >= MIN_COMPOSITE_CLEAR_PCT) {
+            fetchDateRange = preferredRange;
+            acquisitionFrom = preferredRange.fromDay;
+            acquisitionTo = preferredRange.toDay;
+            cloudCoverPct = lateCloudPct;
+        } else {
+            fetchDateRange = fullRange;
+            acquisitionFrom = fullRange.fromDay;
+            acquisitionTo = fullRange.toDay;
+            const fullFeatures = await searchCatalogOverpasses(token, corridor.bounds, fullRange);
+            passCount = Math.max(passCount, new Set(fullFeatures.map((f) => f?.properties?.datetime?.slice(0, 13)).filter(Boolean)).size);
+            const fullCloudPct = await fetchCompositeCorridorCloudPct(
+                token,
+                corridor.bufferPolygon.geometry,
+                fullRange
+            );
+            if (fullCloudPct !== null) {
+                cloudCoverPct = fullCloudPct;
+            }
+        }
+    }
+
+    console.log(
+        `  Selected mode: ${selected.acquisitionMode} | acquisitionAt=${selected.acquisitionAt || 'n/a'} | window=${acquisitionFrom && acquisitionTo ? `${acquisitionFrom}..${acquisitionTo}` : 'single-pass'} | platform=${selected.platform || 'n/a'} | corridorCloud=${cloudCoverPct ?? 'n/a'}% | passes=${passCount}`
+    );
+
     const rawTilesByZoom = {
         14: new Map(),
         13: new Map(),
@@ -362,7 +759,7 @@ async function main() {
         console.log(
             `  Fetching batch ${i + 1}/${batches.length} (${batch.widthPx}x${batch.heightPx}, ${batch.tiles.length} z14 tiles)...`
         );
-        const pngBuffer = await fetchBatchPng(token, batch, dateRange);
+        const pngBuffer = await fetchBatchPng(token, batch, fetchDateRange, maxCloudCoverage);
         const { data: batchRaw } = await sharp(pngBuffer)
             .ensureAlpha()
             .raw()
@@ -393,7 +790,16 @@ async function main() {
     }
 
     const fullCoords = corridor.fullCenterline?.geometry?.coordinates || corridor.centerline.geometry.coordinates;
-    const mercatorSegments = lineStringToMercatorSegments(fullCoords);
+    const connectionFeatures =
+        corridor.fullConnections?.features || corridor.connections?.features || [];
+    const mercatorSegments = [
+        ...lineStringToMercatorSegments(fullCoords),
+        ...connectionFeatures.flatMap((feat) =>
+            feat?.geometry?.type === 'LineString'
+                ? lineStringToMercatorSegments(feat.geometry.coordinates)
+                : []
+        )
+    ];
     const innerMeters = corridor.innerSolidMeters ?? 550;
     const outerMeters = corridor.bufferMeters ?? 800;
 
@@ -425,14 +831,19 @@ async function main() {
 
     const [minLon, minLat, maxLon, maxLat] = corridor.bounds;
     const center = [(minLon + maxLon) / 2, (minLat + maxLat) / 2, 12];
+    const pmtilesMetadata = {
+        name: `LAV ${corridor.id.toUpperCase()} ${args.month}`,
+        format: 'webp',
+        attribution: 'Copernicus Sentinel-2 L2A',
+        acquisitionMode: selected.acquisitionMode
+    };
+    if (selected.acquisitionAt) {
+        pmtilesMetadata.acquisitionAt = selected.acquisitionAt;
+    }
     const pmtilesBuf = await packTilesToPMTiles(encodedTiles, {
         bounds: corridor.bounds,
         center,
-        metadata: {
-            name: `LAV ${corridor.id.toUpperCase()} ${args.month}`,
-            format: 'webp',
-            attribution: 'Copernicus Sentinel-2 L2A'
-        }
+        metadata: pmtilesMetadata
     });
 
     const sampleTile = encodedTiles[0];
@@ -447,8 +858,25 @@ async function main() {
         url: `months/${args.month}.pmtiles`,
         sizeBytes: pmtilesBuf.byteLength,
         tileCount: encodedTiles.length,
-        generatedAt: new Date().toISOString()
+        generatedAt: new Date().toISOString(),
+        acquisitionMode: selected.acquisitionMode
     };
+    if (selected.acquisitionAt) {
+        nextEntry.acquisitionAt = selected.acquisitionAt;
+    }
+    if (acquisitionFrom && acquisitionTo) {
+        nextEntry.acquisitionFrom = acquisitionFrom;
+        nextEntry.acquisitionTo = acquisitionTo;
+    }
+    if (cloudCoverPct !== null && cloudCoverPct !== undefined) {
+        nextEntry.cloudCoverPct = cloudCoverPct;
+    }
+    if (selected.platform) {
+        nextEntry.platform = selected.platform;
+    }
+    if (passCount > 0) {
+        nextEntry.passCount = passCount;
+    }
     const filteredMonths = (manifest.months || []).filter((m) => m.month !== args.month);
     filteredMonths.push(nextEntry);
     filteredMonths.sort((a, b) => a.month.localeCompare(b.month));

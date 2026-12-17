@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T21:26:19.126Z",
+  "updatedAt": "2026-12-17T15:09:13.392Z",
   "defaultCorridorId": "ppp1",
   "corridors": [
     {
@@ -16,11 +16,26 @@
         -8.621424,
         40.535774,
         -8.507821,
-        41.161116
+        41.168902
       ],
       "minZoom": 11,
       "maxZoom": 14,
       "pois": [
+        {
+          "id": "ligacao-campanha-ln",
+          "kind": "junction",
+          "pk": 0,
+          "coordinates": [
+            -8.579201,
+            41.161708
+          ],
+          "branch": "st5-ln",
+          "featured": false,
+          "label": {
+            "pt": "Ligação à Linha do Norte · Contumil",
+            "en": "Northern Line Connection · Contumil"
+          }
+        },
         {
           "id": "campanha",
           "kind": "station",
@@ -29,9 +44,27 @@
             -8.584576,
             41.14938
           ],
+          "branch": "main",
+          "featured": true,
           "label": {
             "pt": "Estação de Porto-Campanhã",
             "en": "Porto-Campanhã Station"
+          }
+        },
+        {
+          "id": "viaduto-campanha",
+          "kind": "viaduct",
+          "pk": 1.07,
+          "coordinates": [
+            -8.586776,
+            41.144837
+          ],
+          "lengthMeters": 705,
+          "branch": "main",
+          "featured": true,
+          "label": {
+            "pt": "Viaduto de Campanhã (705 m)",
+            "en": "Campanhã Viaduct (705 m)"
           }
         },
         {
@@ -42,6 +75,8 @@
             -8.591701,
             41.141
           ],
+          "branch": "main",
+          "featured": true,
           "label": {
             "pt": "Nova Ponte sobre o Douro",
             "en": "New Douro Rail Bridge"
@@ -55,6 +90,8 @@
             -8.605266,
             41.118214
           ],
+          "branch": "main",
+          "featured": true,
           "label": {
             "pt": "Estação de Santo Ovídio (VNG)",
             "en": "Santo Ovídio Station (VNG)"
@@ -68,9 +105,75 @@
             -8.609796,
             41.101093
           ],
+          "branch": "main",
+          "featured": true,
           "label": {
             "pt": "Túnel de Vila Nova de Gaia",
             "en": "Vila Nova de Gaia Tunnel"
+          }
+        },
+        {
+          "id": "viaduto-canelas",
+          "kind": "viaduct",
+          "pk": 7.62,
+          "coordinates": [
+            -8.610648,
+            41.090473
+          ],
+          "lengthMeters": 440,
+          "branch": "main",
+          "featured": false,
+          "label": {
+            "pt": "Viaduto de Canelas (440 m)",
+            "en": "Canelas Viaduct (440 m)"
+          }
+        },
+        {
+          "id": "ponte-canelas",
+          "kind": "bridge",
+          "pk": 8.07,
+          "coordinates": [
+            -8.610553,
+            41.086394
+          ],
+          "lengthMeters": 95,
+          "branch": "main",
+          "featured": false,
+          "label": {
+            "pt": "Ponte de Canelas (95 m)",
+            "en": "Canelas Bridge (95 m)"
+          }
+        },
+        {
+          "id": "viaduto-anta-guetim",
+          "kind": "viaduct",
+          "pk": 18.67,
+          "coordinates": [
+            -8.607043,
+            40.992691
+          ],
+          "lengthMeters": 727,
+          "branch": "main",
+          "featured": false,
+          "label": {
+            "pt": "Viaduto de Anta / Guetim (727 m)",
+            "en": "Anta / Guetim Viaduct (727 m)"
+          }
+        },
+        {
+          "id": "viaduto-sao-paio-de-oleiros",
+          "kind": "viaduct",
+          "pk": 19.89,
+          "coordinates": [
+            -8.61084,
+            40.982148
+          ],
+          "lengthMeters": 597,
+          "branch": "main",
+          "featured": false,
+          "label": {
+            "pt": "Viaduto de São Paio de Oleiros (597 m)",
+            "en": "São Paio de Oleiros Viaduct (597 m)"
           }
         },
         {
@@ -81,9 +184,139 @@
             -8.61166,
             40.970897
           ],
+          "branch": "main",
+          "featured": true,
           "label": {
             "pt": "Transição ST4 / ST3 · Feira",
             "en": "ST4 / ST3 Boundary · Feira"
+          }
+        },
+        {
+          "id": "viaduto-esmoriz-1",
+          "kind": "viaduct",
+          "pk": 21.49,
+          "coordinates": [
+            -8.611129,
+            40.967883
+          ],
+          "lengthMeters": 480,
+          "branch": "main",
+          "featured": false,
+          "label": {
+            "pt": "Viaduto de Esmoriz Norte (480 m)",
+            "en": "Esmoriz North Viaduct (480 m)"
+          }
+        },
+        {
+          "id": "viaduto-esmoriz-2",
+          "kind": "viaduct",
+          "pk": 22.26,
+          "coordinates": [
+            -8.609009,
+            40.961136
+          ],
+          "lengthMeters": 166,
+          "branch": "main",
+          "featured": false,
+          "label": {
+            "pt": "Viaduto de Esmoriz Sul (166 m)",
+            "en": "Esmoriz South Viaduct (166 m)"
+          }
+        },
+        {
+          "id": "viaduto-rio-meao",
+          "kind": "viaduct",
+          "pk": 23.93,
+          "coordinates": [
+            -8.602205,
+            40.947101
+          ],
+          "lengthMeters": 1296,
+          "branch": "main",
+          "featured": true,
+          "label": {
+            "pt": "Viaduto de Rio Meão (1,3 km)",
+            "en": "Rio Meão Viaduct (1.3 km)"
+          }
+        },
+        {
+          "id": "viaduto-santa-maria-da-feira-1",
+          "kind": "viaduct",
+          "pk": 26.31,
+          "coordinates": [
+            -8.588953,
+            40.928153
+          ],
+          "lengthMeters": 461,
+          "branch": "main",
+          "featured": false,
+          "label": {
+            "pt": "Viaduto de Santa Maria da Feira Norte (461 m)",
+            "en": "Santa Maria da Feira North Viaduct (461 m)"
+          }
+        },
+        {
+          "id": "viaduto-santa-maria-da-feira-2",
+          "kind": "viaduct",
+          "pk": 30.21,
+          "coordinates": [
+            -8.580375,
+            40.893743
+          ],
+          "lengthMeters": 535,
+          "branch": "main",
+          "featured": false,
+          "label": {
+            "pt": "Viaduto de Santa Maria da Feira Sul (535 m)",
+            "en": "Santa Maria da Feira South Viaduct (535 m)"
+          }
+        },
+        {
+          "id": "viaduto-souto-mosteiro",
+          "kind": "viaduct",
+          "pk": 31.03,
+          "coordinates": [
+            -8.578926,
+            40.886523
+          ],
+          "lengthMeters": 166,
+          "branch": "main",
+          "featured": false,
+          "label": {
+            "pt": "Viaduto de Souto / Mosteirô (166 m)",
+            "en": "Souto / Mosteirô Viaduct (166 m)"
+          }
+        },
+        {
+          "id": "viaduto-ovar",
+          "kind": "viaduct",
+          "pk": 32.63,
+          "coordinates": [
+            -8.572822,
+            40.872963
+          ],
+          "lengthMeters": 263,
+          "branch": "main",
+          "featured": false,
+          "label": {
+            "pt": "Viaduto de Ovar (263 m)",
+            "en": "Ovar Viaduct (263 m)"
+          }
+        },
+        {
+          "id": "ponte-valega",
+          "kind": "bridge",
+          "pk": 34.14,
+          "coordinates": [
+            -8.566104,
+            40.860382
+          ],
+          "lengthMeters": 27,
+          "branch": "main",
+          "featured": false,
+          "label": {
+            "pt": "Ponte de Válega (27 m)",
+            "en": "Válega Bridge (27 m)"
           }
         },
         {
@@ -94,9 +327,59 @@
             -8.555932,
             40.827887
           ],
+          "branch": "main",
+          "featured": true,
           "label": {
             "pt": "Transição ST3 / ST2 · Estarreja",
             "en": "ST3 / ST2 Boundary · Estarreja"
+          }
+        },
+        {
+          "id": "ponte-avanca-1",
+          "kind": "bridge",
+          "pk": 39.07,
+          "coordinates": [
+            -8.553245,
+            40.817243
+          ],
+          "lengthMeters": 25,
+          "branch": "main",
+          "featured": false,
+          "label": {
+            "pt": "Ponte de Avanca Norte (25 m)",
+            "en": "Avanca North Bridge (25 m)"
+          }
+        },
+        {
+          "id": "ponte-avanca-2",
+          "kind": "bridge",
+          "pk": 41.02,
+          "coordinates": [
+            -8.550093,
+            40.799927
+          ],
+          "lengthMeters": 43,
+          "branch": "main",
+          "featured": false,
+          "label": {
+            "pt": "Ponte de Avanca Sul (43 m)",
+            "en": "Avanca South Bridge (43 m)"
+          }
+        },
+        {
+          "id": "viaduto-avanca",
+          "kind": "viaduct",
+          "pk": 41.27,
+          "coordinates": [
+            -8.549293,
+            40.797735
+          ],
+          "lengthMeters": 132,
+          "branch": "main",
+          "featured": false,
+          "label": {
+            "pt": "Viaduto de Avanca (132 m)",
+            "en": "Avanca Viaduct (132 m)"
           }
         },
         {
@@ -107,22 +390,169 @@
             -8.543931,
             40.786106
           ],
+          "branch": "main",
+          "featured": true,
           "label": {
             "pt": "Centro de Manutenção de Comboios",
             "en": "Train Maintenance Depot"
           }
         },
         {
-          "id": "ramal-aveiro",
-          "kind": "junction",
-          "pk": 52.16,
+          "id": "viaduto-estarreja-beduido",
+          "kind": "viaduct",
+          "pk": 45.43,
           "coordinates": [
-            -8.518059,
-            40.703521
+            -8.532915,
+            40.762513
           ],
+          "lengthMeters": 405,
+          "branch": "main",
+          "featured": false,
           "label": {
-            "pt": "Ligação a Aveiro (ST6)",
+            "pt": "Viaduto de Estarreja (Beduído) (405 m)",
+            "en": "Estarreja (Beduído) Viaduct (405 m)"
+          }
+        },
+        {
+          "id": "bifurcacao-aveiro",
+          "kind": "junction",
+          "pk": 47.12,
+          "coordinates": [
+            -8.526301,
+            40.748103
+          ],
+          "branch": "main",
+          "featured": true,
+          "label": {
+            "pt": "Bifurcação de Aveiro (ST6)",
             "en": "Aveiro Spur Junction (ST6)"
+          }
+        },
+        {
+          "id": "viaduto-branca",
+          "kind": "viaduct",
+          "pk": 47.94,
+          "coordinates": [
+            -8.523298,
+            40.741149
+          ],
+          "lengthMeters": 203,
+          "branch": "main",
+          "featured": false,
+          "label": {
+            "pt": "Viaduto de Branca (203 m)",
+            "en": "Branca Viaduct (203 m)"
+          }
+        },
+        {
+          "id": "viaduto-canelas-fermela",
+          "kind": "viaduct",
+          "pk": 49.34,
+          "coordinates": [
+            -8.519683,
+            40.7289
+          ],
+          "lengthMeters": 112,
+          "branch": "main",
+          "featured": false,
+          "label": {
+            "pt": "Viaduto de Canelas / Fermelã (112 m)",
+            "en": "Canelas / Fermelã Viaduct (112 m)"
+          }
+        },
+        {
+          "id": "viaduto-canelas-fermela-st6-1",
+          "kind": "viaduct",
+          "pk": 49.95,
+          "coordinates": [
+            -8.522178,
+            40.723249
+          ],
+          "lengthMeters": 192,
+          "branch": "st6",
+          "featured": false,
+          "label": {
+            "pt": "Viaduto de Canelas / Fermelã 1 · ST6 (192 m)",
+            "en": "Canelas / Fermelã 1 Viaduct · ST6 (192 m)"
+          }
+        },
+        {
+          "id": "viaduto-canelas-fermela-st6-2",
+          "kind": "viaduct",
+          "pk": 50.88,
+          "coordinates": [
+            -8.533694,
+            40.714562
+          ],
+          "lengthMeters": 824,
+          "branch": "st6",
+          "featured": false,
+          "label": {
+            "pt": "Viaduto de Canelas / Fermelã 2 · ST6 (824 m)",
+            "en": "Canelas / Fermelã 2 Viaduct · ST6 (824 m)"
+          }
+        },
+        {
+          "id": "viaduto-canelas-fermela-st6-3",
+          "kind": "viaduct",
+          "pk": 51.25,
+          "coordinates": [
+            -8.562005,
+            40.710291
+          ],
+          "lengthMeters": 2243,
+          "branch": "st6",
+          "featured": true,
+          "label": {
+            "pt": "Viaduto de Canelas / Fermelã 3 · ST6 (2,2 km)",
+            "en": "Canelas / Fermelã 3 Viaduct · ST6 (2.2 km)"
+          }
+        },
+        {
+          "id": "viaduto-angeja-st6",
+          "kind": "viaduct",
+          "pk": 51.99,
+          "coordinates": [
+            -8.574099,
+            40.703214
+          ],
+          "lengthMeters": 198,
+          "branch": "st6",
+          "featured": false,
+          "label": {
+            "pt": "Viaduto de Angeja · ST6 (198 m)",
+            "en": "Angeja Viaduct · ST6 (198 m)"
+          }
+        },
+        {
+          "id": "ligacao-aveiro-ln",
+          "kind": "junction",
+          "pk": 52.11,
+          "coordinates": [
+            -8.575455,
+            40.702131
+          ],
+          "branch": "st6",
+          "featured": true,
+          "label": {
+            "pt": "Ligação à Linha do Norte · Aveiro (ST6)",
+            "en": "Northern Line Connection · Aveiro (ST6)"
+          }
+        },
+        {
+          "id": "ponte-albergaria-a-velha",
+          "kind": "bridge",
+          "pk": 53.78,
+          "coordinates": [
+            -8.517321,
+            40.688955
+          ],
+          "lengthMeters": 90,
+          "branch": "main",
+          "featured": false,
+          "label": {
+            "pt": "Ponte de Albergaria-a-Velha (90 m)",
+            "en": "Albergaria-a-Velha Bridge (90 m)"
           }
         },
         {
@@ -133,9 +563,91 @@
             -8.518908,
             40.672795
           ],
+          "branch": "main",
+          "featured": true,
           "label": {
             "pt": "Transição ST2 / ST1 · Aveiro",
             "en": "ST2 / ST1 Boundary · Aveiro"
+          }
+        },
+        {
+          "id": "viaduto-albergaria-a-velha-1",
+          "kind": "viaduct",
+          "pk": 55.62,
+          "coordinates": [
+            -8.518942,
+            40.672521
+          ],
+          "lengthMeters": 132,
+          "branch": "main",
+          "featured": false,
+          "label": {
+            "pt": "Viaduto de Albergaria-a-Velha Norte (132 m)",
+            "en": "Albergaria-a-Velha North Viaduct (132 m)"
+          }
+        },
+        {
+          "id": "viaduto-albergaria-a-velha-2",
+          "kind": "viaduct",
+          "pk": 56.1,
+          "coordinates": [
+            -8.519664,
+            40.66825
+          ],
+          "lengthMeters": 331,
+          "branch": "main",
+          "featured": false,
+          "label": {
+            "pt": "Viaduto de Albergaria-a-Velha Sul (331 m)",
+            "en": "Albergaria-a-Velha South Viaduct (331 m)"
+          }
+        },
+        {
+          "id": "viaduto-sao-joao-de-loure-1",
+          "kind": "viaduct",
+          "pk": 57.12,
+          "coordinates": [
+            -8.521551,
+            40.65912
+          ],
+          "lengthMeters": 203,
+          "branch": "main",
+          "featured": false,
+          "label": {
+            "pt": "Viaduto de São João de Loure Norte (203 m)",
+            "en": "São João de Loure North Viaduct (203 m)"
+          }
+        },
+        {
+          "id": "viaduto-sao-joao-de-loure-2",
+          "kind": "viaduct",
+          "pk": 61.13,
+          "coordinates": [
+            -8.538337,
+            40.625464
+          ],
+          "lengthMeters": 1831,
+          "branch": "main",
+          "featured": true,
+          "label": {
+            "pt": "Viaduto de São João de Loure Sul (1,8 km)",
+            "en": "São João de Loure South Viaduct (1.8 km)"
+          }
+        },
+        {
+          "id": "ponte-eixo-eirol",
+          "kind": "bridge",
+          "pk": 64.06,
+          "coordinates": [
+            -8.555435,
+            40.602576
+          ],
+          "lengthMeters": 48,
+          "branch": "main",
+          "featured": false,
+          "label": {
+            "pt": "Ponte de Eixo / Eirol (48 m)",
+            "en": "Eixo / Eirol Bridge (48 m)"
           }
         },
         {
@@ -146,9 +658,43 @@
             -8.570222,
             40.577904
           ],
+          "branch": "main",
+          "featured": true,
           "label": {
             "pt": "Túnel de Oiã (ST1)",
             "en": "Oiã Tunnel (ST1)"
+          }
+        },
+        {
+          "id": "ponte-oia-requeixo",
+          "kind": "bridge",
+          "pk": 67.7,
+          "coordinates": [
+            -8.571278,
+            40.57247
+          ],
+          "lengthMeters": 21,
+          "branch": "main",
+          "featured": false,
+          "label": {
+            "pt": "Ponte de Oiã / Requeixo (21 m)",
+            "en": "Oiã / Requeixo Bridge (21 m)"
+          }
+        },
+        {
+          "id": "viaduto-oia-requeixo",
+          "kind": "viaduct",
+          "pk": 69.55,
+          "coordinates": [
+            -8.568798,
+            40.556078
+          ],
+          "lengthMeters": 2294,
+          "branch": "main",
+          "featured": true,
+          "label": {
+            "pt": "Viaduto de Oiã / Requeixo (2,3 km)",
+            "en": "Oiã / Requeixo Viaduct (2.3 km)"
           }
         },
         {
@@ -159,9 +705,11 @@
             -8.56303,
             40.542944
           ],
+          "branch": "main",
+          "featured": true,
           "label": {
-            "pt": "Oiã · Ligação à Linha do Norte",
-            "en": "Oiã · Northern Line Junction"
+            "pt": "Ligação à Linha do Norte · Oiã",
+            "en": "Northern Line Connection · Oiã"
           }
         }
       ]
@@ -171,23 +719,40 @@
     {
       "month": "2026-09",
       "url": "months/2026-09.pmtiles",
-      "sizeBytes": 525723,
-      "tileCount": 142,
-      "generatedAt": "2026-12-06T19:05:13.441Z"
+      "sizeBytes": 611722,
+      "tileCount": 151,
+      "generatedAt": "2026-12-17T14:56:29.309Z",
+      "acquisitionMode": "single-pass",
+      "acquisitionAt": "2026-09-25T11:30:00Z",
+      "cloudCoverPct": 0,
+      "platform": "sentinel-2c",
+      "passCount": 6
     },
     {
       "month": "2026-10",
       "url": "months/2026-10.pmtiles",
-      "sizeBytes": 497167,
-      "tileCount": 142,
-      "generatedAt": "2026-12-06T21:23:56.707Z"
+      "sizeBytes": 529275,
+      "tileCount": 151,
+      "generatedAt": "2026-12-17T14:57:06.766Z",
+      "acquisitionMode": "single-pass",
+      "acquisitionAt": "2026-10-23T11:39:56Z",
+      "cloudCoverPct": 0.2,
+      "platform": "sentinel-2b",
+      "passCount": 8
     },
     {
       "month": "2026-11",
       "url": "months/2026-11.pmtiles",
-      "sizeBytes": 478629,
-      "tileCount": 142,
-      "generatedAt": "2026-12-06T21:26:19.105Z"
+      "sizeBytes": 481275,
+      "tileCount": 151,
+      "generatedAt": "2026-12-17T15:09:13.371Z",
+      "acquisitionMode": "monthly-composite",
+      "acquisitionAt": "2026-11-19T11:40:01Z",
+      "acquisitionFrom": "2026-11-17",
+      "acquisitionTo": "2026-11-30",
+      "cloudCoverPct": 1.7,
+      "platform": "sentinel-2a",
+      "passCount": 7
     }
   ]
 }

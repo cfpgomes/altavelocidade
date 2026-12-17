@@ -3,6 +3,7 @@ import path from 'node:path';
 import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
 import {
+    formatAcquisitionDisplay,
     validateSatelliteCorridor,
     validateSatelliteManifest
 } from './satelliteSchema.js';
@@ -23,6 +24,7 @@ import {
     tileToMercatorBounds,
     verifyPMTilesBuffer
 } from '../../scripts/satellite/dither-and-pack.mjs';
+import { selectBestOverpass } from '../../scripts/satellite/fetch-month.mjs';
 
 describe('satelliteSchema & live generated artifacts', () => {
     it('validates the live generated manifest.json and corridor-ppp1.json', async () => {
@@ -43,8 +45,25 @@ describe('satelliteSchema & live generated artifacts', () => {
         expect(corridorRaw.direction).toBe('north-to-south');
         expect(corridorRaw.totalLengthKm).toBeGreaterThan(68);
         expect(corridorRaw.totalLengthKm).toBeLessThan(75);
-        expect(corridorRaw.pois[0].id).toBe('campanha');
+        expect(corridorRaw.connections?.features?.length).toBeGreaterThanOrEqual(2);
+        expect(
+            corridorRaw.pois.filter((p) => p.kind === 'bridge' || p.kind === 'viaduct').length
+        ).toBeGreaterThanOrEqual(30);
+        const aveiroLn = corridorRaw.pois.find((p) => p.id === 'ligacao-aveiro-ln');
+        expect(aveiroLn?.branch).toBe('st6');
+        expect(corridorRaw.pois.some((p) => p.id === 'campanha')).toBe(true);
         expect(corridorRaw.pois.at(-1).id).toBe('oia');
+
+        expect(manifestRaw.months.length).toBeGreaterThan(0);
+        for (const m of manifestRaw.months) {
+            expect(typeof m.acquisitionAt).toBe('string');
+            expect(Number.isNaN(Date.parse(m.acquisitionAt))).toBe(false);
+            expect(['single-pass', 'monthly-composite']).toContain(m.acquisitionMode);
+            const refDay = m.acquisitionFrom
+                ? Number(m.acquisitionFrom.slice(8, 10))
+                : new Date(m.acquisitionAt).getUTCDate();
+            expect(refDay).toBeGreaterThanOrEqual(17);
+        }
     });
 
     it('rejects unsorted/duplicate months, invalid YYYY-MM, and out-of-range POI PKs', () => {
@@ -221,5 +240,295 @@ describe('Bayer ordered dither & PMTiles packing', () => {
         const header = await verifyPMTilesBuffer(pmtilesBuf, [[z, x, y]]);
         expect(header.minZoom).toBe(z);
         expect(header.maxZoom).toBe(z);
+    });
+});
+
+describe('selectBestOverpass & acquisition timestamp formatting', () => {
+    it('selects a clear single overpass with tight UTC time window and separates nearby satellites', () => {
+        const features = [
+            // Early cloudy pass across both tiles
+            {
+                id: 'S2B_MSIL2A_20260903T113959_T29TNF',
+                properties: {
+                    datetime: '2026-09-03T11:39:59Z',
+                    platform: 'sentinel-2b',
+                    's2:mgrs_tile': '29TNF',
+                    'eo:cloud_cover': 42
+                }
+            },
+            {
+                id: 'S2B_MSIL2A_20260903T114013_T29TNE',
+                properties: {
+                    datetime: '2026-09-03T11:40:13Z',
+                    platform: 'sentinel-2b',
+                    's2:mgrs_tile': '29TNE',
+                    'eo:cloud_cover': 15
+                }
+            },
+            // Same day morning pass on 2B (clear)
+            {
+                id: 'S2B_MSIL2A_20260920T112959_T29TNF',
+                properties: {
+                    datetime: '2026-09-20T11:29:59Z',
+                    platform: 'sentinel-2b',
+                    's2:mgrs_tile': '29TNF',
+                    'eo:cloud_cover': 0
+                }
+            },
+            {
+                id: 'S2B_MSIL2A_20260920T113013_T29TNE',
+                properties: {
+                    datetime: '2026-09-20T11:30:13Z',
+                    platform: 'sentinel-2b',
+                    's2:mgrs_tile': '29TNE',
+                    'eo:cloud_cover': 0
+                }
+            },
+            // Same day 10 min later on 2A (also 0% clear, newer -> preferred)
+            {
+                id: 'S2A_MSIL2A_20260920T114009_T29TNF',
+                properties: {
+                    datetime: '2026-09-20T11:40:09Z',
+                    platform: 'sentinel-2a',
+                    's2:mgrs_tile': '29TNF',
+                    'eo:cloud_cover': 0
+                }
+            },
+            {
+                id: 'S2A_MSIL2A_20260920T114024_T29TNE',
+                properties: {
+                    datetime: '2026-09-20T11:40:24Z',
+                    platform: 'sentinel-2a',
+                    's2:mgrs_tile': '29TNE',
+                    'eo:cloud_cover': 0
+                }
+            }
+        ];
+
+        const res = selectBestOverpass(features, { minDay: 1 });
+        expect(res.acquisitionMode).toBe('single-pass');
+        expect(res.acquisitionAt).toBe('2026-09-20T11:40:09Z');
+        expect(res.platform).toBe('sentinel-2a');
+        expect(res.cloudCoverPct).toBe(0);
+        expect(res.passCount).toBe(3);
+        expect(res.fetchDateRange).toEqual({
+            from: '2026-09-20T11:39:09Z',
+            to: '2026-09-20T11:41:24Z'
+        });
+    });
+
+    it('prefers the latest good-visibility pass in a month over an earlier clearer pass', () => {
+        const features = [
+            // Earlier 0% cloud pass
+            {
+                properties: {
+                    datetime: '2026-10-08T11:39:57Z',
+                    platform: 'sentinel-2c',
+                    's2:mgrs_tile': '29TNF',
+                    'eo:cloud_cover': 0
+                }
+            },
+            {
+                properties: {
+                    datetime: '2026-10-08T11:40:12Z',
+                    platform: 'sentinel-2c',
+                    's2:mgrs_tile': '29TNE',
+                    'eo:cloud_cover': 0.5
+                }
+            },
+            // Later good-visibility pass (<= 5% max cloud)
+            {
+                properties: {
+                    datetime: '2026-10-23T11:39:56Z',
+                    platform: 'sentinel-2b',
+                    's2:mgrs_tile': '29TNF',
+                    'eo:cloud_cover': 4.8
+                }
+            },
+            {
+                properties: {
+                    datetime: '2026-10-23T11:40:10Z',
+                    platform: 'sentinel-2b',
+                    's2:mgrs_tile': '29TNE',
+                    'eo:cloud_cover': 4.0
+                }
+            },
+            // Even later cloudy pass (20% cloud -> ignored for single-pass)
+            {
+                properties: {
+                    datetime: '2026-10-28T11:40:00Z',
+                    platform: 'sentinel-2a',
+                    's2:mgrs_tile': '29TNF',
+                    'eo:cloud_cover': 20
+                }
+            },
+            {
+                properties: {
+                    datetime: '2026-10-28T11:40:14Z',
+                    platform: 'sentinel-2a',
+                    's2:mgrs_tile': '29TNE',
+                    'eo:cloud_cover': 18
+                }
+            }
+        ];
+
+        const res = selectBestOverpass(features, { minDay: 1 });
+        expect(res.acquisitionMode).toBe('single-pass');
+        expect(res.acquisitionAt).toBe('2026-10-23T11:39:56Z');
+        expect(res.platform).toBe('sentinel-2b');
+        expect(res.cloudCoverPct).toBe(4.4);
+    });
+
+    it('falls back to monthly-composite when all passes exceed single-pass cloud threshold', () => {
+        const features = [
+            {
+                properties: {
+                    datetime: '2026-12-05T11:40:00Z',
+                    platform: 'sentinel-2a',
+                    's2:mgrs_tile': '29TNF',
+                    'eo:cloud_cover': 18
+                }
+            },
+            {
+                properties: {
+                    datetime: '2026-12-05T11:40:14Z',
+                    platform: 'sentinel-2a',
+                    's2:mgrs_tile': '29TNE',
+                    'eo:cloud_cover': 22
+                }
+            }
+        ];
+
+        const res = selectBestOverpass(features, { minDay: 1 });
+        expect(res.acquisitionMode).toBe('monthly-composite');
+        expect(res.acquisitionAt).toBe('2026-12-05T11:40:00Z');
+        expect(res.cloudCoverPct).toBe(20);
+        expect(res.fetchDateRange).toBeNull();
+    });
+
+    it('enforces minDay = 17 and uses dailyCorridorCloudMap over tile-wide cloud cover', () => {
+        const features = [
+            // Early Nov 4 0% pass (must be ignored under default minDay = 17)
+            {
+                properties: {
+                    datetime: '2026-09-04T11:30:00Z',
+                    platform: 'sentinel-2c',
+                    's2:mgrs_tile': '29TNF',
+                    'eo:cloud_cover': 0
+                }
+            },
+            {
+                properties: {
+                    datetime: '2026-09-04T11:30:14Z',
+                    platform: 'sentinel-2c',
+                    's2:mgrs_tile': '29TNE',
+                    'eo:cloud_cover': 0
+                }
+            },
+            // Day 20 tile-clear pass
+            {
+                properties: {
+                    datetime: '2026-09-20T11:40:09Z',
+                    platform: 'sentinel-2a',
+                    's2:mgrs_tile': '29TNF',
+                    'eo:cloud_cover': 0
+                }
+            },
+            {
+                properties: {
+                    datetime: '2026-09-20T11:40:24Z',
+                    platform: 'sentinel-2a',
+                    's2:mgrs_tile': '29TNE',
+                    'eo:cloud_cover': 0
+                }
+            },
+            // Day 25 inland clouds (30.7% tile cloud), but 0% over the corridor polygon
+            {
+                properties: {
+                    datetime: '2026-09-25T11:30:00Z',
+                    platform: 'sentinel-2c',
+                    's2:mgrs_tile': '29TNF',
+                    'eo:cloud_cover': 3.2
+                }
+            },
+            {
+                properties: {
+                    datetime: '2026-09-25T11:30:15Z',
+                    platform: 'sentinel-2c',
+                    's2:mgrs_tile': '29TNE',
+                    'eo:cloud_cover': 30.7
+                }
+            }
+        ];
+
+        const dailyCorridorCloudMap = new Map([
+            ['2026-09-20', 0],
+            ['2026-09-25', 0]
+        ]);
+
+        const res = selectBestOverpass(features, { minDay: 17, dailyCorridorCloudMap });
+        expect(res.acquisitionMode).toBe('single-pass');
+        expect(res.acquisitionAt).toBe('2026-09-25T11:30:00Z');
+        expect(res.platform).toBe('sentinel-2c');
+        expect(res.cloudCoverPct).toBe(0);
+
+        // If only early Nov 4 exists below minDay, returns null acquisitionAt
+        const earlyOnly = selectBestOverpass(features.slice(0, 2), { minDay: 17 });
+        expect(earlyOnly.acquisitionMode).toBe('monthly-composite');
+        expect(earlyOnly.acquisitionAt).toBeNull();
+    });
+
+    it('formats single-pass and monthly-composite timestamps (and day ranges) in PT and EN', () => {
+        const singlePt = formatAcquisitionDisplay(
+            {
+                month: '2026-09',
+                acquisitionAt: '2026-09-20T11:40:09Z',
+                acquisitionMode: 'single-pass',
+                cloudCoverPct: 0,
+                platform: 'sentinel-2a'
+            },
+            'pt'
+        );
+        expect(singlePt.pillText).toContain('11:40 UTC');
+        expect(singlePt.pillText).toContain('2026');
+        expect(singlePt.compactText).toBe('2026-09-20 · 11:40 UTC');
+        expect(singlePt.exportDate).toBe('2026-09-20');
+        expect(singlePt.tooltip).toContain('Sentinel-2A');
+
+        const compositeRangePt = formatAcquisitionDisplay(
+            {
+                month: '2026-11',
+                acquisitionAt: '2026-11-19T11:40:01Z',
+                acquisitionFrom: '2026-11-17',
+                acquisitionTo: '2026-11-30',
+                acquisitionMode: 'monthly-composite',
+                cloudCoverPct: 1.7,
+                platform: 'sentinel-2a',
+                passCount: 7
+            },
+            'pt'
+        );
+        expect(compositeRangePt.pillText).toContain('17–30');
+        expect(compositeRangePt.pillText).toContain('2026');
+        expect(compositeRangePt.compactText).toBe('2026-11-17..30');
+        expect(compositeRangePt.exportDate).toBe('2026-11');
+        expect(compositeRangePt.tooltip).toContain('7 passagens');
+
+        const compositeEn = formatAcquisitionDisplay(
+            {
+                month: '2026-12',
+                acquisitionAt: '2026-12-05T11:40:00Z',
+                acquisitionMode: 'monthly-composite',
+                cloudCoverPct: 20,
+                platform: 'sentinel-2c',
+                passCount: 4
+            },
+            'en'
+        );
+        expect(compositeEn.pillText).toBe('2026-12 · Composite');
+        expect(compositeEn.compactText).toBe('2026-12 (composite)');
+        expect(compositeEn.exportDate).toBe('2026-12');
+        expect(compositeEn.tooltip).toContain('4 passes');
+        expect(compositeEn.tooltip).toContain('Sentinel-2C');
     });
 });
